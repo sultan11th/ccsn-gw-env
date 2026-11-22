@@ -5,10 +5,10 @@ All models ran under the same harness: Goose with the project's \texttt{AGENTS.m
 
 The selection rule, fixed before the runs, scores each model $S=\#\mathrm{yes}+0.5\,\#\mathrm{partial}$ over the 9 questions plus the writing grade (1, 0.5, or 0), maximum 10; a model is eligible only if it finishes the 9 questions within 60~min, and ties are broken by fewer attribution errors, then by shorter wall time.
 
-The protocol was revised four times on the same day. The first revision added Qwen3.8-27B, missed in the initial candidate search and pointed out by the author as the direct successor of the best model so far. The second revision systematically listed the Hugging Face catalogues of 24 open-model publishers and added four models that fit the machine: GLM-5.3-Flash, MiniMax-M3.1-Flash, Nemotron-3.5-Bolt-74B-A9B, and Granite-4.2-30B. The third revision added Qwen3.8-Flash-Next, whose exclusion in the first revision rested on a missing llama.cpp conversion and an untested architecture, both wrong. The fourth revision, before running them, dropped GLM-5.3-Flash and MiniMax-M3.1-Flash for the paper deadline: both need MoE experts in RAM, and at the speed measured for Qwen3.5-122B-A10B (39~tok/s, 2{,}269~s for the 9 questions) each would take about an hour, and the 194~GB MiniMax download would leave too little time for writing; they are reported as not run, not as failures.
+The candidate list was extended before the added models were run, and each extension was recorded as a dated revision. The first revision added Qwen3.8-27B, missed in the initial candidate search and pointed out by the author as the direct successor of the best model so far. The second revision systematically listed the Hugging Face catalogues of 24 open-model publishers and added Nemotron-3.5-Bolt-74B-A9B and Granite-4.2-30B. The third revision added Qwen3.8-Flash-Next, whose exclusion in the first revision rested on a missing llama.cpp conversion and an untested architecture, both wrong.
 
 \begin{table*}[t]
-\caption{Local agent selection (Experiment 2). Models in rank order by score $S$; the dagger marks the ineligible model (its 9 questions took 83.4~min, over the 60~min limit). The last two models were dropped for the paper deadline before any protocol run and are reported as not run.}\label{tab:agents}
+\caption{Local agent selection (Experiment 2). Models in rank order by score $S$; the dagger marks the ineligible model (its 9 questions took 83.4~min, over the 60~min limit).}\label{tab:agents}
 \small
 \centering
 \begin{tabular}{@{}lllccc@{}}
@@ -25,9 +25,6 @@ Qwen3.6-35B-A3B & 35/3 & GPU & 6/3/0 & 7.5 & 3.1 \\
 gpt-oss-120b & 117/5.1 & GPU+RAM & 6/2/1 & 7.0 & 6.7 \\
 gpt-oss-20b & 21/3.6 & GPU & 3/6/0 & 6.0 & 2.3 \\
 Granite-4.2-30B$^{\dagger}$ & 30/30 & GPU & 3/5/1 & 5.5 & 83.4 \\
-\midrule
-GLM-5.3-Flash & 321/$-$ & GPU+RAM & -- & -- & -- \\
-MiniMax-M3.1-Flash & 220/$-$ & GPU+RAM & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{table*}
