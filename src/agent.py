@@ -19,9 +19,9 @@ Settings (environment or a .env file in the repository root, never committed)
   AI4SCIENCE_HOME    folder of the AI4Science clone (default ~/AI4Science); used for the
                      Goose binary (.tools/goose) and the course instructions (recipes/ai4science.yaml)
   LOCAL_URL          default http://localhost:8000 (vLLM); Ollama: http://localhost:11434
-  LOCAL_MODEL        default qwen3-coder-30b (the name the server reports, e.g. vLLM --served-model-name)
+  LOCAL_MODEL        default qwen3.8-27b (the name the server reports, e.g. vLLM --served-model-name)
   DEEPSEEK_MODEL     default deepseek-flash   DEEPSEEK_API_KEY  required for --backend deepseek
-  LOCAL_CONTEXT      context window told to Goose for the local model (default 32768; keep it
+  LOCAL_CONTEXT      context window told to Goose for the local model (default 131072; keep it
                      equal to the server's limit: vLLM --max-model-len, Ollama OLLAMA_CONTEXT_LENGTH)
 
   TOKEN_BUDGET, MAX_REQUESTS, MAX_TOOL_CHARS   per-run limits enforced by the proxy
@@ -58,8 +58,8 @@ USAGE_LOG = ROOT / "results" / "agent_runs" / "usage.jsonl"
 
 BACKENDS = {
     "local": {"url_env": "LOCAL_URL", "url": "http://localhost:8000", "model_env": "LOCAL_MODEL",
-              "model": "qwen3-coder-30b", "key_env": "LOCAL_API_KEY", "inject": {},
-              "context_env": "LOCAL_CONTEXT", "context": 32768,
+              "model": "qwen3.8-27b", "key_env": "LOCAL_API_KEY", "inject": {},
+              "context_env": "LOCAL_CONTEXT", "context": 131072,
               "limits": {"TOKEN_BUDGET": 300_000, "MAX_REQUESTS": 40, "MAX_TOOL_CHARS": 6000}},
     "deepseek": {"url_env": "DEEPSEEK_URL", "url": "https://api.deepseek.com", "model_env": "DEEPSEEK_MODEL",
                  "model": "deepseek-flash", "key_env": "DEEPSEEK_API_KEY",

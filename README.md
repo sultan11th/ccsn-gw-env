@@ -64,7 +64,7 @@ The agent is Goose (the engine of the course's `ai4science`) with this project's
 
 | Backend | Command | Model (default) | Cost / limit |
 |---|---|---|---|
-| Local | `python3 src/agent.py --backend local` | Qwen3-Coder-30B-A3B FP8 via vLLM | free, no limit |
+| Local | `python3 src/agent.py --backend local` | Qwen3.8-27B FP8 via vLLM (selected in METHOD.md §11) | free, no limit |
 | DeepSeek | `python3 src/agent.py --backend deepseek` | `deepseek-flash` via the DeepSeek API | pay per token |
 | Course | `ai4science` (`/model deepseek` to switch) | `qwen3.6-35b-a3b` via Yandex AI Studio | 3M tokens/day |
 
@@ -72,9 +72,10 @@ Plan: debug the whole workflow on the local model, then run the final experiment
 
 ```bash
 cp .env.example .env                 # set AI4SCIENCE_HOME and, later, DEEPSEEK_API_KEY
-# local model server (GPU): Qwen3-Coder-30B-A3B in FP8 with tool calling
-vllm serve Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8 --served-model-name qwen3-coder-30b \
-  --max-model-len 65536 --gpu-memory-utilization 0.92 --enable-auto-tool-choice --tool-call-parser qwen3_coder
+# local model server (GPU): Qwen3.8-27B in FP8 with tool calling (selected in METHOD.md §11)
+vllm serve Qwen/Qwen3.8-27B-FP8 --served-model-name qwen3.8-27b --max-model-len 131072 \
+  --max-num-seqs 8 --gpu-memory-utilization 0.92 --language-model-only --reasoning-parser qwen3 \
+  --enable-auto-tool-choice --tool-call-parser qwen3_coder
 # (no suitable GPU: Ollama `qwen3-coder:30b`, then LOCAL_URL=http://localhost:11434 in .env)
 python3 src/agent.py --backend local --dry-run run "test"           # check the settings
 python3 src/agent.py --backend local                                # interactive session
