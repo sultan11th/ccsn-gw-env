@@ -5,16 +5,7 @@ Richers et al.\ show that the shape of this burst is set mainly by the rotation 
 inner core, quantified by \TW{}, and only weakly by the nuclear equation of state
 (EOS)~\cite{richers2017}. % [literature/md/richers2017.md:L20-L20]
 A body of work trains classifiers and regressors on simulated catalogs to infer the EOS
-or the rotation from such signals: Edwards et al.\ train deep convolutional networks to
-predict the EOS~\cite{edwards2021}, % [literature/md/edwards2021.md:L17-L17]
-Mitra et al.\ train machine-learning models to classify bounce signals by
-EOS~\cite{mitra2024_eos}, % [literature/md/mitra2024_eos.md:L46-L48]
-Abylkairov et al.\ compare machine-learning algorithms for EOS
-classification~\cite{abylkairov2024_mlcompare}, % [literature/md/abylkairov2024_mlcompare.md:L22-L22]
-Abylkairov et al.\ assess EOS classification from rotating core-collapse
-signals~\cite{abylkairov2025_distance}, % [literature/md/abylkairov2025_distance.md:L207-L211]
-and Akhmetali et al.\ study how detector-network configuration affects EOS
-inference~\cite{akhmetali2026_networkeos}. % [literature/md/akhmetali2026_networkeos.md:L37-L39]
+or the rotation from such signals (Section~\ref{sec:related}).
 
 Two failure modes threaten such studies. First, a catalog is a large derived product,
 and a misaligned row or a wrong unit propagates silently. Second, random splits put
@@ -35,10 +26,8 @@ numbers be trusted?
 rule, 7 physical properties, and property tests of the split and statistics code) that
 caught an injected leak and a real bug (Section~\ref{sec:verification}); (ii) a family
 structure of the 18 EOS exposing a leak in the leave-one-EOS-out folds: 28 of 30 test
-folds contain the family of the held-out EOS in the training set
-(\texttt{eos\_folds\_with\_family\_in\_train} in \texttt{numbers\_full.json});
+folds contain the family of the held-out EOS in the training set;
 (iii) the answer: on unseen families \TW{} lowers the held-out error by 55.57 to
-63.81~cm, more than ten times the threshold $\delta$ (4.78, 5.06, 5.73~cm; the ratio
-$|d|/\delta$ is derived by dividing the mean $|d|$ by $\delta$), for all three
+63.81~cm, more than ten times the threshold $\delta$, for all three
 progenitors (Section~\ref{sec:experiment}); (iv) the paper text was written by a local
 agent selected by a pre-registered comparison of 10 models (Section~\ref{sec:agent}).
