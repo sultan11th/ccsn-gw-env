@@ -1,0 +1,42 @@
+{
+ "model": "granite-4.2-30b",
+ "server": "llama.cpp e300919, granite-4.2-30b-Q8_0.gguf, -c 65536 -ngl 99 -fa on -ctk q8_0 -ctv q8_0 --jinja --parallel 1 (all on GPU; 131072 does not fit: KV cache 17 GB even at q8_0)",
+ "context": 65536,
+ "started": "2026-11-22T15:51:06",
+ "questions": {
+  "seconds": 5006,
+  "tokens": {
+   "requests": 117,
+   "prompt": 1290456,
+   "completion": 111860,
+   "errors": 0
+  }
+ },
+ "writing": {
+  "seconds": 817,
+  "tokens": {
+   "requests": 17,
+   "prompt": 309923,
+   "completion": 17455,
+   "errors": 0
+  },
+  "exit_code": 0,
+  "written": true,
+  "words": 45,
+  "numbers_not_in_results": [],
+  "citations": {
+   "valid": [
+    "literature/md/richers2017.md:L568-L577",
+    "literature/md/richers2017.md:L570-L576"
+   ],
+   "invalid": [],
+   "unsearched": [
+    "literature/md/richers2017.md:L568-L577",
+    "literature/md/richers2017.md:L570-L576"
+   ],
+   "tex_unknown": [],
+   "tex_without_passage": []
+  }
+ },
+ "finished": "2026-11-22T17:28:08"
+}

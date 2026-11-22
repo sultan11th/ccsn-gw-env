@@ -1,0 +1,33 @@
+\generated[qwen3.8-27b]{}
+\textbf{Data.} The dataset comprises 7,438 axisymmetric general-relativistic core-collapse
+simulations: three progenitors (15, 27 and 40~M$_\odot$) crossed with the 18 EOS of
+Richers et al.~\cite{richers2017},
+% [literature/md/richers2017.md:L105-L107]
+and 138 rotation profiles with s12-equivalent length scale $A$ from 300 to 10{,}000~km and
+s12-equivalent central angular velocity $\Omega_0$ from 3 to 15~rad/s. Fourteen of the
+$3\times18\times138 = 7{,}452$ grid points are absent (7,452 $-$ 7,438). Every run carries
+30 parameters; the equatorial strain $D h_+$ is stored as 131 samples from $-1.95$ to
+$+5.98$~ms, a span of 7.93~ms ($5.98+1.95$), i.e.\ $\approx$16.4~kHz (130/7.93~ms). In the
+slow regime
+$0.02\le\TW{}\le0.06$ there are 808, 844 and 846 runs for the 15, 27 and 40~M$_\odot$
+progenitors.
+
+\textbf{Families.} The 18 EOS form 10 families, each led by one of the 10 EOS with
+distinguishable bounce signals: LS180; LS220; LS375; GShenNL3; HSDD2, with BHBl, BHBlp and
+HSTMA; HShen, with HShenH; GShenFSU2.1, with GShenFSU1.7; SFHo, with SFHx; HSTM1, with
+HSNL3; and HSIUF, with HSFSG. Three pairings follow Abylkairov et al., who report that
+GShenFSU2.1 and GShenFSU1.7 differ only above nuclear saturation, that HShenH extends HShen
+with hyperons, and that BHB$\Lambda$ and BHB$\Lambda\Phi$ extend HSDD2 with
+hyperons~\cite{abylkairov2025_distance}.
+% [literature/md/abylkairov2025_distance.md:L185-L187]
+\written{} the remaining four reflect the author's earlier classification work.
+\generated[qwen3.8-27b]{}
+
+\textbf{Evaluation.} For each progenitor and each of five seeds, the 10 families are
+shuffled and dealt two per fold (five folds); a least-squares line $\Delta h = a + b x$ is
+fitted on the four training folds and evaluated on the held-out fifth, and the held-out
+error $R_x$ is pooled over the five test folds. The same protocol is run with six folds of
+three single EOS each (leave-EOS-out) and with a naive six-fold split over individual
+simulations. The method was committed before the first run, and the switch to
+family-grouped folds was recorded as a dated revision (R1, 2026-11-17) before its first run,
+after the leave-EOS-out result was known.

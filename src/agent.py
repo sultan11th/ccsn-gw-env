@@ -25,6 +25,7 @@ Settings (environment or a .env file in the repository root, never committed)
                      equal to the server's limit: vLLM --max-model-len, Ollama OLLAMA_CONTEXT_LENGTH)
 
   TOKEN_BUDGET, MAX_REQUESTS, MAX_TOOL_CHARS   per-run limits enforced by the proxy
+  MAX_OUTPUT_TOKENS                          optional cap on the tokens of one reply
                      (defaults per backend in BACKENDS below; 0 = no limit)
 
 What the agent gets: the course instructions + this project's AGENTS.md as system prompt,
@@ -48,6 +49,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from llm_proxy import ProxyServer  # noqa: E402
 import citecheck  # noqa: E402
 import diary  # noqa: E402
+import numcheck  # noqa: E402
+
+SECTIONS = Path("paper") / "sections"          # where the agent writes paper text (AGENTS.md §8)
 
 ROOT = Path(__file__).resolve().parent.parent
 USAGE_LOG = ROOT / "results" / "agent_runs" / "usage.jsonl"
@@ -113,14 +117,37 @@ def limit(b, name):
     return v or None
 
 
-def record_run(task, text, label, totals):
+def tex_snapshot(workdir):
+    d = Path(workdir) / SECTIONS
+    return {f: f.stat().st_mtime for f in d.glob("*.tex")} if d.exists() else {}
+
+
+def check_sections(before, workdir, transcript):
+    """Citation and number checks of the paper sections written or changed in this run."""
+    lines, notes = [], []
+    for f, m in sorted(tex_snapshot(workdir).items()):
+        if before.get(f) == m:
+            continue
+        body = f.read_text(encoding="utf-8")
+        r = citecheck.check(transcript + "\n" + body)
+        missing = numcheck.check(f)
+        name = f.relative_to(workdir)
+        lines.append(f"[section] {name}: citations {citecheck.summary(r)}; numbers: "
+                     + ("all in the result files" if not missing else f"{len(missing)} not in the result files: "
+                        + ", ".join(dict.fromkeys(missing))))
+        lines += [ln for ln in citecheck.report(r).splitlines()[1:]]
+        notes.append(f"{name}: {'numbers OK' if not missing else f'{len(missing)} numbers to check'}")
+    return "\n".join(lines), "; ".join(notes)
+
+
+def record_run(task, text, label, totals, extra=""):
     """Citation check + diary entry after a `run`; returns the check report."""
     r = citecheck.check(text)
     cmds = [c.strip() for c in COMMAND.findall(text)]
     actions = "; ".join(c if len(c) <= 160 else c[:157] + "..." for c in cmds[:12])
     if len(cmds) > 12:
         actions += f"; ... ({len(cmds)} commands in total)"
-    checks = citecheck.summary(r)
+    checks = citecheck.summary(r) + (f"; sections: {extra}" if extra else "")
     if totals.get("refused"):
         checks += f"; run stopped by the proxy: {totals['refused']}"
     diary.append_entry(task, actions, LAST("Summary", text), LAST("Verification", text),
@@ -142,8 +169,9 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("--backend", choices=BACKENDS, required=True)
     ap.add_argument("--model", help="override the model name")
-    ap.add_argument("--prompt", choices=["course", "minimal"], default="course",
-                    help="course = AI4Science instructions + AGENTS.md (default); minimal = short prompt + AGENTS.md")
+    ap.add_argument("--prompt", choices=["course", "minimal"], default="minimal",
+                    help="minimal = short prompt + AGENTS.md (default; the course prompt makes local models "
+                         "answer in Russian); course = AI4Science instructions + AGENTS.md")
     ap.add_argument("--mode", choices=["auto", "smart_approve", "approve", "chat"],
                     help="Goose permission mode (default: auto for run, smart_approve for sessions)")
     ap.add_argument("--dry-run", action="store_true", help="print the command and settings, do not start")
@@ -175,12 +203,15 @@ def main():
     fd, prompt_path = tempfile.mkstemp(suffix=".md", prefix="ccsn-agent-prompt-")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         prompt_used, prompt_text = system_prompt(a.prompt)
-        f.write(prompt_text + (RUN_NOTE if run_mode else ""))
+        f.write(prompt_text + (RUN_NOTE + f"\nYour model name (for authorship marks): {model}." if run_mode else ""))
 
     USAGE_LOG.parent.mkdir(parents=True, exist_ok=True)
     label = f"{a.backend}:{model}"
     limits = {n: limit(b, n) for n in b["limits"]}
-    proxy = ProxyServer(upstream, key, b["inject"], str(USAGE_LOG), label=label,
+    inject = dict(b["inject"])
+    if os.environ.get("MAX_OUTPUT_TOKENS"):                   # cap one reply (stops runaway reasoning loops)
+        inject["max_tokens"] = int(os.environ["MAX_OUTPUT_TOKENS"])
+    proxy = ProxyServer(upstream, key, inject, str(USAGE_LOG), label=label,
                         max_tool_chars=limits["MAX_TOOL_CHARS"], token_budget=limits["TOKEN_BUDGET"],
                         max_requests=limits["MAX_REQUESTS"])
     env = os.environ.copy()
@@ -197,6 +228,7 @@ def main():
         "GOOSE_PATH_ROOT": str(ROOT / ".goose"),
         "GOOSE_TELEMETRY_ENABLED": "false",
         "CCSN_MODEL": label,                             # read by src/diary.py
+        "CCSN_RUN_MODE": "1" if run_mode else "0",       # diary.py refuses in run mode
         "PYTHONDONTWRITEBYTECODE": "1",
     })
     cmd = [goose or "goose"]
@@ -219,6 +251,7 @@ def main():
 
     proxy.start()
     text, rc = "", 1
+    before = tex_snapshot(a.workdir)
     try:
         if run_mode:                                     # tee: show live and keep the transcript
             p = subprocess.Popen(cmd, env=env, cwd=a.workdir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -242,8 +275,10 @@ def main():
         if t["refused"]:
             print(f"[agent] stopped by the proxy: {t['refused']}", file=sys.stderr)
     if run_mode:
-        rep = record_run(task, text, label, t) if not a.no_diary else citecheck.report(citecheck.check(text))
-        print(rep)
+        sec_report, sec_notes = check_sections(before, a.workdir, text)
+        rep = (record_run(task, text, label, t, sec_notes) if not a.no_diary
+               else citecheck.report(citecheck.check(text)))
+        print(rep + ("\n" + sec_report if sec_report else ""))
         if not a.no_diary:
             print("[agent] diary.md entry appended", file=sys.stderr)
     return rc

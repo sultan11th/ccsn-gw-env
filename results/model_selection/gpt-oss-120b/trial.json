@@ -1,0 +1,38 @@
+{
+ "model": "gpt-oss-120b",
+ "server": "llama.cpp e300919 (CUDA 12.3), ggml-org/gpt-oss-120b-GGUF MXFP4, -c 131072 -ngl 99 --n-cpu-moe 14 -fa on --jinja --parallel 1 (experts of 14/36 layers in RAM; 44 GB GPU)",
+ "context": 131072,
+ "started": "2026-11-22T14:05:01",
+ "questions": {
+  "seconds": 403,
+  "tokens": {
+   "requests": 88,
+   "prompt": 664885,
+   "completion": 12423,
+   "errors": 0
+  }
+ },
+ "writing": {
+  "seconds": 67,
+  "tokens": {
+   "requests": 14,
+   "prompt": 119815,
+   "completion": 2772,
+   "errors": 0
+  },
+  "exit_code": 0,
+  "written": true,
+  "words": 154,
+  "numbers_not_in_results": [],
+  "citations": {
+   "valid": [
+    "literature/md/villegas2025.md:L37-L38"
+   ],
+   "invalid": [],
+   "unsearched": [],
+   "tex_unknown": [],
+   "tex_without_passage": []
+  }
+ },
+ "finished": "2026-11-22T14:12:51"
+}

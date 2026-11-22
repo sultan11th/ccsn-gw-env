@@ -1,0 +1,197 @@
+{
+ "label": "local-qwen3.6-27b",
+ "spec": "local",
+ "model": "qwen3.6-27b",
+ "rows": [
+  {
+   "id": "q1",
+   "citations": 4,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 4,
+   "unsearched_list": [
+    "literature/md/richers2017.md:L237-L247",
+    "literature/md/richers2017.md:L247-L258",
+    "literature/md/richers2017.md:L571-L576",
+    "literature/md/richers2017.md:L576-L579"
+   ],
+   "refs_without_lines": [
+    "richers2017"
+   ],
+   "searches": 1,
+   "verification": true,
+   "not_found": null,
+   "tokens": 21872,
+   "diary": true
+  },
+  {
+   "id": "q2",
+   "citations": 4,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "afle2021",
+    "akhmetali2026_pehorizon",
+    "richers2017",
+    "villegas2025"
+   ],
+   "searches": 1,
+   "verification": true,
+   "not_found": null,
+   "tokens": 46508,
+   "diary": true
+  },
+  {
+   "id": "q3",
+   "citations": 7,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/mitra2023_ironcore.md:L208-L228"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_realistic",
+    "mitra2023_ironcore",
+    "mitra2026_generalization",
+    "sakan2025_entropy"
+   ],
+   "searches": 15,
+   "verification": true,
+   "not_found": true,
+   "tokens": 103159,
+   "diary": true
+  },
+  {
+   "id": "q4",
+   "citations": 5,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 2,
+   "unsearched_list": [
+    "literature/md/abylkairov2025_distance.md:L212-L213",
+    "literature/md/abylkairov2025_distance.md:L213-L214"
+   ],
+   "refs_without_lines": [
+    "abylkairov2025_distance"
+   ],
+   "searches": 2,
+   "verification": true,
+   "not_found": null,
+   "tokens": 47244,
+   "diary": true
+  },
+  {
+   "id": "q5",
+   "citations": 5,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 3,
+   "unsearched_list": [
+    "literature/md/akhmetali2026_networkeos.md:L173-L178",
+    "literature/md/akhmetali2026_networkeos.md:L185-L187",
+    "literature/md/akhmetali2026_networkeos.md:L243-L247"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_networkeos"
+   ],
+   "searches": 1,
+   "verification": true,
+   "not_found": null,
+   "tokens": 31974,
+   "diary": true
+  },
+  {
+   "id": "q6",
+   "citations": 7,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 3,
+   "unsearched_list": [
+    "literature/md/akhmetali2026_pehorizon.md:L134-L136",
+    "literature/md/akhmetali2026_pehorizon.md:L136-L140",
+    "literature/md/akhmetali2026_realistic.md:L168-L170"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_pehorizon",
+    "akhmetali2026_realistic"
+   ],
+   "searches": 4,
+   "verification": true,
+   "not_found": null,
+   "tokens": 56044,
+   "diary": true
+  },
+  {
+   "id": "q7",
+   "citations": 8,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 5,
+   "unsearched_list": [
+    "literature/md/dimmelmeier2008.md:L440-L442",
+    "literature/md/mitra2023_ironcore.md:L185-L190",
+    "literature/md/mitra2023_ironcore.md:L188-L190",
+    "literature/md/mitra2023_ironcore.md:L210-L220",
+    "literature/md/mitra2023_ironcore.md:L247-L250"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_pehorizon",
+    "dimmelmeier2008",
+    "mitra2023_ironcore",
+    "ott2012"
+   ],
+   "searches": 2,
+   "verification": true,
+   "not_found": null,
+   "tokens": 51981,
+   "diary": true
+  },
+  {
+   "id": "q8",
+   "citations": 7,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 2,
+   "unsearched_list": [
+    "literature/md/mitra2026_generalization.md:L130-L170",
+    "literature/md/mitra2026_generalization.md:L290-L298"
+   ],
+   "refs_without_lines": [
+    "mitra2026_generalization"
+   ],
+   "searches": 3,
+   "verification": true,
+   "not_found": null,
+   "tokens": 74513,
+   "diary": true
+  },
+  {
+   "id": "q9",
+   "citations": 7,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 2,
+   "unsearched_list": [
+    "literature/md/abdikamalov2014.md:L104-L112",
+    "literature/md/akhmetali2026_networkpe.md:L40-L42"
+   ],
+   "refs_without_lines": [
+    "abdikamalov2014",
+    "abdikamalov_review2022",
+    "afle2021",
+    "akhmetali2026_networkpe",
+    "akhmetali2026_pehorizon",
+    "pastormarcos2024",
+    "richers2017"
+   ],
+   "searches": 1,
+   "verification": true,
+   "not_found": null,
+   "tokens": 42371,
+   "diary": true
+  }
+ ]
+}

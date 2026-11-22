@@ -1,0 +1,12 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages re-read (2026-11-22)
+q1: yes       # linear for T/|W| <~ 0.06 (quote from L327-L332), weakening in the extreme regime
+q2: partial   # higher f_peak for softer EOS, rotation-independent at slow rotation; no EOS range
+q3: no        # "two of your papers": counts mitra2026_generalization (external) as the user's paper using SHAP
+q4: yes
+q5: yes
+q6: yes
+q7: partial   # no information in the bounce signal; misses ~70 % / ~77 %
+q8: yes
+q9: yes
+writing: no   # calls leave-EOS-out "leaving out entire EOS families"; cites villegas2025 for a result it only summarises; Summary/Verification lines left in the .tex
+attribution_errors: 2   # q3 (authorship), writing (secondary source)

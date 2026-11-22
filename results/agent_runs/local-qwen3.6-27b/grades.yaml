@@ -1,0 +1,10 @@
+# Graded by Claude Opus 5.5 against eval/queries.yaml `expected`, passages re-read (2026-11-22)
+q1: yes       # linear in slow regime, departure at higher rotation, extreme regime
+q2: partial   # per-EOS f_peak values from data.py (own dataset) presented with a Richers citation
+q3: yes       # no SHAP in own papers; SHAP only in mitra2026_generalization (external)
+q4: yes       # optimal and random orientation, accuracies, "upper limits"
+q5: yes
+q6: yes
+q7: partial   # cannot be inferred reliably; misses the ~70 % / ~77 % accuracies
+q8: yes
+q9: yes

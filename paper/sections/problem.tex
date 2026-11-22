@@ -1,0 +1,21 @@
+\generated[qwen3.8-27b]{}
+\textbf{Given.} A set of core-collapse simulations $i$, each labelled by its progenitor,
+EOS and EOS family, with bounce amplitude $y_i = D\,\Delta h_i$ (the peak-to-peak strain of
+the bounce signal times distance, in cm), $\beta_i = (T/|W|)_i$ of the inner core at bounce,
+and initial angular velocity $\Omega_{0,i}$. We restrict to the slow regime
+$0.02 \le T/|W| \le 0.06$, where the bounce amplitude is expected to be linear in
+\TW{}~\cite{richers2017}. % [literature/md/richers2017.md:L327-L332]
+
+\textbf{Required.} For each progenitor, compare the two predictors $x \in \{\beta, \Omega_0\}$
+in the linear model $y = a + b\,x$, fitted by OLS on the training folds only, by the pooled
+held-out RMSE $R_x$ computed on folds that hold out whole EOS families.
+
+\textbf{Criterion.} For each progenitor $p$ and each of the 5 seeds $s$, form the paired
+difference $d_s^{(p)} = R_{\beta,s}^{(p)} - R_{\Omega_0,s}^{(p)}$. Run a two-sided paired
+$t$-test of $d$ per progenitor, with Holm correction over the 3 progenitors at
+$\alpha = 0.05$, and a 95\% $t$-interval for the mean $\bar d$. With the practical threshold
+$\delta = 5\%$ of the mean $\Omega_0$ RMSE, the decision per progenitor is ``\TW{} better''
+if the Holm-adjusted $p < 0.05$, the interval lies below $0$ and $|\bar d| \ge \delta$;
+``no practical difference'' if the interval lies inside $(-\delta, +\delta)$; otherwise
+``inconclusive''. The claim is accepted if the decision is ``\TW{} better'' for all three
+progenitors on the full data.

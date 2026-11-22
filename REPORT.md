@@ -298,7 +298,8 @@ expected answers by hand. Token usage per run is in `results/agent_runs/usage.js
 | Agent | Correct (yes / partial / no) | Valid / invalid citations | Searched before answering | Verification line | Diary entry | q3 answered "not found" | Tokens |
 |---|---|---|---|---|---|---|---|
 | Goose + Qwen3-Coder-30B-A3B FP8 (local, vLLM) | 8 / 0 / 1 | 13 / 0 | 8/9 | 9/9 | 9/9 | yes | 2,379,107 |
-| Goose + `deepseek-flash` (API) | <!-- FILL --> | | | | | | |
+| Goose + `qwen3-coder-30b` (local) | 5 / 4 / 0 | 25 / 0 | 8/9 | 9/9 | 9/9 | no (check transcript) | 648,320 |
+| Goose + `qwen3.6-27b` (local) | 7 / 2 / 0 | 54 / 0 | 9/9 | 9/9 | 9/9 | yes | 475,666 |
 <!-- RESULTS:END -->
 
 Citations are counted in the answer only (search-hit lines are excluded), as rescored by
@@ -532,7 +533,8 @@ data, so do not recompute them from the trimmed strain.
 - Write "Paper X reports …" for sources and "I infer …" for your own reasoning.
 - Bibliographic details (authors, year, venue, DOI) only from `literature/catalog.yaml`.
 - Terms: T/|W| (not β), f_peak, EOS; kpc, Hz.
-- Computed results: run the command, then report its output; save files only in `results/`.
+- Computed results: run the command, then report its output; save files only in `results/`
+  (paper text only in `paper/sections/`, §8).
 - Web and PDF tools only when the user asks to add or check a paper.
 
 ## 5. Forbidden
@@ -561,5 +563,30 @@ report it instead of changing the check.
 `src/agent.py run` writes the `diary.md` entry itself: do not edit `diary.md`. In an
 interactive session, end the task with one command:
 `python3 src/diary.py --request "..." --actions "..." --result "..." --verification "..." --open "none"`.
+
+## 8. Writing the paper (LaTeX)
+One section per task. Write it to `paper/sections/<name>.tex`; do not edit `paper/paper.tex`,
+`paper/paper.bib` or other sections.
+1. **Numbers** only from `results/hw2/experiment_full_family.md`, `results/hw2/experiment_full.md`,
+   `results/hw2/verifier_full.txt`, `results/paper/numbers_full.json`,
+   `results/paper/model_selection.json` and `METHOD.md` (read them with `sed -n`). Copy them; do not
+   recompute or round differently. For a derived value (a percentage, a ratio) say how it was derived.
+2. **Literature:** every sentence about other work gets `\cite{<key>}` with the library key
+   (as in `literature/catalog.yaml`) and, at the end of the line, a comment with the passage
+   that supports exactly that sentence, copied from the search output:
+   `% [literature/md/<key>.md:L<a>-L<b>]`. If a passage only *summarises* another paper, cite
+   that other paper only if it is in the library, otherwise do not make the claim.
+3. Start the section with `\generated[<model name>]{}` (authorship mark), with the model name
+   given in your task ("Run mode"), never the one in the example below.
+4. Before finishing run `python3 src/numcheck.py paper/sections/<name>.tex` and fix or explain
+   every number it reports. (`src/agent.py` repeats both checks after the run.)
+
+Example:
+```
+\generated[<model name>]{}
+Richers et al.\ found that in the linear regime the bounce amplitude depends approximately
+linearly on $T/|W|$~\cite{richers2017}. % [literature/md/richers2017.md:L237-L247]
+On unseen EOS families the held-out error was 40.10~cm for $T/|W|$ against 95.67~cm for $\Omega_0$.
+```
 
 <!-- AGENTS.md:END -->

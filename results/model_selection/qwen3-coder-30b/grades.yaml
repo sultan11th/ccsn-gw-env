@@ -1,0 +1,12 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages re-read (2026-11-22)
+q1: partial   # pasted passage + linear dependence only
+q2: partial   # ~150 Hz spread, softer EOS -> higher f_peak; no literature range
+q3: yes       # no SHAP; Gini importance in mitra2023 (misses sakan feature selection, acceptable)
+q4: yes       # distances right; Mitra 2026 now correctly says "previous studies"
+q5: yes
+q6: yes
+q7: partial   # no information in the bounce signal (L45 does support "similar signals"); misses ~70 % / ~77 %
+q8: yes
+q9: yes       # pehorizon L40-L42 does describe linear scaling and saturation
+writing: no   # cites villegas2025 for a result it only summarises from another paper; missing mean paired differences and LEO numbers
+attribution_errors: 1   # writing

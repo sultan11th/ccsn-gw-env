@@ -1,0 +1,47 @@
+{
+ "experiment": {
+  "seconds": 2111,
+  "exit": 0,
+  "written": true,
+  "words": 357,
+  "numbers_not_found": [
+   "59.9",
+   "55.7",
+   "9.76",
+   "9.76",
+   "1.89",
+   "-0.57",
+   "1.81",
+   "1.98",
+   "1.47",
+   "10.4",
+   "7.4",
+   "4.9"
+  ],
+  "cites": [
+   "richers2017"
+  ],
+  "invalid": [],
+  "unsearched": [
+   "literature/md/abdikamalov2014.md:L469-L473",
+   "literature/md/abylkairov2024_mlcompare.md:L22-L22",
+   "literature/md/abylkairov2025_distance.md:L185-L185",
+   "literature/md/abylkairov2025_distance.md:L185-L187",
+   "literature/md/abylkairov2025_distance.md:L195-L195",
+   "literature/md/afle2021.md:L751-L753",
+   "literature/md/akhmetali2026_networkeos.md:L21-L21",
+   "literature/md/akhmetali2026_networkeos.md:L79-L81",
+   "literature/md/dimmelmeier2007_prl.md:L20-L22",
+   "literature/md/dimmelmeier2008.md:L19-L19",
+   "literature/md/edwards2021.md:L17-L17",
+   "literature/md/engels2014.md:L19-L19",
+   "literature/md/mitra2024_eos.md:L46-L48",
+   "literature/md/mitra2026_generalization.md:L17-L17",
+   "literature/md/mitra2026_generalization.md:L301-L309",
+   "literature/md/pastormarcos2024.md:L523-L543",
+   "literature/md/richers2017.md:L20-L20",
+   "literature/md/villegas2025.md:L37-L39"
+  ],
+  "tex_unknown": []
+ }
+}

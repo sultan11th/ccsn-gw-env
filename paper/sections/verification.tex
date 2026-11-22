@@ -1,0 +1,50 @@
+\generated[qwen3.8-27b]{}
+\textbf{Data contract.}
+The verifier enforces a written contract of 14 rules, C1--C14, fixing the 31 columns of
+\texttt{parameters.csv} and their order (C1), the types (C2), the units (C3), the key (C4),
+the categories (C5), the grid (C6), the rotation rescaling (C7), the identities (C8), the
+ranges (C9), the row count and revision MD5 (C10), the strain alignment (C11), the time
+grid (C12), the strain cells (C13), and the strain-minimum bound
+$\min(\text{strain})\ge1.01\,h_{\min}$ (C14). The 1\% tolerance of C14 exists because the
+resampled signal may overshoot the native-rate minimum: in 8 rapid rotators
+($\TW{}\approx0.16$--$0.18$) it dips 0.1--0.6\% below it at bounce. All 14 rules hold on
+the full data.
+
+\textbf{Strength.}
+Each rule is also tested for detectability: for every C1--C14 a mutation test corrupts a
+copy of the fragment and the verifier rejects it, while an unmodified copy passes. The
+corruptions mirror the rules, for example a wrong column order (C1), a broken key (C4), a
+broken identity (C8), a changed MD5 (C10), shuffled strain rows (C11), a broken time grid
+(C12), and a strain below the C14 bound. The checks are not vacuous: each fails on the data
+it protects.
+
+\textbf{Physical properties.}
+The data must also satisfy seven physical properties, P1--P7: the inner-core gravitational
+mass below its rest mass (P1, negative binding energy); the polar radius of the
+proto-neutron star at most its equatorial radius (P2, centrifugal flattening); the central
+electron fraction in $0<y_e<0.5$ (P3, neutronisation); the lapse in $0<\alpha<1$ (P4); the
+inner-core mass and angular momentum at most the whole-core values (P5, the inner core is
+part of the grid); $\TW{}$ below the dynamical bar-mode threshold $\TW{}\approx0.27$ (P6);
+and, at fixed (progenitor, EOS, $A$), the bounce $\TW{}$ and angular momentum strictly
+increasing with $\Omega_0$ while $\TW{}<0.08$ (P7). All seven hold.
+
+\textbf{Splits and statistics.}
+The evaluation code is checked on generated inputs and on the real labels: the grouped
+$k$-fold splitter is a partition with no EOS on both sides of any fold, non-empty folds,
+and the same seed giving the same folds, verified on 200 generated inputs and the real EOS
+labels. The family map covers each of the 18 EOS exactly once, has 10 families, and holds
+exactly one of the 10 distinguishable EOS per family. The statistics code reproduces
+tabulated values: the Student-$t$ CDF (2.776 at 4 d.o.f.), the paired $t$-test, and the
+Holm correction (adjusted $p$ at least the raw, monotone in the raw order, at most 1).
+
+\textbf{Caught errors.}
+The verifier caught an injected and a real error. The injected error made the splitter deal
+rows to folds (plain shuffled $k$-fold), putting waveforms of one EOS on both the training
+and test side (template leakage, which lowers the held-out RMSE of the $\TW{}$ model by
+$\approx7\%$); it was caught by the split checks on all 200 generated inputs and the real
+labels and by the sweep partition guard, and the experiment refused to run (201 failed
+checks, exit code 1). A real bug, found by running the staged plan, was that a passing step
+did not exit, so \texttt{smoke} ran on into \texttt{sweep} and \texttt{full}; it was fixed
+so each step stops after it passes. The leave-EOS-out folds split families in 28 of the 30
+test folds (5 seeds $\times$ 6 folds), the leak the leave-family-out revision removes. In
+total the verifier runs 55 checks, all passing on the full data.

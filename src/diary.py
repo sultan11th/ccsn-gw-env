@@ -45,6 +45,8 @@ def append_entry(request, actions, result, verification, open_issues="none", mod
 
 
 def main():
+    if os.environ.get("CCSN_RUN_MODE") == "1":
+        raise SystemExit("diary.py: not in run mode - src/agent.py writes the diary entry after the run (AGENTS.md §7)")
     ap = argparse.ArgumentParser(description="Append an entry to diary.md.")
     ap.add_argument("--request", required=True)
     ap.add_argument("--actions", required=True)

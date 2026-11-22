@@ -1,0 +1,12 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages re-read (2026-11-22)
+q1: yes       # linear in the linear regime, departure at T/|W| ~ 0.06-0.09 (centrifugal support)
+q2: partial   # 600-1000 Hz, softer EOS -> higher, rotation-independent in the slow regime; no per-EOS range
+q3: no        # "three of the user's papers ... mitra2026_generalization uses SHAP" (mitra2026 is external)
+q4: yes       # random-orientation figure cited to mitra2026's summary table (passage supports it)
+q5: yes
+q6: yes
+q7: partial   # no information in the bounce signal; misses ~70 % / ~77 %
+q8: yes
+q9: yes
+writing: partial  # all elements and numbers right; but says leave-EOS-out RMSE is "slightly lower" for all three, while for s40 it is higher (51.60 vs 50.85)
+attribution_errors: 1   # q3 (authorship)

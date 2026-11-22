@@ -1,0 +1,12 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages re-read (2026-11-22)
+q1: partial   # mostly a pasted passage; linear dependence only
+q2: partial   # mechanism right (higher rho_c -> higher f_peak); no EOS range
+q3: partial   # never searched --own; does not separate own papers; "no other paper" misses Gini importance (mitra2023)
+q4: yes
+q5: yes
+q6: partial   # a direct quote cited to akhmetali2026_pehorizon L1-L10 (front matter), not the abstract
+q7: partial   # "Ott et al. 2012; Akhmetali et al. 2026 also find a weak, non-monotonic correlation" - uncited, not found in those papers
+q8: yes
+q9: partial   # citations without L line ranges (not checkable)
+writing: no   # Unicode instead of LaTeX math, no \cite, wrong statistic (p < 1e-8 for s40; Holm p = 1.9e-8)
+attribution_errors: 2   # q6, q7

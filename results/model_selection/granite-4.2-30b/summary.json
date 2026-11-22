@@ -1,0 +1,204 @@
+{
+ "label": "local-granite-4.2-30b",
+ "spec": "local",
+ "model": "granite-4.2-30b",
+ "rows": [
+  {
+   "id": "q1",
+   "citations": 1,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "richers2017"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 481.0,
+   "tokens": 30549,
+   "diary": false
+  },
+  {
+   "id": "q2",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "afle2021",
+    "richers2017",
+    "villegas2025"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 692.2,
+   "tokens": 70305,
+   "diary": false
+  },
+  {
+   "id": "q3",
+   "citations": 0,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "abylkairov2024_mlcompare",
+    "akhmetali2026_realistic",
+    "mitra2023_ironcore",
+    "sakan2025_entropy"
+   ],
+   "searches": 12,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": false,
+   "not_found": true,
+   "seconds": 688.7,
+   "tokens": 306428,
+   "diary": false
+  },
+  {
+   "id": "q4",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "abylkairov2025_distance",
+    "mitra2026_generalization"
+   ],
+   "searches": 4,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 357.6,
+   "tokens": 82602,
+   "diary": false
+  },
+  {
+   "id": "q5",
+   "citations": 5,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "akhmetali2026_networkeos"
+   ],
+   "searches": 6,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 375.6,
+   "tokens": 177995,
+   "diary": false
+  },
+  {
+   "id": "q6",
+   "citations": 8,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "akhmetali2026_networkpe",
+    "akhmetali2026_pehorizon",
+    "akhmetali2026_realistic"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 712.5,
+   "tokens": 229909,
+   "diary": false
+  },
+  {
+   "id": "q7",
+   "citations": 4,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "mitra2023_ironcore",
+    "ott2012"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 454.4,
+   "tokens": 129332,
+   "diary": false
+  },
+  {
+   "id": "q8",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/mitra2026_generalization.md:L29-L31"
+   ],
+   "refs_without_lines": [
+    "mitra2026_generalization"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 393.4,
+   "tokens": 119146,
+   "diary": false
+  },
+  {
+   "id": "q9",
+   "citations": 6,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "abdikamalov_review2022",
+    "afle2021",
+    "akhmetali2026_networkpe",
+    "mitra2024_eos",
+    "pajkos2021",
+    "pastormarcos2024",
+    "richers2017"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 849.9,
+   "tokens": 256050,
+   "diary": false
+  }
+ ]
+}

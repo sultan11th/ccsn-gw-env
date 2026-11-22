@@ -1,0 +1,199 @@
+{
+ "label": "local-qwen3-coder-30b",
+ "spec": "local",
+ "model": "qwen3-coder-30b",
+ "rows": [
+  {
+   "id": "q1",
+   "citations": 1,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "richers2017"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 3.7,
+   "tokens": 19252,
+   "diary": false
+  },
+  {
+   "id": "q2",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "afle2021",
+    "richers2017"
+   ],
+   "searches": 3,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 11.9,
+   "tokens": 77115,
+   "diary": false
+  },
+  {
+   "id": "q3",
+   "citations": 2,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "mitra2023_ironcore"
+   ],
+   "searches": 10,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": false,
+   "seconds": 11.0,
+   "tokens": 94155,
+   "diary": false
+  },
+  {
+   "id": "q4",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/abylkairov2025_distance.md:L200-L206"
+   ],
+   "refs_without_lines": [
+    "abylkairov2025_distance",
+    "bruel2023",
+    "mitra2026_generalization"
+   ],
+   "searches": 5,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 9.7,
+   "tokens": 93151,
+   "diary": false
+  },
+  {
+   "id": "q5",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/akhmetali2026_networkeos.md:L234-L242"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_networkeos"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 8.3,
+   "tokens": 52468,
+   "diary": false
+  },
+  {
+   "id": "q6",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/akhmetali2026_realistic.md:L164-L182"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_pehorizon",
+    "akhmetali2026_realistic"
+   ],
+   "searches": 3,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 7.5,
+   "tokens": 43892,
+   "diary": false
+  },
+  {
+   "id": "q7",
+   "citations": 4,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "mitra2023_ironcore"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 6.6,
+   "tokens": 42234,
+   "diary": false
+  },
+  {
+   "id": "q8",
+   "citations": 2,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "mitra2026_generalization"
+   ],
+   "searches": 3,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 8.3,
+   "tokens": 51191,
+   "diary": false
+  },
+  {
+   "id": "q9",
+   "citations": 4,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "abdikamalov2014",
+    "akhmetali2026_pehorizon",
+    "richers2017"
+   ],
+   "searches": 0,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 7.5,
+   "tokens": 43072,
+   "diary": false
+  }
+ ]
+}

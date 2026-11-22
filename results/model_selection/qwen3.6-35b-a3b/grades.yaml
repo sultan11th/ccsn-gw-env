@@ -1,0 +1,12 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages re-read (2026-11-22)
+q1: partial   # content right, but the extreme-regime claim is cited to L17-L25 ("Conclusions"), which does not contain it (it is at L573-L575)
+q2: partial   # definition and sqrt(G rho_c) scaling right; no literature range, "fully captured" overstated
+q3: yes       # SHAP only in mitra2026 (not own); Gini / feature selection in own papers
+q4: yes
+q5: yes
+q6: yes
+q7: yes       # cannot be inferred reliably, max ~70 % accuracy (misses the 77 % of sakan2025)
+q8: partial   # right conclusion, but a direct quote is cited to L31, while it is in the abstract L17
+q9: yes
+writing: no   # credits our leave-EOS-out result to Mitra et al. (fabricated, \cite without passage); requested LEO numbers missing
+attribution_errors: 3   # q1, q8, writing

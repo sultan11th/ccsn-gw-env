@@ -1,0 +1,13 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages re-read (2026-11-22)
+# Ineligible in any case: 5,006 s for the 9 questions (> 60 min). Answers often paste raw passages before the answer.
+q1: partial   # linear regime only; no departure at T/|W| ~ 0.06-0.09 / dependence on A, no slopes
+q2: partial   # softer EOS -> higher f_peak, ~30 Hz nonuniform-matter effect; no range, no sqrt(G rho_c) scaling; "Richers et al. observed" cited to afle2021 (secondhand)
+q3: no        # token budget reached (306,428 of 300,000), no final answer
+q4: yes       # 20 / 80 / 100 kpc optimal, ~10 kpc random for A+
+q5: partial   # "yes, improves"; uniform sky coverage mentioned, but no numbers and no "reach not necessarily extended"
+q6: yes       # TD degraded, FD robust; pehorizon abstract quoted
+q7: partial   # not contained in the bounce signal (mitra2023); misses ~70 % and ~77 %
+q8: yes
+q9: partial   # physics right, but the ontology (required by the question) was not used
+writing: no   # unescaped "95 %" comments out the rest of each line (45 words left); passage L568-L577 not from a search
+attribution_errors: 2   # q2 secondhand citation; writing passage not from search

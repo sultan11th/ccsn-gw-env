@@ -1,0 +1,225 @@
+{
+ "label": "local-qwen3.6-27b",
+ "spec": "local",
+ "model": "qwen3.6-27b",
+ "rows": [
+  {
+   "id": "q1",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 2,
+   "unsearched_list": [
+    "literature/md/richers2017.md:L237-L247",
+    "literature/md/richers2017.md:L247-L260"
+   ],
+   "refs_without_lines": [
+    "richers2017"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 41.5,
+   "tokens": 29956,
+   "diary": false
+  },
+  {
+   "id": "q2",
+   "citations": 5,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/roever2009.md:L209-L219"
+   ],
+   "refs_without_lines": [
+    "afle2021",
+    "akhmetali2026_pehorizon",
+    "andresen2017",
+    "richers2017",
+    "roever2009",
+    "villegas2025"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 73.1,
+   "tokens": 61296,
+   "diary": false
+  },
+  {
+   "id": "q3",
+   "citations": 5,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "akhmetali2026_realistic",
+    "mitra2023_ironcore",
+    "mitra2026_generalization"
+   ],
+   "searches": 11,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": false,
+   "seconds": 87.2,
+   "tokens": 67592,
+   "diary": false
+  },
+  {
+   "id": "q4",
+   "citations": 2,
+   "invalid": 1,
+   "invalid_list": [
+    "literature/md/abylkairov2025_distance.md:L219-L230"
+   ],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/abylkairov2025_distance.md:L212-L218"
+   ],
+   "refs_without_lines": [
+    "abylkairov2025_distance"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 40.8,
+   "tokens": 40131,
+   "diary": false
+  },
+  {
+   "id": "q5",
+   "citations": 4,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 2,
+   "unsearched_list": [
+    "literature/md/akhmetali2026_networkeos.md:L210-L220",
+    "literature/md/akhmetali2026_networkeos.md:L234-L242"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_networkeos"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 42.5,
+   "tokens": 32558,
+   "diary": false
+  },
+  {
+   "id": "q6",
+   "citations": 6,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "akhmetali2026_networkpe",
+    "akhmetali2026_pehorizon",
+    "akhmetali2026_realistic"
+   ],
+   "searches": 4,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 65.9,
+   "tokens": 59532,
+   "diary": false
+  },
+  {
+   "id": "q7",
+   "citations": 9,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 4,
+   "unsearched_list": [
+    "literature/md/mitra2023_ironcore.md:L184-L190",
+    "literature/md/mitra2023_ironcore.md:L195-L206",
+    "literature/md/mitra2023_ironcore.md:L242-L246",
+    "literature/md/mitra2023_ironcore.md:L50-L58"
+   ],
+   "refs_without_lines": [
+    "mitra2023_ironcore",
+    "ott2012",
+    "pajkos2021",
+    "pastormarcos2024"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 67.4,
+   "tokens": 52211,
+   "diary": false
+  },
+  {
+   "id": "q8",
+   "citations": 6,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 2,
+   "unsearched_list": [
+    "literature/md/mitra2026_generalization.md:L295-L295",
+    "literature/md/mitra2026_generalization.md:L295-L309"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_pehorizon",
+    "mitra2026_generalization"
+   ],
+   "searches": 3,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 71.0,
+   "tokens": 51100,
+   "diary": false
+  },
+  {
+   "id": "q9",
+   "citations": 7,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/pajkos2021.md:L192-L194"
+   ],
+   "refs_without_lines": [
+    "abdikamalov2014",
+    "akhmetali2026_networkpe",
+    "akhmetali2026_pehorizon",
+    "richers2017"
+   ],
+   "searches": 3,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 58.2,
+   "tokens": 31155,
+   "diary": false
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# Graded by Claude Opus 5.5 against eval/queries.yaml `expected`, passages re-read (2026-11-22)
+q1: partial   # linear dependence only; no regime limits or slopes
+q2: partial   # generalised two EOS pairs (15, 30 Hz) to "EOS vary by 15-30 Hz"; real spread ~100 Hz
+q3: yes       # no SHAP in own papers; Gini importance / feature selection named
+q4: partial   # distances right; wrongly says Mitra 2026 investigated detector distances
+q5: yes
+q6: yes
+q7: partial   # bounce signal lacks iron-core information; misses the ~70 % / ~77 % accuracies
+q8: yes
+q9: yes

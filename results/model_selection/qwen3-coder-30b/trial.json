@@ -1,0 +1,38 @@
+{
+ "model": "qwen3-coder-30b",
+ "server": "vLLM 0.32.0, Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8, --max-model-len 131072 --max-num-seqs 8 --gpu-memory-utilization 0.92 --enable-auto-tool-choice --tool-call-parser qwen3_coder",
+ "context": 131072,
+ "started": "2026-11-22T14:02:20",
+ "questions": {
+  "seconds": 75,
+  "tokens": {
+   "requests": 74,
+   "prompt": 509388,
+   "completion": 7142,
+   "errors": 0
+  }
+ },
+ "writing": {
+  "seconds": 25,
+  "tokens": {
+   "requests": 19,
+   "prompt": 191298,
+   "completion": 2771,
+   "errors": 0
+  },
+  "exit_code": 0,
+  "written": true,
+  "words": 140,
+  "numbers_not_in_results": [],
+  "citations": {
+   "valid": [
+    "literature/md/villegas2025.md:L37-L39"
+   ],
+   "invalid": [],
+   "unsearched": [],
+   "tex_unknown": [],
+   "tex_without_passage": []
+  }
+ },
+ "finished": "2026-11-22T14:03:59"
+}

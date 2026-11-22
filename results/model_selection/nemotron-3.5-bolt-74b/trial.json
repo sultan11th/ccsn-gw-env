@@ -1,0 +1,38 @@
+{
+ "model": "nemotron-3.5-bolt-74b",
+ "server": "llama.cpp e300919, NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf, -c 131072 -ngl 99 -fa on --jinja --parallel 1 (all on GPU)",
+ "context": 131072,
+ "started": "2026-11-22T15:31:00",
+ "questions": {
+  "seconds": 588,
+  "tokens": {
+   "requests": 59,
+   "prompt": 542018,
+   "completion": 51155,
+   "errors": 0
+  }
+ },
+ "writing": {
+  "seconds": 179,
+  "tokens": {
+   "requests": 12,
+   "prompt": 192885,
+   "completion": 16246,
+   "errors": 0
+  },
+  "exit_code": 0,
+  "written": true,
+  "words": 164,
+  "numbers_not_in_results": [],
+  "citations": {
+   "valid": [
+    "literature/md/richers2017.md:L327-L332"
+   ],
+   "invalid": [],
+   "unsearched": [],
+   "tex_unknown": [],
+   "tex_without_passage": []
+  }
+ },
+ "finished": "2026-11-22T15:43:47"
+}

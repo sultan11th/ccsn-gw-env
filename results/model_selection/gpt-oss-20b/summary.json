@@ -1,0 +1,203 @@
+{
+ "label": "local-gpt-oss-20b",
+ "spec": "local",
+ "model": "gpt-oss-20b",
+ "rows": [
+  {
+   "id": "q1",
+   "citations": 1,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "richers2017"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 5.1,
+   "tokens": 16608,
+   "diary": false
+  },
+  {
+   "id": "q2",
+   "citations": 2,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "afle2021",
+    "richers2017"
+   ],
+   "searches": 4,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 11.5,
+   "tokens": 113898,
+   "diary": false
+  },
+  {
+   "id": "q3",
+   "citations": 1,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "mitra2026_generalization"
+   ],
+   "searches": 4,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": true,
+   "seconds": 5.6,
+   "tokens": 36989,
+   "diary": false
+  },
+  {
+   "id": "q4",
+   "citations": 1,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/abylkairov2025_distance.md:L200-L220"
+   ],
+   "refs_without_lines": [
+    "abylkairov2025_distance"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 5.8,
+   "tokens": 17164,
+   "diary": false
+  },
+  {
+   "id": "q5",
+   "citations": 2,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 2,
+   "unsearched_list": [
+    "literature/md/akhmetali2026_networkeos.md:L170-L190",
+    "literature/md/akhmetali2026_networkeos.md:L236-L240"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_networkeos"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 48.9,
+   "tokens": 68573,
+   "diary": false
+  },
+  {
+   "id": "q6",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/akhmetali2026_pehorizon.md:L1-L10"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_pehorizon",
+    "akhmetali2026_realistic"
+   ],
+   "searches": 6,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 12.8,
+   "tokens": 106756,
+   "diary": false
+  },
+  {
+   "id": "q7",
+   "citations": 2,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/mitra2023_ironcore.md:L240-L246"
+   ],
+   "refs_without_lines": [
+    "mitra2023_ironcore"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 6.9,
+   "tokens": 43707,
+   "diary": false
+  },
+  {
+   "id": "q8",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/mitra2026_generalization.md:L30-L35"
+   ],
+   "refs_without_lines": [
+    "mitra2026_generalization"
+   ],
+   "searches": 7,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 23.1,
+   "tokens": 157723,
+   "diary": false
+  },
+  {
+   "id": "q9",
+   "citations": 0,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "abdikamalov2014",
+    "afle2021",
+    "akhmetali2026_networkpe",
+    "richers2017"
+   ],
+   "searches": 13,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 18.8,
+   "tokens": 190367,
+   "diary": false
+  }
+ ]
+}

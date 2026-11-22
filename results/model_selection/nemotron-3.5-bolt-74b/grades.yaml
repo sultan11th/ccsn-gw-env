@@ -1,0 +1,12 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages re-read (2026-11-22)
+q1: yes       # linear at low rotation, similar slope for all EOS, departure at 0.06-0.09 depending on A
+q2: partial   # literature part right; data claim wrong: "mean f_peak ~670 Hz (HShen, HShenH)" but data.py stats gives 746 Hz (lowest mean); SFHx 881 / SFHo 874 right
+q3: yes       # SHAP only in external mitra2026_generalization; Gini / feature selection in own papers
+q4: yes       # 20/80/100 kpc optimal, ~10 / 30 kpc random, approximate upper limits
+q5: yes       # AUC 0.67->0.76, sky fraction 0.69->0.93, reach not necessarily extended
+q6: yes       # FD robust, paper conclusion quoted; TD drop attributed correctly
+q7: partial   # ~70 % (mitra2023) right; misses the ~77 % of sakan2025_entropy
+q8: yes       # R^2 (0.70,0.67,0.60) random CV vs negative LOEO; some citations given as bare [Lx-Ly] without the file
+q9: yes       # ontology used; amplitude, f_peak, regimes
+writing: yes  # all elements incl. Holm p and 5 % margin; numcheck clean; L327-L332 contains the linear-regime conclusion
+attribution_errors: 1   # q2 data value misreported

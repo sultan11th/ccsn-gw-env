@@ -173,6 +173,20 @@ def checker_and_diary():
         check("citecheck: valid / not-from-search / invalid are separated",
               r["valid"] == sorted([f"literature/md/{key}.md:L12-L15", f"literature/md/{key}.md:L25-L26"])
               and r["unsearched"] == [f"literature/md/{key}.md:L25-L26"] and len(r["invalid"]) == 2, str(r))
+    if md:
+        t = (f"[1] 9.10  literature/md/{key}.md:L10-L20 § Intro\n"
+             f"A claim~\\cite{{{key}}}. % [literature/md/{key}.md:L12-L15]\n"
+             f"Another~\\cite{{{md[-1].stem}}} and \\cite{{nosuchkey}}.\n")
+        r = citecheck.check(t, {key, md[-1].stem})
+        check("citecheck: LaTeX \\cite without passage and unknown keys are flagged",
+              r["valid"] == [f"literature/md/{key}.md:L12-L15"] and r["tex_unknown"] == ["nosuchkey"]
+              and r["tex_without_passage"] == ([md[-1].stem] if md[-1].stem != key else []), str(r))
+    import numcheck
+    tex = Path(tempfile.mkdtemp(prefix="ccsn_num_")) / "s.tex"
+    tex.write_text("Error $95.67$~cm and 7{,}438 runs, but also 41.37~cm % 99.99 in a comment\n", encoding="utf-8")
+    miss = numcheck.check(tex)
+    check("numcheck: result numbers pass, an invented number is reported", miss == ["41.37"], str(miss))
+    shutil.rmtree(tex.parent, ignore_errors=True)
     tmp = Path(tempfile.mkdtemp(prefix="ccsn_diary_")) / "diary.md"
     diary.append_entry("Q?", "python3 src/search.py q", "A [x]", "sed -n '1,2p' f", model="local:test",
                        checks="1 valid", path=tmp)

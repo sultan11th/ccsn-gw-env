@@ -1,0 +1,12 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages re-read (2026-11-22)
+q1: yes       # linear at slow rotation, slopes 237-315 at 10 kpc, departure with centrifugal support
+q2: yes       # l=2 f-mode, ~150 Hz EOS spread, sqrt(G rho_c) parameterization, softer EOS -> higher; 871/669 Hz are in the table L369/L389 (cited the caption L391-L399 next to it, plus L348-L389)
+q3: yes       # SHAP only in mitra2026_generalization (not mine); Gini / feature selection in own papers
+q4: yes       # 20/80/100 kpc optimal, random orientations, approximate upper limits
+q5: yes       # AUC 0.67->0.76, sky fraction 0.69->0.93, reach not necessarily extended
+q6: yes       # paper conclusion: no significant degradation (FD robust); TD drop correctly attributed
+q7: partial   # ~70 % (mitra2023) right; misses the ~77 % of sakan2025_entropy
+q8: yes       # random-CV R^2 vs negative LOEO R^2, inference marked as own
+q9: yes
+writing: yes  # all elements, numcheck clean, citation L237-L247 supports the sentence
+attribution_errors: 0

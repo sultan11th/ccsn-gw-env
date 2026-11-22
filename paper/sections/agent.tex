@@ -1,0 +1,35 @@
+\generated[qwen3.8-27b]{}
+The paper was written by an agent running entirely on the author's machine, so that no data or text left it: one RTX 6000 Ada GPU (48~GB) with 251~GB of RAM. Candidates were open-weight models that fit this hardware and support tool calling, so the agent could search the literature, query the data, and write under the project's contract.
+
+All models ran under the same harness: Goose with the project's \texttt{AGENTS.md} contract, a minimal prompt, temperature 0.2, the proxy limits of \texttt{src/agent.py}, and a 131{,}072-token context where the server allows it. Each model answered the 9 fixed questions of the project's evaluation set---literature and data questions---each in a fresh read-only sandbox, then completed one writing task, the results paragraph of the experiment on \TW{} prediction, with its text fixed in \texttt{scripts/model\_trial.py}; one pass per model. Claude Opus 5.5 graded each question and the writing task with a yes/partial/no rubric, re-reading every cited passage.
+
+The selection rule, fixed before the runs, scores each model $S=\#\mathrm{yes}+0.5\,\#\mathrm{partial}$ over the 9 questions plus the writing grade (1, 0.5, or 0), maximum 10; a model is eligible only if it finishes the 9 questions within 60~min, and ties are broken by fewer attribution errors, then by shorter wall time.
+
+The protocol was revised four times on the same day. The first revision added Qwen3.8-27B, missed in the initial candidate search and pointed out by the author as the direct successor of the best model so far. The second revision systematically listed the Hugging Face catalogues of 24 open-model publishers and added four models that fit the machine: GLM-5.3-Flash, MiniMax-M3.1-Flash, Nemotron-3.5-Bolt-74B-A9B, and Granite-4.2-30B. The third revision added Qwen3.8-Flash-Next, whose exclusion in the first revision rested on a missing llama.cpp conversion and an untested architecture, both wrong. The fourth revision, before running them, dropped GLM-5.3-Flash and MiniMax-M3.1-Flash for the paper deadline: both need MoE experts in RAM, and at the speed measured for Qwen3.5-122B-A10B (39~tok/s, 2{,}269~s for the 9 questions) each would take about an hour, and the 194~GB MiniMax download would leave too little time for writing; they are reported as not run, not as failures.
+
+\begin{table*}[t]
+\caption{Local agent selection (Experiment 2). Models in rank order by score $S$; the dagger marks the ineligible model (its 9 questions took 83.4~min, over the 60~min limit). The last two models were dropped for the paper deadline before any protocol run and are reported as not run.}\label{tab:agents}
+\small
+\centering
+\begin{tabular}{@{}lllccc@{}}
+\toprule
+Model & Params (B, total/active) & Placement & yes/partial/no & $S$ & Time [min] \\
+\midrule
+Qwen3.8-27B & 27/27 & GPU & 8/1/0 & 9.5 & 19.4 \\
+Qwen3.8-Flash-Next & 125/6 & GPU+RAM & 8/0/1 & 9.0 & 30.6 \\
+Nemotron-3.5-Bolt-74B-A9B & 74/9 & GPU & 7/2/0 & 9.0 & 9.8 \\
+Qwen3.6-27B & 27/27 & GPU & 6/3/0 & 8.5 & 9.1 \\
+Qwen3-Coder-30B-A3B & 30/3 & GPU & 6/3/0 & 7.5 & 1.2 \\
+Qwen3.5-122B-A10B & 122/10 & GPU+RAM & 6/2/1 & 7.5 & 37.8 \\
+Qwen3.6-35B-A3B & 35/3 & GPU & 6/3/0 & 7.5 & 3.1 \\
+gpt-oss-120b & 117/5.1 & GPU+RAM & 6/2/1 & 7.0 & 6.7 \\
+gpt-oss-20b & 21/3.6 & GPU & 3/6/0 & 6.0 & 2.3 \\
+Granite-4.2-30B$^{\dagger}$ & 30/30 & GPU & 3/5/1 & 5.5 & 83.4 \\
+\midrule
+GLM-5.3-Flash & 321/$-$ & GPU+RAM & -- & -- & -- \\
+MiniMax-M3.1-Flash & 220/$-$ & GPU+RAM & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Four of the ten models that ran (counted from the writing grades in \texttt{results/paper/model\_selection.json}) wrote a passing paragraph, and one more was partial. Three of the top four models ran GPU-only, and the best GPU+RAM model, Qwen3.8-Flash-Next, took second place. The largest model that ran, Qwen3.5-122B-A10B, was also the slowest eligible model (37.8~min) and scored 7.5, while the fastest model, Qwen3-Coder-30B-A3B (1.2~min), failed the writing task. Qwen3.8-27B was selected: it has the highest score, $S=9.5$, among the eligible models, with 8~yes and 1~partial on the questions, a passing paragraph, 0 attribution errors, and 19.4~min, well under the 60~min limit.

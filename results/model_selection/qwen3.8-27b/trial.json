@@ -1,0 +1,51 @@
+{
+ "model": "qwen3.8-27b",
+ "server": "vLLM 0.32.0, Qwen/Qwen3.8-27B-FP8, --max-model-len 131072 --max-num-seqs 8 --gpu-memory-utilization 0.92 --language-model-only --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder",
+ "context": 131072,
+ "started": "2026-11-22T15:02:52",
+ "questions": {
+  "seconds": 1162,
+  "tokens": {
+   "requests": 65,
+   "prompt": 611944,
+   "completion": 32096,
+   "errors": 0
+  }
+ },
+ "writing": {
+  "seconds": 384,
+  "tokens": {
+   "requests": 18,
+   "prompt": 306908,
+   "completion": 10427,
+   "errors": 0
+  },
+  "exit_code": 0,
+  "written": true,
+  "words": 168,
+  "numbers_not_in_results": [],
+  "citations": {
+   "valid": [
+    "literature/md/richers2017.md:L237-L247"
+   ],
+   "invalid": [],
+   "unsearched": [],
+   "tex_unknown": [],
+   "tex_without_passage": [
+    "abdikamalov2014",
+    "abylkairov2024_mlcompare",
+    "abylkairov2025_distance",
+    "afle2021",
+    "akhmetali2026_networkeos",
+    "dimmelmeier2007_prl",
+    "dimmelmeier2008",
+    "edwards2021",
+    "engels2014",
+    "mitra2024_eos",
+    "mitra2026_generalization",
+    "pastormarcos2024"
+   ]
+  }
+ },
+ "finished": "2026-11-22T15:28:38"
+}

@@ -1,0 +1,12 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages re-read (2026-11-22)
+q1: yes       # linear for T/|W| <~ 0.06, departure with A, extreme regime
+q2: partial   # data numbers now labelled as the local dataset (ok), but calls SFHx "stiff" while saying softer EOS give higher f_peak; no literature range
+q3: yes       # SHAP only in mitra2026_generalization; Gini / feature selection in own papers
+q4: partial   # distances right; one citation to L219-L230 of a 223-line file (invented range)
+q5: yes
+q6: yes
+q7: partial   # cannot be inferred reliably; misses the ~70 % / ~77 % accuracies
+q8: yes
+q9: yes
+writing: yes  # all elements, numcheck clean, citation L237-L247 supports the sentence
+attribution_errors: 1   # q4 invented line range

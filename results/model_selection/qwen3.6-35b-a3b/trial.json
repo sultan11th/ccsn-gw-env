@@ -1,0 +1,42 @@
+{
+ "model": "qwen3.6-35b-a3b",
+ "server": "vLLM 0.32.0, Qwen/Qwen3.6-35B-A3B-FP8, --max-model-len 131072 --max-num-seqs 8 --gpu-memory-utilization 0.92 --language-model-only --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder",
+ "context": 131072,
+ "started": "2026-11-22T13:50:53",
+ "questions": {
+  "seconds": 187,
+  "tokens": {
+   "requests": 78,
+   "prompt": 868982,
+   "completion": 31270,
+   "errors": 0
+  }
+ },
+ "writing": {
+  "seconds": 45,
+  "tokens": {
+   "requests": 22,
+   "prompt": 309092,
+   "completion": 6283,
+   "errors": 0
+  },
+  "exit_code": 0,
+  "written": true,
+  "words": 174,
+  "numbers_not_in_results": [],
+  "citations": {
+   "valid": [
+    "literature/md/richers2017.md:L237-L247"
+   ],
+   "invalid": [],
+   "unsearched": [
+    "literature/md/richers2017.md:L237-L247"
+   ],
+   "tex_unknown": [],
+   "tex_without_passage": [
+    "mitra2026_generalization"
+   ]
+  }
+ },
+ "finished": "2026-11-22T13:54:46"
+}

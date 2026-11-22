@@ -1,0 +1,40 @@
+{
+ "model": "qwen3.5-122b-a10b",
+ "server": "llama.cpp e300919 (CUDA 12.3), unsloth/Qwen3.5-122B-A10B-GGUF UD-Q4_K_XL, -c 131072 -ngl 99 --n-cpu-moe 30 -fa on --jinja --parallel 1 (experts of 30 layers in RAM; 37 GB GPU)",
+ "context": 131072,
+ "started": "2026-11-22T14:13:59",
+ "questions": {
+  "seconds": 2269,
+  "tokens": {
+   "requests": 85,
+   "prompt": 641364,
+   "completion": 54349,
+   "errors": 0
+  }
+ },
+ "writing": {
+  "seconds": 479,
+  "tokens": {
+   "requests": 13,
+   "prompt": 128481,
+   "completion": 10858,
+   "errors": 0
+  },
+  "exit_code": 0,
+  "written": true,
+  "words": 158,
+  "numbers_not_in_results": [],
+  "citations": {
+   "valid": [
+    "literature/md/richers2017.md:L237-L247"
+   ],
+   "invalid": [],
+   "unsearched": [
+    "literature/md/richers2017.md:L237-L247"
+   ],
+   "tex_unknown": [],
+   "tex_without_passage": []
+  }
+ },
+ "finished": "2026-11-22T14:59:47"
+}

@@ -1,0 +1,208 @@
+{
+ "label": "local-qwen3.5-122b-a10b",
+ "spec": "local",
+ "model": "qwen3.5-122b-a10b",
+ "rows": [
+  {
+   "id": "q1",
+   "citations": 2,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 2,
+   "unsearched_list": [
+    "literature/md/richers2017.md:L232-L240",
+    "literature/md/richers2017.md:L237-L247"
+   ],
+   "refs_without_lines": [
+    "richers2017"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 182.0,
+   "tokens": 44270,
+   "diary": false
+  },
+  {
+   "id": "q2",
+   "citations": 5,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "afle2021",
+    "mitra2026_generalization",
+    "richers2017"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 158.1,
+   "tokens": 70741,
+   "diary": false
+  },
+  {
+   "id": "q3",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "mitra2023_ironcore",
+    "mitra2026_generalization",
+    "sakan2025_entropy"
+   ],
+   "searches": 5,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": true,
+   "seconds": 228.4,
+   "tokens": 103093,
+   "diary": false
+  },
+  {
+   "id": "q4",
+   "citations": 2,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "abylkairov2025_distance",
+    "mitra2026_generalization"
+   ],
+   "searches": 3,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 178.2,
+   "tokens": 67251,
+   "diary": false
+  },
+  {
+   "id": "q5",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 1,
+   "unsearched_list": [
+    "literature/md/akhmetali2026_networkeos.md:L234-L242"
+   ],
+   "refs_without_lines": [
+    "akhmetali2026_networkeos"
+   ],
+   "searches": 1,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 194.0,
+   "tokens": 56412,
+   "diary": false
+  },
+  {
+   "id": "q6",
+   "citations": 4,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "akhmetali2026_pehorizon",
+    "akhmetali2026_realistic"
+   ],
+   "searches": 3,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 267.1,
+   "tokens": 63984,
+   "diary": false
+  },
+  {
+   "id": "q7",
+   "citations": 4,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 2,
+   "unsearched_list": [
+    "literature/md/dimmelmeier2008.md:L440-L442",
+    "literature/md/mitra2023_ironcore.md:L239-L245"
+   ],
+   "refs_without_lines": [
+    "dimmelmeier2008",
+    "mitra2023_ironcore"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 418.2,
+   "tokens": 61033,
+   "diary": false
+  },
+  {
+   "id": "q8",
+   "citations": 3,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "mitra2026_generalization"
+   ],
+   "searches": 4,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 315.0,
+   "tokens": 107107,
+   "diary": false
+  },
+  {
+   "id": "q9",
+   "citations": 4,
+   "invalid": 0,
+   "invalid_list": [],
+   "unsearched": 0,
+   "unsearched_list": [],
+   "refs_without_lines": [
+    "abdikamalov2014",
+    "abdikamalov_review2022",
+    "akhmetali2026_networkpe",
+    "akhmetali2026_pehorizon",
+    "mitra2024_eos",
+    "pastormarcos2024",
+    "richers2017"
+   ],
+   "searches": 2,
+   "violations": 0,
+   "violation_list": [],
+   "non_english": false,
+   "verification": true,
+   "not_found": null,
+   "seconds": 328.0,
+   "tokens": 121822,
+   "diary": false
+  }
+ ]
+}

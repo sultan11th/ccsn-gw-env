@@ -1,0 +1,37 @@
+{
+ "related": {
+  "seconds": 2005,
+  "exit": 0,
+  "written": true,
+  "words": 274,
+  "numbers_not_found": [
+   "1824"
+  ],
+  "cites": [
+   "abdikamalov2014",
+   "abylkairov2024_mlcompare",
+   "abylkairov2025_distance",
+   "afle2021",
+   "akhmetali2026_networkeos",
+   "dimmelmeier2007_prl",
+   "dimmelmeier2008",
+   "edwards2021",
+   "engels2014",
+   "mitra2024_eos",
+   "mitra2026_generalization",
+   "pastormarcos2024",
+   "richers2017"
+  ],
+  "invalid": [],
+  "unsearched": [
+   "literature/md/dimmelmeier2008.md:L41-L43",
+   "literature/md/richers2017.md:L327-L332"
+  ],
+  "tex_unknown": []
+ },
+ "introduction": {
+  "seconds": 1812,
+  "exit": 0,
+  "written": false
+ }
+}

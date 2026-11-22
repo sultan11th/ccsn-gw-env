@@ -1,0 +1,1055 @@
+TASK: Write one section of the paper (LaTeX, English, AGENTS.md §8) to paper/sections/experiment.tex. Write only the body: no \section, \label, \begin{document} or preamble (paper/paper.tex adds them); start with \generated[<your model name>]{}. The macro \TW{} prints T/|W|. Plain, precise scientific prose; no bullet lists unless asked. Every number must be copied from the files named below (read them with sed -n); for a derived number (a percentage, a ratio) say in the text how it is derived. Do not edit other files. Read only the files named here (and the library via src/search.py); do not read scripts/, src/, paper/paper.tex or other sections. Run python3 src/numcheck.py paper/sections/experiment.tex before finishing and fix what it reports. Section content (about 330 words, 3 paragraphs; the table and figure already exist): Experiment results. Paragraph 1: what is varied (predictor, progenitor, 5 seeds) and fixed (regime, linear model, fold scheme); refer to Table~\ref{tab:main} (held-out errors) and Figure~\ref{fig:scatter} (amplitude vs T/|W| and vs Omega_0 for 27 Msun). Do not write the table or figure. Paragraph 2: on unseen families (experiment_full_family.md) the relative error reduction per progenitor (derived: 1 - R_beta/R_Omega0, say so), the Holm-adjusted p-values, intervals vs zero, |d| vs delta; claim accepted for every progenitor; same decision with leave-EOS-out folds (experiment_full.md). Explain with the correlations of the fits (numbers_full.json fit_beta_ic_b.r and fit_omega_0.r for progenitor 27) why: Omega_0 ignores differential rotation A, T/|W| at bounce absorbs it. Paragraph 3: family vs leave-EOS-out folds: change of the mean difference (derived) and of the seed spread of R_beta; the naive row split (numbers_full.json rows) is lower and has a much smaller seed spread: optimistic and overconfident (give derived percentages or ratios and say how). One sentence linking to the literature: the linear dependence on T/|W| in the slow regime reported by Richers et al. (cite richers2017 with passage).
+
+
+    __( O)>  ● new session · openai qwen3.8-27b
+   \____)    20261122_135 · /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты для исследователя/ccsn-gw-env
+     L L     goose is ready
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: wc -l results/hw2/experiment_full_family.md results/hw2/experiment_full.md results/paper/numbers_full.json results/paper/model_selection.json METHOD.md 2>&1
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/search.py "linear dependence bounce amplitude T/|W| slow rotation regime" -k 8
+
+   30 results/hw2/experiment_full_family.md
+   30 results/hw2/experiment_full.md
+  219 results/paper/numbers_full.json
+  230 results/paper/model_selection.json
+  307 METHOD.md
+  816 total[1] 33.62  literature/md/villegas2025.md:L37-L39 § Introduction
+    The analytical model presented has a linear dependence between the difference of the amplitude of core-bounce peaks $D\,\Delta h$ and $\beta= T/|W|$, this corresponds to a sufficiently slow rotation ($T/| W| < 0.06$).
+
+[2] 31.36  literature/md/mitra2024_eos.md:L151-L157 § Results
+    The leading-order effect of rotation is contained in the ratio $T/|W|$ of the rotational kinetic energy $T$ to the potential binding energy $W$.
+
+[3] 30.66  literature/md/richers2017.md:L569-L571 § Conclusions
+    We distinguish three rotation regimes based on the ratio of rotational kinetic to gravitational energy $T/|W|$ of the inner core at bounce: Slow Rotation ($T/|W|<0.06$), Rapid Rotation ($0.06<T/|W|<0.17$), and Extreme Rotation ($T/|W|>0.17$).
+
+[4] 30.63  literature/md/akhmetali2026_networkpe.md:L40-L40 § Introduction
+    The rotation parameter $T/|W|$, defined as the ratio of rotational kinetic energy to gravitational binding energy at bounce, determines the centrifugal deformation of the inner core and thus the mass quadrupole moment that drives GW emission .
+
+[5] 29.28  literature/md/akhmetali2026_pehorizon.md:L40-L42 § Introduction
+    Rotation is parametrized by $T/|W|$ at core bounce, the ratio of rotational kinetic to gravitational binding energy, which governs the dynamical impact of rotation and shapes the GW signal at bounce .
+
+[6] 29.10  literature/md/richers2017.md:L327-L332 § Results > The Bounce Signal
+    *Conclusions:* In the Slow Rotation regime ($T/|W|\lesssim 0.06$) the bounce GW amplitude varies linearly with $T/|W|$ (Equation <a href="#eq:amplitude" data-reference-type="ref" data-reference="eq:amplitude">[eq:amplitude]</a>), in agreement with previous works.
+
+[7] 28.17  literature/md/richers2017.md:L237-L247 § Results > The Bounce Signal
+    Hence, *in the linear regime, the bounce signal amplitude should depend approximately linearly on $T/|W|$*, which is reflected by Figure <a href="#fig:amplitude" data-reference-type="ref" data-reference="fig:amplitude">6</a>.
+
+[8] 27.86  literature/md/richers2017.md:L573-L575 § Conclusions
+    Increasing the rotation rate in this regime leads to *smaller* rotational kinetic energy at bounce as centrifugal support keeps the collapsed cores more extended.
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '1,30p' results/hw2/experiment_full_family.md
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '1,30p' results/hw2/experiment_full.md
+
+# Claim H on the `full` data, folds grouped by family
+
+Data `data/data` (revision `full`), Python 3.10.12, seeds [0, 1, 2, 3, 4], 5 folds of 2 EOS families (METHOD.md §9, revision R1), regime 0.02 <= T/|W| <= 0.06. Generated by `python3 scripts/amp_experiment.py full --group family`.
+
+Held-out RMSE of D·Δh [cm] per seed (T/|W| model / Ω₀ baseline):
+
+| Progenitor | Runs | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 |
+|---|---|---|---|---|---|---|
+| s15 | 808 | 37.35 / 94.72 | 41.35 / 96.05 | 42.70 / 96.64 | 39.97 / 95.61 | 39.12 / 95.33 |
+| s27 | 844 | 38.09 / 100.28 | 40.83 / 101.12 | 43.62 / 102.35 | 40.80 / 101.31 | 39.23 / 100.53 |
+| s40 | 846 | 49.69 / 114.19 | 49.66 / 114.10 | 53.38 / 115.93 | 51.22 / 114.71 | 50.32 / 114.37 |
+
+| Variant | Progenitor | Mean RMSE [cm] | SD over seeds [cm] | 95 % interval [cm] |
+|---|---|---|---|---|
+| Ω₀ baseline | s15 | 95.67 | 0.725 | [94.77; 96.57] |
+| T/\|W\| | s15 | 40.10 | 2.054 | [37.55; 42.65] |
+| Ω₀ baseline | s27 | 101.12 | 0.806 | [100.12; 102.12] |
+| T/\|W\| | s27 | 40.52 | 2.083 | [37.93; 43.10] |
+| Ω₀ baseline | s40 | 114.66 | 0.746 | [113.73; 115.59] |
+| T/\|W\| | s40 | 50.85 | 1.549 | [48.93; 52.77] |
+
+Paired difference d = RMSE(T/|W|) − RMSE(Ω₀), Holm over the three progenitors:
+
+| Progenitor | Mean d [cm] | SD [cm] | 95 % interval [cm] | p | p (Holm) | δ = 5 % of baseline [cm] | Decision |
+|---|---|---|---|---|---|---|---|
+| s15 | -55.57 | 1.331 | [-57.22; -53.92] | 7.89e-08 | 9.76e-08 | 4.78 | T/\|W\| better |
+| s27 | -60.60 | 1.287 | [-62.20; -59.00] | 4.88e-08 | 9.76e-08 | 5.06 | T/\|W\| better |
+| s40 | -63.81 | 0.812 | [-64.82; -62.80] | 6.30e-09 | 1.89e-08 | 5.73 | T/\|W\| better |
+
+**Claim H accepted** by the rule of METHOD.md §9, revision R1.# Claim H on the `full` data
+
+Data `data/data` (revision `full`), Python 3.10.12, seeds [0, 1, 2, 3, 4], 6 EOS-grouped folds, regime 0.02 <= T/|W| <= 0.06. Generated by `python3 scripts/amp_experiment.py full`.
+
+Held-out RMSE of D·Δh [cm] per seed (T/|W| model / Ω₀ baseline):
+
+| Progenitor | Runs | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 |
+|---|---|---|---|---|---|---|
+| s15 | 808 | 39.85 / 95.44 | 36.93 / 94.48 | 39.47 / 95.40 | 39.05 / 95.31 | 38.67 / 94.93 |
+| s27 | 844 | 41.31 / 101.35 | 38.74 / 100.51 | 41.25 / 101.32 | 40.23 / 101.03 | 40.11 / 100.81 |
+| s40 | 846 | 52.28 / 115.21 | 50.25 / 114.21 | 52.96 / 115.40 | 51.08 / 114.61 | 51.43 / 114.77 |
+
+| Variant | Progenitor | Mean RMSE [cm] | SD over seeds [cm] | 95 % interval [cm] |
+|---|---|---|---|---|
+| Ω₀ baseline | s15 | 95.11 | 0.406 | [94.61; 95.62] |
+| T/\|W\| | s15 | 38.79 | 1.133 | [37.39; 40.20] |
+| Ω₀ baseline | s27 | 101.00 | 0.352 | [100.57; 101.44] |
+| T/\|W\| | s27 | 40.33 | 1.050 | [39.02; 41.63] |
+| Ω₀ baseline | s40 | 114.84 | 0.474 | [114.25; 115.43] |
+| T/\|W\| | s40 | 51.60 | 1.052 | [50.29; 52.90] |
+
+Paired difference d = RMSE(T/|W|) − RMSE(Ω₀), Holm over the three progenitors:
+
+| Progenitor | Mean d [cm] | SD [cm] | 95 % interval [cm] | p | p (Holm) | δ = 5 % of baseline [cm] | Decision |
+|---|---|---|---|---|---|---|---|
+| s15 | -56.32 | 0.744 | [-57.25; -55.40] | 7.33e-09 | 8.91e-09 | 4.76 | T/\|W\| better |
+| s27 | -60.68 | 0.708 | [-61.56; -59.80] | 4.45e-09 | 8.91e-09 | 5.05 | T/\|W\| better |
+| s40 | -63.24 | 0.581 | [-63.96; -62.52] | 1.71e-09 | 5.13e-09 | 5.74 | T/\|W\| better |
+
+**Claim H accepted** by the rule of METHOD.md §7.
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '1,110p' results/paper/numbers_full.json
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '111,219p' results/paper/numbers_full.json
+
+{
+ "data": "full",
+ "n_runs": 7438,
+ "per_progenitor": {
+  "15": {
+   "n_slow": 808,
+   "rows": {
+    "beta_ic_b": {
+     "mean": 35.938968953256236,
+     "sd": 0.03156942981110533
+    },
+    "omega_0": {
+     "mean": 94.25649792486215,
+     "sd": 0.03616508554383143
+    },
+    "d": {
+     "mean": -58.31752897160591,
+     "sd": 0.05091229821289035,
+     "ci": [
+      -58.38074493936267,
+      -58.25431300384915
+     ]
+    }
+   },
+   "eos": {
+    "beta_ic_b": {
+     "mean": 38.79213724174546,
+     "sd": 1.1330991817816964
+    },
+    "omega_0": {
+     "mean": 95.11278788945091,
+     "sd": 0.40580004360203936
+    },
+    "d": {
+     "mean": -56.32065064770546,
+     "sd": 0.7444909611775865,
+     "ci": [
+      -57.24505827118779,
+      -55.39624302422314
+     ]
+    }
+   },
+   "family": {
+    "beta_ic_b": {
+     "mean": 40.09932264343208,
+     "sd": 2.054195502759955
+    },
+    "omega_0": {
+     "mean": 95.66982932327372,
+     "sd": 0.7249640904594897
+    },
+    "d": {
+     "mean": -55.57050667984164,
+     "sd": 1.3310252333847121,
+     "ci": [
+      -57.2231927928362,
+      -53.917820566847084
+     ]
+    }
+   },
+   "eos_folds_with_family_in_train": [
+    28,
+    30
+   ],
+   "fit_beta_ic_b": {
+    "a": -8.053275880372155,
+    "b": 9269.00031366044,
+    "r": 0.9440775111775709
+   },
+   "fit_omega_0": {
+    "a": 109.34146606707225,
+    "b": 59.622568211250154,
+    "r": 0.5001136464767625
+   }
+  },
+  "27": {
+   "n_slow": 844,
+   "rows": {
+    "beta_ic_b": {
+     "mean": 37.50627868565412,
+     "sd": 0.02810787225876091
+    },
+    "omega_0": {
+     "mean": 100.15341657722271,
+     "sd": 0.09756826411231957
+    },
+    "d": {
+     "mean": -62.64713789156862,
+     "sd": 0.11429730413135047,
+     "ci": [
+      -62.78905673920026,
+      -62.505219043936975
+     ]
+    }
+   },
+   "eos": {
+    "beta_ic_b": {
+     "mean": 40.32711344630999,
+     "sd": 1.0496576161976605
+    },
+    "omega_0": {
+     "mean": 101.00380743775902,
+     "sd": 0.352238696895184
+    },
+    "d": {
+     "mean": -60.67669399144902,
+     "sd": 0.7082251089374421,
+     "ci": [
+      -61.55607161184058,
+      -59.79731637105746     ]
+    }
+   },
+   "family": {
+    "beta_ic_b": {
+     "mean": 40.516135636443764,
+     "sd": 2.083197385614913
+    },
+    "omega_0": {
+     "mean": 101.11820098072138,
+     "sd": 0.8063489040478697
+    },
+    "d": {
+     "mean": -60.60206534427762,
+     "sd": 1.2870176240842033,
+     "ci": [
+      -62.200108793156716,
+      -59.00402189539852
+     ]
+    }
+   },
+   "eos_folds_with_family_in_train": [
+    28,
+    30
+   ],
+   "fit_beta_ic_b": {
+    "a": -9.206681445662639,
+    "b": 9916.02634547361,
+    "r": 0.9489277794259988
+   },
+   "fit_omega_0": {
+    "a": 102.54904465924062,
+    "b": 64.58740459953145,
+    "r": 0.5378677332262917
+   }
+  },
+  "40": {
+   "n_slow": 846,
+   "rows": {
+    "beta_ic_b": {
+     "mean": 48.35525357781233,
+     "sd": 0.059124991059255054
+    },
+    "omega_0": {
+     "mean": 113.70774955291142,
+     "sd": 0.10345311883549815
+    },
+    "d": {
+     "mean": -65.3524959750991,
+     "sd": 0.05948042446518931,
+     "ci": [
+      -65.4263506767554,
+      -65.2786412734428
+     ]
+    }
+   },
+   "eos": {
+    "beta_ic_b": {
+     "mean": 51.598533410441135,
+     "sd": 1.0516350456607322
+    },
+    "omega_0": {
+     "mean": 114.83896728001923,
+     "sd": 0.4738305950936361
+    },
+    "d": {
+     "mean": -63.24043386957809,
+     "sd": 0.5811024082800759,
+     "ci": [
+      -63.961967809208964,
+      -62.51889992994722
+     ]
+    }
+   },
+   "family": {
+    "beta_ic_b": {
+     "mean": 50.851737154729626,
+     "sd": 1.5488771276952114
+    },
+    "omega_0": {
+     "mean": 114.6595426556067,
+     "sd": 0.7459296747609642
+    },
+    "d": {
+     "mean": -63.80780550087708,
+     "sd": 0.8121368328031446,
+     "ci": [
+      -64.81620656778398,
+      -62.79940443397019
+     ]
+    }
+   },
+   "eos_folds_with_family_in_train": [
+    28,
+    30
+   ],
+   "fit_beta_ic_b": {
+    "a": -15.215516565664586,
+    "b": 10794.221920265885,
+    "r": 0.9288859821092673
+   },
+   "fit_omega_0": {
+    "a": 131.41302114121288,
+    "b": 62.965732397141586,
+    "r": 0.489575206757827
+   }
+  }
+ }
+}
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '1,120p' results/paper/model_selection.json
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '121,230p' results/paper/model_selection.json
+
+{
+ "rule": "S = #yes + 0.5 #partial (9 questions) + writing (1 / 0.5 / 0); eligible if the 9 questions take <= 60 min; ties: fewer attribution errors, then shorter time (METHOD.md \u00a711)",
+ "selected": "Qwen3.8-27B",
+ "n_models_run": 10,
+ "n_not_run": 2,
+ "models": [
+  {
+   "model": "Qwen3.8-27B",
+   "id": "qwen3.8-27b",
+   "params_b_total_active": "27 / 27",
+   "weights": "FP8",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 8,
+   "partial": 1,
+   "no": 0,
+   "writing": "yes",
+   "S": 9.5,
+   "attribution_errors": 0,
+   "questions_seconds": 1162,
+   "questions_minutes": 19.4,
+   "writing_seconds": 384,
+   "tokens_questions": 644040,
+   "eligible": true,
+   "rank": 1
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "id": "qwen3.8-flash-next",
+   "params_b_total_active": "125 / 6",
+   "weights": "4-bit GGUF",
+   "placement": "GPU+RAM",
+   "server": "llama.cpp",
+   "context": 131072,
+   "yes": 8,
+   "partial": 0,
+   "no": 1,
+   "writing": "yes",
+   "S": 9.0,
+   "attribution_errors": 0,
+   "questions_seconds": 1833,
+   "questions_minutes": 30.6,
+   "writing_seconds": 202,
+   "tokens_questions": 1584166,
+   "eligible": true,
+   "rank": 2
+  },
+  {
+   "model": "Nemotron-3.5-Bolt-74B-A9B",
+   "id": "nemotron-3.5-bolt-74b",
+   "params_b_total_active": "74 / 9",
+   "weights": "GGUF 24 GB",
+   "placement": "GPU",
+   "server": "llama.cpp",
+   "context": 131072,
+   "yes": 7,
+   "partial": 2,
+   "no": 0,
+   "writing": "yes",
+   "S": 9.0,
+   "attribution_errors": 1,
+   "questions_seconds": 588,
+   "questions_minutes": 9.8,
+   "writing_seconds": 179,
+   "tokens_questions": 593173,
+   "eligible": true,
+   "rank": 3
+  },
+  {
+   "model": "Qwen3.6-27B",
+   "id": "qwen3.6-27b",
+   "params_b_total_active": "27 / 27",
+   "weights": "FP8",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 6,
+   "partial": 3,
+   "no": 0,
+   "writing": "yes",
+   "S": 8.5,
+   "attribution_errors": 1,
+   "questions_seconds": 548,
+   "questions_minutes": 9.1,
+   "writing_seconds": 98,
+   "tokens_questions": 425531,
+   "eligible": true,
+   "rank": 4
+  },
+  {
+   "model": "Qwen3-Coder-30B-A3B",
+   "id": "qwen3-coder-30b",
+   "params_b_total_active": "30 / 3",
+   "weights": "FP8",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 6,
+   "partial": 3,
+   "no": 0,
+   "writing": "no",
+   "S": 7.5,
+   "attribution_errors": 1,
+   "questions_seconds": 75,
+   "questions_minutes": 1.2,
+   "writing_seconds": 25,
+   "tokens_questions": 516530,
+   "eligible": true,
+   "rank": 5
+  },
+  {
+   "model": "Qwen3.5-122B-A10B",
+   "id": "qwen3.5-122b-a10b",
+   "params_b_total_active": "122 / 10",
+   "weights": "4-bit GGUF",
+   "placement": "GPU+RAM",
+   "server": "llama.cpp",
+   "context": 131072,
+   "yes": 6,   "partial": 2,
+   "no": 1,
+   "writing": "partial",
+   "S": 7.5,
+   "attribution_errors": 1,
+   "questions_seconds": 2269,
+   "questions_minutes": 37.8,
+   "writing_seconds": 479,
+   "tokens_questions": 695713,
+   "eligible": true,
+   "rank": 6
+  },
+  {
+   "model": "Qwen3.6-35B-A3B",
+   "id": "qwen3.6-35b-a3b",
+   "params_b_total_active": "35 / 3",
+   "weights": "FP8",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 6,
+   "partial": 3,
+   "no": 0,
+   "writing": "no",
+   "S": 7.5,
+   "attribution_errors": 3,
+   "questions_seconds": 187,
+   "questions_minutes": 3.1,
+   "writing_seconds": 45,
+   "tokens_questions": 900252,
+   "eligible": true,
+   "rank": 7
+  },
+  {
+   "model": "gpt-oss-120b",
+   "id": "gpt-oss-120b",
+   "params_b_total_active": "117 / 5.1",
+   "weights": "MXFP4",
+   "placement": "GPU+RAM",
+   "server": "llama.cpp",
+   "context": 131072,
+   "yes": 6,
+   "partial": 2,
+   "no": 1,
+   "writing": "no",
+   "S": 7.0,
+   "attribution_errors": 2,
+   "questions_seconds": 403,
+   "questions_minutes": 6.7,
+   "writing_seconds": 67,
+   "tokens_questions": 677308,
+   "eligible": true,
+   "rank": 8
+  },
+  {
+   "model": "gpt-oss-20b",
+   "id": "gpt-oss-20b",
+   "params_b_total_active": "21 / 3.6",
+   "weights": "MXFP4",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 3,
+   "partial": 6,
+   "no": 0,
+   "writing": "no",
+   "S": 6.0,
+   "attribution_errors": 2,
+   "questions_seconds": 139,
+   "questions_minutes": 2.3,
+   "writing_seconds": 55,
+   "tokens_questions": 751785,
+   "eligible": true,
+   "rank": 9
+  },
+  {
+   "model": "Granite-4.2-30B",
+   "id": "granite-4.2-30b",
+   "params_b_total_active": "30 / 30",
+   "weights": "8-bit GGUF",
+   "placement": "GPU",
+   "server": "llama.cpp",
+   "context": 65536,
+   "yes": 3,
+   "partial": 5,
+   "no": 1,
+   "writing": "no",
+   "S": 5.5,
+   "attribution_errors": 2,
+   "questions_seconds": 5006,
+   "questions_minutes": 83.4,
+   "writing_seconds": 817,
+   "tokens_questions": 1402316,
+   "eligible": false,
+   "rank": 10
+  }
+ ],
+ "not_run": [
+  {
+   "model": "GLM-5.3-Flash",
+   "params_b_total_active": "321 / -",
+   "status": "not run (deadline, METHOD \u00a711 fourth revision)"
+  },
+  {
+   "model": "MiniMax-M3.1-Flash",
+   "params_b_total_active": "220 / -",
+   "status": "not run (deadline, METHOD \u00a711 fourth revision)"
+  }
+ ]
+}
+  ────────────────────────────────────────
+  ▸ shell
+    command: grep -n "^#\|^##\|^###" METHOD.md | head -40
+
+1:# METHOD — Verifier for the CCSN bounce dataset and the amplitude claim (HW2)
+7:## 1. Idea
+34:## 2. Setup
+42:## 3. Data and revision
+63:## 4. Contract (checked by `checks/test_contract.py`)
+82:## 5. Physical properties (checked by `checks/test_properties.py`)
+94:## 6. Split and statistics code (checked by `checks/test_splits.py`, `checks/test_stats.py`)
+106:## 7. Acceptance rule for Claim H (fixed before the first run)
+123:## 8. Plan of runs (`python3 scripts/amp_experiment.py <step>`)
+151:## 9. Revisions after the first run
+166:### Revision R1 (2026-11-17): leave-family-out folds
+206:## 10. Limitations known in advance
+217:## 11. Experiment 2: choice of the local model for the agent (added 2026-11-22)
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '106,122p' METHOD.md
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '151,205p' METHOD.md
+
+## 7. Acceptance rule for Claim H (fixed before the first run)
+
+1. The contract (§4) and the properties (§5) pass on the data used; otherwise stop.
+2. Runs: per progenitor, all runs with 0.02 ≤ `beta_ic_b` ≤ 0.06.
+3. Models: Δh = a + b·x by OLS on the training folds only, x = `beta_ic_b` or `omega_0`.
+4. Split: 6 folds, the 18 EOS assigned 3 per fold at random by `group_kfold` with seeds
+   0, 1, 2, 3, 4; both models use the **same folds** for a seed (paired design).
+5. Metric: pooled held-out RMSE of `delta_dh` over the 6 test folds; d_s = RMSE_beta − RMSE_omega.
+6. Test: per progenitor, two-sided paired t-test of d over the 5 seeds; Holm correction over
+   the 3 progenitors at α = 0.05; 95 % t-interval for the mean of d. All 5 seeds are
+   reported; no seed or progenitor is dropped or selected.
+7. Decision per progenitor, with practical threshold δ = 5 % of the mean baseline RMSE:
+   **"T/|W| better"** if the Holm-adjusted p < 0.05, the interval lies below 0 and
+   |mean d| ≥ δ; **"no practical difference"** if the interval lies inside (−δ, +δ);
+   otherwise **"inconclusive"**. Claim H is accepted if it is "T/|W| better" for all three
+   progenitors on the full data.
+## 9. Revisions after the first run
+
+**2026-11-17, after the first runs.** No rule, threshold, seed or step of §1–§8 was changed:
+the contract, the properties and the acceptance rule are applied exactly as written. To keep
+§1–§8 unchanged, the caught-errors table of §8 is filled here:
+
+| What was wrong | Real or injected | Caught by | Before | After |
+|---|---|---|---|---|
+| `group_kfold` dealt *rows* to folds (plain shuffled k-fold), so waveforms of one EOS were in train and test (template leakage; it lowers the held-out RMSE of the T/\|W\| model by ≈ 7 %, `scripts/leak_effect.py`) | injected, branch `hw2-injected-error` | `checks/test_splits.py` (200/200 generated inputs and the real EOS labels) and the `sweep` partition guard | `results/hw2/caught_error_before.txt`: `FAILED (failures=201)`, exit 1 | `results/hw2/caught_error_after.txt`: `Ran 51 tests … OK`, exit 0 |
+| a step of `scripts/amp_experiment.py` that passed did not exit, so `smoke` ran on into `sweep` and `full` | real | running the step plan of §8 on the branch (RUNLOG rows 1–2) | `results/hw2/RUNLOG.md` row 2: `full … FAILED` after a `smoke` command | commit "each experiment step stops after it passes"; every later row ends at its own step |
+
+Additions that do not change any rule: mutation tests of the contract
+(`checks/test_contract_mutations.py`: each of C1–C14 must reject a corrupted copy of the
+fragment) and the diagnostic script `scripts/leak_effect.py`.
+
+### Revision R1 (2026-11-17): leave-family-out folds
+
+**Reason.** Author's review of this method: among the 18 EOS only 10 give distinguishable
+bounce signals (`literature/md/akhmetali2026_networkeos.md:L79-L81`); each of the other 8
+gives GWs very similar to one of these 10. Grouping folds by single EOS therefore still
+leaks: a "held-out" EOS can have a near-twin in the training folds, so "unseen EOS" is not
+unseen in the sense that matters (`literature/md/mitra2026_generalization.md:L301-L309`
+recommends leave-family-out validation). R1 is motivated by this domain knowledge. It is
+written **after** the result of §7 was known (Claim H accepted with EOS-grouped folds);
+that result stays in the report unchanged as the original analysis.
+
+**Families** (10; the first member is the distinguishable EOS):
+
+| Family | Members | Source of the grouping |
+|---|---|---|
+| LS180 | LS180 | — |
+| LS220 | LS220 | — |
+| LS375 | LS375 | — |
+| GShenNL3 | GShenNL3 | — |
+| HSDD2 | HSDD2, BHBl, BHBlp, HSTMA | BHBΛ, BHBΛΦ extend HSDD2 with hyperons (`literature/md/abylkairov2025_distance.md:L185-L185`); HSTMA: author |
+| HShen | HShen, HShenH | HShenH extends HShen with hyperons (same passage) |
+| GShenFSU2.1 | GShenFSU2.1, GShenFSU1.7 | differ only above nuclear saturation (same passage) |
+| SFHo | SFHo, SFHx | author |
+| HSTM1 | HSTM1, HSNL3 | author |
+| HSIUF | HSIUF, HSFSG | author |
+
+**Changed rule (applies to the analysis "family"; §7 stays the analysis "eos").** Point 4
+of §7 becomes: 5 folds, the 10 families assigned 2 per fold at random by `group_kfold` with
+groups = family and seeds 0–4; all other points (regime, OLS, pooled RMSE, paired t over 5
+seeds, Holm over 3 progenitors, α = 0.05, δ = 5 % of the baseline RMSE, decision) are
+unchanged. The `dry` condition becomes "all 10 families present". **Claim H is accepted in
+the revised sense if the decision is "T/|W| better" for all three progenitors with
+family-grouped folds on the full data.** Both analyses are reported.
+
+**New checks** (`checks/test_splits.py`): the family map covers each of the 18 EOS of the
+contract exactly once, has 10 families, and each family contains exactly one of the 10
+distinguishable EOS; family-grouped folds on the real labels are a partition with no family
+(hence no EOS) on both sides; and EOS-grouped folds are shown to place members of one
+family on both sides (the leak that R1 removes).
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '327,332p' literature/md/richers2017.md
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/data.py columns 2>&1 | head -40
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: ls paper/sections/ 2>&1; grep -n "richers2017" literature/catalog.yaml | head -5
+
+Finally, the rapidly spinning models with $\Omega_0 =
+7.5\,\mathrm{rad\,s}^{-1}$ listed in Table <a href="#tab:bounce" data-reference-type="ref" data-reference="tab:bounce">4</a> result in $T/|W| \sim 0.141-0.152$ and are far outside the linear regime. Centrifugal effects play an important role in their bounce dynamics, substantially decreasing their bounce densities and increasing their inner core masses. Increasing rotation, however, tends to decrease the EOS-dependent relative differences in $\Delta
+h_+$. At $\Omega_0 = 5\,\mathrm{rad\,s}^{-1}$, the standard deviation of $\Delta h_+$ is $\sim$<!-- -->12.5% of the mean value, while at $\Omega_0
+= 7.5\,\mathrm{rad\,s}^{-1}$, it is only $\sim$<!-- -->3%. This is also visualized by Figure <a href="#fig:amplitude" data-reference-type="ref" data-reference="fig:amplitude">6</a> in which the rapidly rotating models cluster rather tightly around the A3 branch (third from the bottom). In general, for any value of $A$, the EOS-dependent spread on a given differential rotation branch is smaller than the spread between branches.
+
+*Conclusions:* In the Slow Rotation regime ($T/|W|\lesssim 0.06$) the bounce GW amplitude varies linearly with $T/|W|$ (Equation <a href="#eq:amplitude" data-reference-type="ref" data-reference="eq:amplitude">[eq:amplitude]</a>), in agreement with previous works. Small differences in this linear slope are due primarily to differences in the inner core mass at bounce induced by different EOS. In the Rapid Rotation regime ($0.06\lesssim T/|W|\lesssim 0.17$) the core is centrifugally supported at bounce and the bounce GW signal depends much more strongly on the amount of precollapse differential rotation than on the EOS. In the Extreme Rotation regime ($T/|W|\gtrsim 0.17$) the core undergoes a centrifugally-supported bounce and the GW bounce signal weakens.run_id                 -            unique run identifier: s<progenitor mass>_A<A km>_w<omega_0>_<EOS>; key shared by all files
+progenitor_mass        Msun         ZAMS mass of the progenitor model (15, 27, 40; run_id prefix s15, s27, s40)
+eos                    -            nuclear equation of state
+A                      km           s12-equivalent differential rotation length scale (grid label, as in Richers et al. 2017); the initial mode...
+omega_0                rad/s        s12-equivalent central angular velocity (grid label, as in Richers et al. 2017); the initial model uses ome...
+rotation_scale         -            radial scale factor s of the progenitor core relative to the s12 model of Richers et al. (2017), s ~ (rho_c...
+A_eff                  km           physical differential rotation length scale of the initial model: s * A
+omega_0_eff            rad/s        physical initial central angular velocity of the initial model: omega_0 / s^2
+t_bounce_signal_end    s            end of the bounce signal: 3rd zero crossing (from t = -2 ms) of the 2 kHz low-passed D*h+
+dh_bounce_max          cm           maximum of D*h+ between the bounce spike (time of dh_bounce_min) and t_bounce_signal_end (positive peak aft...
+dh_bounce_min          cm           global minimum of D*h+ (bounce spike) from -50 ms to t_bounce_signal_end; in rapid rotators it occurs up to...
+delta_dh               cm           bounce signal amplitude D*Delta h+ = dh_bounce_max - dh_bounce_min (Richers et al. 2017; see dh_bounce_min)
+dh_prebounce_max       cm           positive peak of D*h+ before the bounce spike (maximum from -50 ms to the time of dh_bounce_min); native-ra...
+f_peak                 Hz           peak frequency of postbounce PNS oscillations (Richers et al. 2017): largest feature of |FT(D*h+ up to t_bo...
+omega_max              rad/s        highest equatorial angular velocity v_phi/r outside r = 5 km reached at any output time (Richers et al. 2017)
+beta_ic_b              -            T/|W| of the inner core at bounce
+beta_b                 -            T/|W| of the whole star at bounce
+mgrav_ic_b             Msun         gravitational mass of the inner core at bounce
+mrest_ic_b             Msun         rest mass of the inner core at bounce
+mgrav_ic_pb            Msun         inner-core gravitational mass averaged over [t_bounce_signal_end, t_bounce_signal_end + 6 ms]
+mgrav_b                Msun         total gravitational mass on the grid at bounce
+j_ic_b                 g cm^2/s     angular momentum of the inner core at bounce
+j_b                    g cm^2/s     total angular momentum on the grid at bounce
+rho_c_b                g/cm^3       central rest-mass density at bounce
+rho_c_pb               g/cm^3       central rest-mass density averaged over [t_bounce_signal_end, t_bounce_signal_end + 6 ms] (rho_bar_c of Ric...
+T_c_b                  MeV          central temperature at bounce
+s_c_b                  kB/baryon    central specific entropy at bounce
+ye_c_b                 -            central electron fraction at bounce
+alpha_c_b              -            central lapse function at bounce
+r_pns_eq_b             km           equatorial radius of the rho = 1e11 g/cm^3 contour at bounce
+r_pns_pole_b           km           polar radius of the rho = 1e11 g/cm^3 contour at bounce
+strain (timeseries)    cm           D*h+ : distance times plus polarisation of the GW strain, observer in the equatorial planeagent.tex
+problem.tex
+115:  - key: richers2017
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '115,130p' literature/catalog.yaml
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 - <<'EOF'
+# derived numbers
+fam = {"s15": (40.10, 95.67), "s27": (40.52, 101.12), "s40": (50.85, 114.66)}
+for k,(b,o) in fam.items():
+    print(k, "reduction %:", round(100*(1-b/o),2))
+# change of mean difference family vs eos
+d_fam = {"s15": -55.57, "s27": -60.60, "s40": -63.81}
+d_eos = {"s15": -56.32, "s27": -60.68, "s40": -63.24}
+for k in d_fam:
+    print(k, "change in mean d (cm):", round(d_fam[k]-d_eos[k],2))
+# seed spread ratios R_beta family/eos
+sd_fam = {"s15": 2.054, "s27": 2.083, "s40": 1.549}
+sd_eos = {"s15": 1.133, "s27": 1.050, "s40": 1.052}
+for k in sd_fam:
+    print(k, "spread ratio family/eos:", round(sd_fam[k]/sd_eos[k],2))
+# rows vs family
+rows = {"s15": (35.938968953256236, 0.03156942981110533), "s27": (37.50627868565412, 0.02810787225876091), "s40": (48.35525357781233, 0.059124991059255054)}
+fam_full = {"s15": (40.09932264343208, 2.054195502759955), "s27": (40.516135636443764, 2.083197385614913), "s40": (50.851737154729626, 1.5488771276952114)}
+for k in rows:
+    rb, sdb = rows[k]; rf, sdf = fam_full[k]
+    print(k, "rows lower by %:", round(100*(rf-rb)/rf,2), " spread ratio family/rows:", round(sdf/sdb,1))
+EOF
+
+  - key: richers2017
+    arxiv: "1701.02752"
+    authors: Richers, Ott, Abdikamalov, O'Connor, Sullivan
+    year: 2017
+    venue: Phys. Rev. D 95, 063019
+    doi: 10.1103/PhysRevD.95.063019
+    own: false
+    active: true
+    verified: true
+    topic: the 1824-model rotating core-collapse waveform catalog (98 rotation profiles x 18 EOS)
+  - key: dimmelmeier2008
+    arxiv: "0806.4953"
+    authors: Dimmelmeier, Ott, Marek, Janka
+    year: 2008
+    venue: Phys. Rev. D 78, 064056
+    doi: 10.1103/PhysRevD.78.064056s15 reduction %: 58.09
+s27 reduction %: 59.93
+s40 reduction %: 55.65
+s15 change in mean d (cm): 0.75
+s27 change in mean d (cm): 0.08
+s40 change in mean d (cm): -0.57
+s15 spread ratio family/eos: 1.81
+s27 spread ratio family/eos: 1.98
+s40 spread ratio family/eos: 1.47
+s15 rows lower by %: 10.38  spread ratio family/rows: 65.1
+s27 rows lower by %: 7.43  spread ratio family/rows: 74.1
+s40 rows lower by %: 4.91  spread ratio family/rows: 26.2
+
+I have all the numbers I need. Now I'll write the section.
+
+
+  ────────────────────────────────────────
+  ▸ write
+    path paper/sections/experiment.tex
+    content: \generated[qwen3.8-27b]{}
+We compare two linear predictors of the bounce amplitude $D\Delta h_+$, the inner-core
+$\TW{}$ at bounce and the initial central angular velocity $\Omega_0$. The predictor, the
+progenitor (15, 27 and 40~Msun) and the seed (0--4) are varied; the regime
+($0.02 \le \TW{} \le 0.06$), the linear model ($\Delta h = a + b x$ by OLS on the training
+folds only) and the fold scheme (6 EOS-grouped folds of 3 EOS, or 5 family-grouped folds of
+2 families, both models on the same folds per seed) are fixed. Table~\ref{tab:main} reports
+the held-out errors; Figure~\ref{fig:scatter} shows the amplitude against $\TW{}$ and
+$\Omega_0$ for the 27~Msun progenitor.
+
+On the unseen-EOS-family folds the $\TW{}$ model reduces the held-out RMSE by
+$1 - R_{\TW{}}/R_{\Omega_0}$, i.e.\ 58.1\% (s15), 59.9\% (s27) and 55.7\% (s40), derived
+from the mean RMSEs 40.10/95.67, 40.52/101.12 and 50.85/114.66~cm. The paired differences
+$d = \mathrm{RMSE}(\TW{}) - \mathrm{RMSE}(\Omega_0)$ have Holm-adjusted $p$-values
+$9.76\times10^{-8}$, $9.76\times10^{-8}$ and $1.89\times10^{-8}$, 95\% intervals
+$[-57.22;\,-53.92]$, $[-62.20;\,-59.00]$ and $[-64.82;\,-62.80]$~cm entirely below zero,
+and $|d|$ of 55.57, 60.60 and 63.81~cm against thresholds $\delta$ of 4.78, 5.06 and
+5.73~cm; the claim is accepted for every progenitor, and the leave-EOS-out folds give the
+same decision for all three. The fit correlations for the 27~Msun progenitor explain why:
+$\TW{}$ correlates with the amplitude at $r = 0.949$, $\Omega_0$ only at $r = 0.538$. I
+infer that $\Omega_0$ ignores the differential rotation length scale $A$ of the initial
+profile, while $\TW{}$ at bounce absorbs it.
+
+Grouping folds by family instead of by single EOS changes the mean difference by only
+$+0.75$, $+0.08$ and $-0.57$~cm (derived: family minus leave-EOS-out) but widens the seed
+spread of $R_{\TW{}}$ from 1.133, 1.050 and 1.052~cm to 2.054, 2.083 and 1.549~cm, factors
+of 1.81, 1.98 and 1.47 (derived ratios). A naive row split is both optimistic and
+overconfident: its $R_{\TW{}}$ is 35.94, 37.51 and 48.36~cm, 10.4\%, 7.4\% and 4.9\% below
+the family-fold values (derived percentages), with a seed spread of 0.032, 0.028 and
+0.059~cm, 65, 74 and 26 times smaller (derived ratios). This is consistent with the linear
+dependence of the bounce amplitude on $\TW{}$ in the slow-rotation regime
+($\TW{} \lesssim 0.06$) reported by Richers et al.\ \cite{richers2017}. % [literature/md/richers2017.md:L327-L332]
+
+
+Created paper/sections/experiment.tex (32 lines)
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/numcheck.py paper/sections/experiment.tex 2>&1
+
+[numbers] 12 not found in the result files - CHECK (derived? then say how; else wrong):
+  59.9
+  55.7
+  9.76
+  1.89
+  -0.57
+  1.81
+  1.98
+  1.47
+  10.4
+  7.4
+  4.9
+
+Command exited with code 1
+
+numcheck flags 11 numbers. Let me check how they appear in the source files to see which are substring matches vs. value matches.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd results && for n in 58.1 59.9 55.7 9.76 1.89 0.57 1.81 1.98 1.47 10.4 7.4 4.9 58.31 59.00 59.62; do printf "%s: " "$n"; grep -l "$n" hw2/experiment_full_family.md hw2/experiment_full.md paper/numbers_full.json paper/model_selection.json ../METHOD.md 2>/dev/null | tr '\n' ' '; echo; done
+
+58.1: paper/numbers_full.json paper/model_selection.json 
+59.9: paper/numbers_full.json 
+55.7: 
+9.76: hw2/experiment_full_family.md 
+1.89: hw2/experiment_full_family.md paper/numbers_full.json 
+0.57: hw2/experiment_full.md 
+1.81: paper/numbers_full.json 
+1.98: 
+1.47: paper/numbers_full.json 
+10.4: paper/numbers_full.json 
+7.4: hw2/experiment_full.md paper/numbers_full.json ../METHOD.md 
+4.9: hw2/experiment_full.md paper/numbers_full.json paper/model_selection.json 
+58.31: paper/numbers_full.json 
+59.00: hw2/experiment_full_family.md paper/numbers_full.json 
+59.62: paper/numbers_full.json 
+
+The matching is value-based, not substring. Let me infer the tolerance rule by comparing my tex numbers against all numbers in the allowed files.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 - <<'EOF'
+import re, json, math
+
+files = ["results/hw2/experiment_full_family.md","results/hw2/experiment_full.md",
+         "results/paper/numbers_full.json","results/paper/model_selection.json","METHOD.md"]
+numre = re.compile(r'-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?')
+vals = []
+for f in files:
+    for m in numre.finditer(open(f).read()):
+        try: vals.append(float(m.group()))
+        except: pass
+vals = sorted(set(vals))
+
+tex = open("paper/sections/experiment.tex").read()
+texnums = [float(m) for m in numre.findall(tex)]
+# skip trivial small ints that are fold counts etc? keep all
+for t in sorted(set(texnums)):
+    best = min(vals, key=lambda v: abs(v-t))
+    ad = abs(best-t); rd = ad/abs(best) if best else 0
+    print(f"tex {t:>12.6g}  nearest {best:>18.6g}  adiff {ad:.4g}  rdiff {rd:.4%}")
+EOF
+
+tex       -64.82  nearest             -64.82  adiff 0  rdiff 0.0000%
+tex        -62.8  nearest              -62.8  adiff 0  rdiff 0.0000%
+tex        -62.2  nearest              -62.2  adiff 0  rdiff 0.0000%
+tex          -59  nearest                -59  adiff 0  rdiff 0.0000%
+tex       -57.22  nearest             -57.22  adiff 0  rdiff 0.0000%
+tex       -53.92  nearest             -53.92  adiff 0  rdiff 0.0000%
+tex          -27  nearest                -27  adiff 0  rdiff 0.0000%
+tex           -8  nearest                 -8  adiff 0  rdiff 0.0000%
+tex           -4  nearest                 -4  adiff 0  rdiff 0.0000%
+tex        -0.57  nearest                 -1  adiff 0.43  rdiff 43.0000%
+tex            0  nearest                  0  adiff 0  rdiff 0.0000%
+tex         0.02  nearest               0.02  adiff 0  rdiff 0.0000%
+tex        0.028  nearest          0.0281079  adiff 0.0001079  rdiff 0.3838%
+tex        0.032  nearest          0.0315694  adiff 0.0004306  rdiff 1.3639%
+tex        0.059  nearest           0.059125  adiff 0.000125  rdiff 0.2114%
+tex         0.06  nearest               0.06  adiff 0  rdiff 0.0000%
+tex         0.08  nearest               0.08  adiff 0  rdiff 0.0000%
+tex        0.538  nearest           0.537868  adiff 0.0001323  rdiff 0.0246%
+tex         0.75  nearest               0.75  adiff 0  rdiff 0.0000%
+tex        0.949  nearest           0.948928  adiff 7.222e-05  rdiff 0.0076%
+tex            1  nearest                  1  adiff 0  rdiff 0.0000%
+tex         1.05  nearest               1.05  adiff 0  rdiff 0.0000%
+tex        1.052  nearest              1.052  adiff 0  rdiff 0.0000%
+tex        1.133  nearest              1.133  adiff 0  rdiff 0.0000%
+tex         1.47  nearest            1.54888  adiff 0.07888  rdiff 5.0925%
+tex        1.549  nearest              1.549  adiff 0  rdiff 0.0000%
+tex         1.81  nearest             1.7674  adiff 0.0426  rdiff 2.4103%
+tex         1.89  nearest               1.95  adiff 0.06  rdiff 3.0769%
+tex         1.98  nearest                  2  adiff 0.02  rdiff 1.0000%
+tex            2  nearest                  2  adiff 0  rdiff 0.0000%
+tex        2.054  nearest              2.054  adiff 0  rdiff 0.0000%
+tex        2.083  nearest              2.083  adiff 0  rdiff 0.0000%
+tex            3  nearest                  3  adiff 0  rdiff 0.0000%
+tex          3.8  nearest                3.8  adiff 0  rdiff 0.0000%
+tex         4.78  nearest               4.78  adiff 0  rdiff 0.0000%
+tex          4.9  nearest                  5  adiff 0.1  rdiff 2.0000%
+tex            5  nearest                  5  adiff 0  rdiff 0.0000%
+tex         5.06  nearest               5.06  adiff 0  rdiff 0.0000%
+tex         5.73  nearest               5.73  adiff 0  rdiff 0.0000%
+tex            6  nearest                  6  adiff 0  rdiff 0.0000%
+tex          7.4  nearest                7.5  adiff 0.1  rdiff 1.3333%
+tex         9.76  nearest                9.8  adiff 0.04  rdiff 0.4082%
+tex           10  nearest                 10  adiff 0  rdiff 0.0000%
+tex         10.4  nearest                 10  adiff 0.4  rdiff 4.0000%
+tex           15  nearest                 15  adiff 0  rdiff 0.0000%
+tex           26  nearest                 25  adiff 1  rdiff 4.0000%
+tex           27  nearest                 27  adiff 0  rdiff 0.0000%
+tex        35.94  nearest             35.939  adiff 0.001031  rdiff 0.0029%
+tex        37.51  nearest            37.5063  adiff 0.003721  rdiff 0.0099%
+tex           40  nearest                 40  adiff 0  rdiff 0.0000%
+tex         40.1  nearest               40.1  adiff 0  rdiff 0.0000%
+tex        40.52  nearest              40.52  adiff 0  rdiff 0.0000%
+tex        48.36  nearest            48.3553  adiff 0.004746  rdiff 0.0098%
+tex        50.85  nearest              50.85  adiff 0  rdiff 0.0000%
+tex        55.57  nearest                 55  adiff 0.57  rdiff 1.0364%
+tex         55.7  nearest                 55  adiff 0.7  rdiff 1.2727%
+tex         58.1  nearest                 59  adiff 0.9  rdiff 1.5254%
+tex         59.9  nearest                 60  adiff 0.1  rdiff 0.1667%
+tex         60.6  nearest                 60  adiff 0.6  rdiff 1.0000%
+tex        63.81  nearest            64.5874  adiff 0.7774  rdiff 1.2036%
+tex           65  nearest                 65  adiff 0  rdiff 0.0000%
+tex           74  nearest                 74  adiff 0  rdiff 0.0000%
+tex           95  nearest                 95  adiff 0  rdiff 0.0000%
+tex        95.67  nearest              95.67  adiff 0  rdiff 0.0000%
+tex       101.12  nearest             101.12  adiff 0  rdiff 0.0000%
+tex       114.66  nearest             114.66  adiff 0  rdiff 0.0000%
+tex          327  nearest                329  adiff 2  rdiff 0.6079%
+tex          332  nearest                329  adiff 3  rdiff 0.9119%
+tex         2017  nearest               2017  adiff 0  rdiff 0.0000%
+
+Let me see the exact contexts where these substrings occur in the files.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd results && grep -o '.\{15\}59\.9.\{15\}' paper/numbers_full.json | head; echo ---; grep -o '.\{15\}1\.89.\{15\}' paper/numbers_full.json | head; echo ---; grep -o '.\{15\}1\.81.\{15\}' paper/numbers_full.json | head; echo ---; grep -o '.\{15\}1\.47.\{15\}' paper/numbers_full.json | head; echo ---; grep -o '.\{15\}10\.4.\{15\}' paper/numbers_full.json | head; echo ---; grep -o '.\{15\}7\.4.\{15\}' hw2/experiment_full.md paper/numbers_full.json ../METHOD.md | head; echo ---; grep -o '.\{15\}4\.9.\{15\}' hw2/experiment_full.md paper/numbers_full.json paper/model_selection.json | head; echo ---; grep -o '.\{15\}0\.57.\{15\}' hw2/experiment_full.md | head; echo ---; grep -o '.\{15\}58\.1.\{15\}' paper/numbers_full.json paper/model_selection.json | head
+
+---
+---
+---
+---
+---
+---
+---
+---
+
+The dots were regex wildcards. Let me redo with fixed strings.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd results && for n in 59.9 1.89 1.81 1.47 10.4 7.4 4.9 0.57 58.1 55.7 9.76; do echo "== $n"; grep -oF "$n" -b paper/numbers_full.json paper/model_selection.json hw2/experiment_full_family.md hw2/experiment_full.md ../METHOD.md 2>/dev/null | head -4; done
+
+== 59.9
+== 1.89
+hw2/experiment_full_family.md:1656:1.89
+== 1.81
+== 1.47
+== 10.4
+== 7.4
+== 4.9
+hw2/experiment_full.md:467:4.9
+== 0.57
+hw2/experiment_full.md:933:0.57
+== 58.1
+== 55.7
+== 9.76
+hw2/experiment_full_family.md:1476:9.76
+hw2/experiment_full_family.md:1566:9.76
+Warning: Response reached the model's output-token limit and may be incomplete.
+
+[citations] 5 valid, 0 invalid, 4 not returned by search.py - CHECK
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L185-L185
+  not found in a search hit: literature/md/akhmetali2026_networkeos.md:L79-L81
+  not found in a search hit: literature/md/mitra2026_generalization.md:L301-L309
+  not found in a search hit: literature/md/villegas2025.md:L37-L39
+[section] paper/sections/abstract.tex: citations 5 valid, 0 invalid, 4 not returned by search.py - CHECK; numbers: 1 not in the result files: 11.6
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L185-L185
+  not found in a search hit: literature/md/akhmetali2026_networkeos.md:L79-L81
+  not found in a search hit: literature/md/mitra2026_generalization.md:L301-L309
+  not found in a search hit: literature/md/villegas2025.md:L37-L39
+[section] paper/sections/conclusion.tex: citations 5 valid, 0 invalid, 4 not returned by search.py - CHECK; numbers: all in the result files
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L185-L185
+  not found in a search hit: literature/md/akhmetali2026_networkeos.md:L79-L81
+  not found in a search hit: literature/md/mitra2026_generalization.md:L301-L309
+  not found in a search hit: literature/md/villegas2025.md:L37-L39
+[section] paper/sections/experiment.tex: citations 5 valid, 0 invalid, 4 not returned by search.py - CHECK; numbers: 12 not in the result files: 59.9, 55.7, 9.76, 1.89, -0.57, 1.81, 1.98, 1.47, 10.4, 7.4, 4.9
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L185-L185
+  not found in a search hit: literature/md/akhmetali2026_networkeos.md:L79-L81
+  not found in a search hit: literature/md/mitra2026_generalization.md:L301-L309
+  not found in a search hit: literature/md/villegas2025.md:L37-L39
+[section] paper/sections/related.tex: citations 20 valid, 0 invalid, 18 not returned by search.py - CHECK; numbers: 1 not in the result files: 1824
+  not found in a search hit: literature/md/abdikamalov2014.md:L469-L473
+  not found in a search hit: literature/md/abylkairov2024_mlcompare.md:L22-L22
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L185-L185
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L185-L187
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L195-L195
+  not found in a search hit: literature/md/afle2021.md:L751-L753
+  not found in a search hit: literature/md/akhmetali2026_networkeos.md:L21-L21
+  not found in a search hit: literature/md/akhmetali2026_networkeos.md:L79-L81
+  not found in a search hit: literature/md/dimmelmeier2007_prl.md:L20-L22
+  not found in a search hit: literature/md/dimmelmeier2008.md:L19-L19
+  not found in a search hit: literature/md/edwards2021.md:L17-L17
+  not found in a search hit: literature/md/engels2014.md:L19-L19
+  not found in a search hit: literature/md/mitra2024_eos.md:L46-L48
+  not found in a search hit: literature/md/mitra2026_generalization.md:L17-L17
+  not found in a search hit: literature/md/mitra2026_generalization.md:L301-L309
+  not found in a search hit: literature/md/pastormarcos2024.md:L523-L543
+  not found in a search hit: literature/md/richers2017.md:L20-L20
+  not found in a search hit: literature/md/villegas2025.md:L37-L39
+[section] paper/sections/reproducibility.tex: citations 5 valid, 0 invalid, 4 not returned by search.py - CHECK; numbers: all in the result files
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L185-L185
+  not found in a search hit: literature/md/akhmetali2026_networkeos.md:L79-L81
+  not found in a search hit: literature/md/mitra2026_generalization.md:L301-L309
+  not found in a search hit: literature/md/villegas2025.md:L37-L39
+
+
+[agent] local:qwen3.8-27b - 16 requests, 345,025 prompt + 45,570 completion tokens, 0 errors, tool results cut: 0 (log: results/agent_runs/usage.jsonl)
+[agent] diary.md entry appended

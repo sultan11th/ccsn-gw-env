@@ -1,0 +1,32 @@
+\generated[qwen3.8-27b]{}
+We compare two linear predictors of the bounce amplitude $D\Delta h_+$, the inner-core
+$\TW{}$ at bounce and the initial central angular velocity $\Omega_0$. The predictor, the
+progenitor (15, 27 and 40~Msun) and the seed (0--4) are varied; the regime
+($0.02 \le \TW{} \le 0.06$), the linear model ($\Delta h = a + b x$ by OLS on the training
+folds only) and the fold scheme (6 EOS-grouped folds of 3 EOS, or 5 family-grouped folds of
+2 families, both models on the same folds per seed) are fixed. Table~\ref{tab:main} reports
+the held-out errors; Figure~\ref{fig:scatter} shows the amplitude against $\TW{}$ and
+$\Omega_0$ for the 27~Msun progenitor.
+
+On the unseen-EOS-family folds the $\TW{}$ model reduces the held-out RMSE by
+$1 - R_{\TW{}}/R_{\Omega_0}$, i.e.\ 58.1\% (s15), 59.9\% (s27) and 55.7\% (s40), derived
+from the mean RMSEs 40.10/95.67, 40.52/101.12 and 50.85/114.66~cm. The paired differences
+$d = \mathrm{RMSE}(\TW{}) - \mathrm{RMSE}(\Omega_0)$ have Holm-adjusted $p$-values
+$9.76\times10^{-8}$, $9.76\times10^{-8}$ and $1.89\times10^{-8}$, 95\% intervals
+$[-57.22;\,-53.92]$, $[-62.20;\,-59.00]$ and $[-64.82;\,-62.80]$~cm entirely below zero,
+and $|d|$ of 55.57, 60.60 and 63.81~cm against thresholds $\delta$ of 4.78, 5.06 and
+5.73~cm; the claim is accepted for every progenitor, and the leave-EOS-out folds give the
+same decision for all three. The fit correlations for the 27~Msun progenitor explain why:
+$\TW{}$ correlates with the amplitude at $r = 0.949$, $\Omega_0$ only at $r = 0.538$. I
+infer that $\Omega_0$ ignores the differential rotation length scale $A$ of the initial
+profile, while $\TW{}$ at bounce absorbs it.
+
+Grouping folds by family instead of by single EOS changes the mean difference by only
+$+0.75$, $+0.08$ and $-0.57$~cm (derived: family minus leave-EOS-out) but widens the seed
+spread of $R_{\TW{}}$ from 1.133, 1.050 and 1.052~cm to 2.054, 2.083 and 1.549~cm, factors
+of 1.81, 1.98 and 1.47 (derived ratios). A naive row split is both optimistic and
+overconfident: its $R_{\TW{}}$ is 35.94, 37.51 and 48.36~cm, 10.4\%, 7.4\% and 4.9\% below
+the family-fold values (derived percentages), with a seed spread of 0.032, 0.028 and
+0.059~cm, 65, 74 and 26 times smaller (derived ratios). This is consistent with the linear
+dependence of the bounce amplitude on $\TW{}$ in the slow-rotation regime
+($\TW{} \lesssim 0.06$) reported by Richers et al.\ \cite{richers2017}. % [literature/md/richers2017.md:L327-L332]

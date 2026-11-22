@@ -1,0 +1,47 @@
+{
+ "model": "qwen3.8-flash-next",
+ "server": "llama.cpp e300919, unsloth Qwen3.8-Flash-Next UD-Q4_K_XL GGUF (4 files, 111 GB), -c 131072 -fa on --jinja --parallel 1, automatic GPU/RAM fit (47 GB on GPU, MoE experts partly in RAM)",
+ "context": 131072,
+ "started": "2026-11-22T17:29:37",
+ "questions": {
+  "seconds": 1833,
+  "tokens": {
+   "requests": 111,
+   "prompt": 1531278,
+   "completion": 52888,
+   "errors": 0
+  }
+ },
+ "writing": {
+  "seconds": 202,
+  "tokens": {
+   "requests": 16,
+   "prompt": 208050,
+   "completion": 6092,
+   "errors": 0
+  },
+  "exit_code": 0,
+  "written": true,
+  "words": 174,
+  "numbers_not_in_results": [],
+  "citations": {
+   "valid": [
+    "literature/md/abylkairov2025_distance.md:L185-L185",
+    "literature/md/akhmetali2026_networkeos.md:L79-L81",
+    "literature/md/mitra2024_eos.md:L151-L157",
+    "literature/md/mitra2026_generalization.md:L301-L309",
+    "literature/md/richers2017.md:L237-L247"
+   ],
+   "invalid": [],
+   "unsearched": [
+    "literature/md/abylkairov2025_distance.md:L185-L185",
+    "literature/md/akhmetali2026_networkeos.md:L79-L81",
+    "literature/md/mitra2024_eos.md:L151-L157",
+    "literature/md/mitra2026_generalization.md:L301-L309"
+   ],
+   "tex_unknown": [],
+   "tex_without_passage": []
+  }
+ },
+ "finished": "2026-11-22T18:03:33"
+}

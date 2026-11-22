@@ -1,0 +1,25 @@
+{
+ "method": {
+  "seconds": 1760,
+  "exit": 0,
+  "written": true,
+  "words": 306,
+  "numbers_not_found": [
+   "7{,}452",
+   "7,452",
+   "7.93",
+   "16.4",
+   "7.93"
+  ],
+  "cites": [
+   "abylkairov2025_distance",
+   "richers2017"
+  ],
+  "invalid": [],
+  "unsearched": [
+   "literature/md/akhmetali2026_networkeos.md:L79-L81",
+   "literature/md/mitra2026_generalization.md:L301-L309"
+  ],
+  "tex_unknown": []
+ }
+}

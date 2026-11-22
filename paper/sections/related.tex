@@ -1,0 +1,19 @@
+\generated[qwen3.8-27b]{}
+Two-dimensional general-relativistic simulations showed that the gravitational-wave burst from core bounce is a generic Type~I signal across a wide range of rotation rates and profiles~\cite{dimmelmeier2007_prl}. % [literature/md/dimmelmeier2007_prl.md:L20-L22]
+A follow-up study confirmed this single-waveform picture and constrained the progenitor and postbounce rotation from the burst amplitude and peak frequency~\cite{dimmelmeier2008}. % [literature/md/dimmelmeier2008.md:L19-L19]
+Abdikamalov et al.\ reported that the degree of differential rotation of rapidly rotating cores can in principle be inferred from the gravitational-wave signal alone~\cite{abdikamalov2014}. % [literature/md/abdikamalov2014.md:L469-L473]
+Richers et al.\ carried out 1824 axisymmetric general-relativistic simulations spanning 98 rotation profiles and 18 equations of state~\cite{richers2017}. % [literature/md/richers2017.md:L20-L20]
+In the slow-rotation regime, the bounce amplitude varies linearly with \TW{} of the inner core at bounce~\cite{richers2017}. % [literature/md/richers2017.md:L569-L571]
+
+Machine learning has since been used to infer core parameters and the equation of state.
+Engels et al.\ introduced a multivariate regression model for parameter estimation from core-collapse gravitational waves~\cite{engels2014}. % [literature/md/engels2014.md:L19-L19]
+Afle et al.\ used Bayesian inference to obtain posteriors of \TW{} and the postbounce frequency $f_{\mathrm{peak}}$~\cite{afle2021}. % [literature/md/afle2021.md:L751-L753]
+Pastor-Marcos et al.\ likewise performed Bayesian inference of the source parameters~\cite{pastormarcos2024}. % [literature/md/pastormarcos2024.md:L523-L543]
+For the equation of state, Edwards used deep convolutional networks to classify the nuclear EOS from the same simulation set~\cite{edwards2021}, % [literature/md/edwards2021.md:L17-L17]
+Mitra et al.\ trained machine-learning models to classify the signals by EOS~\cite{mitra2024_eos}, % [literature/md/mitra2024_eos.md:L46-L48]
+and Abylkairov et al.\ compared classical and deep models for EOS classification~\cite{abylkairov2024_mlcompare}. % [literature/md/abylkairov2024_mlcompare.md:L22-L22]
+These classifiers show substantial confusion among EOSs that share the same low-density physics~\cite{abylkairov2025_distance}, % [literature/md/abylkairov2025_distance.md:L185-L187]
+motivating a reduced set of ten well-distinguishable EOS~\cite{abylkairov2025_distance}, % [literature/md/abylkairov2025_distance.md:L195-L195]
+which underlies 10-class classification with a detector network~\cite{akhmetali2026_networkeos}. % [literature/md/akhmetali2026_networkeos.md:L21-L21]
+Mitra reported a generalisation gap between random cross-validation and leave-one-EOS-out validation for dense-matter regression~\cite{mitra2026_generalization}. % [literature/md/mitra2026_generalization.md:L17-L17]
+This work differs in that it verifies the data and the splits and tests a physical relation, rather than a classifier, under leave-family-out folds.

@@ -1,0 +1,18 @@
+{
+ "agent": {
+  "seconds": 762,
+  "exit": 0,
+  "written": true,
+  "words": 665,
+  "numbers_not_found": [],
+  "cites": [],
+  "invalid": [],
+  "unsearched": [],
+  "tex_unknown": []
+ },
+ "experiment": {
+  "seconds": 347,
+  "exit": 0,
+  "written": false
+ }
+}

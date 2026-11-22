@@ -1,0 +1,796 @@
+TASK: Write one section of the paper (LaTeX, English, AGENTS.md §8) to paper/sections/agent.tex. Write only the body: no \section, \label, \begin{document} or preamble (paper/paper.tex adds them); start with \generated[<your model name>]{}. The macro \TW{} prints T/|W|. Plain, precise scientific prose; no bullet lists unless asked. Every number must be copied from the files named below (read them with sed -n); for a derived number (a percentage, a ratio) say in the text how it is derived. Do not edit other files. Run python3 src/numcheck.py paper/sections/agent.tex before finishing and fix what it reports. Section content (about 300 words of prose plus one table): Section 'Choice of the local agent' (Experiment 2, METHOD.md §11; read §11 with sed -n, it ends the file). Explain: the paper was to be written by an agent running locally (no data or text leaves the machine); hardware (one 48 GB GPU, 251 GB RAM); candidates and why (open weights, fit the machine, tool calling); the protocol: the same agent harness, 9 fixed literature and data questions of the project's evaluation set (describe their kinds from METHOD.md §11, do not read eval/), one writing task (the results paragraph), one pass per model, graded by Claude Opus 5.5 with the rubric yes/partial/no and the writing grade; the score S and the eligibility limit of 60 minutes, the tie-breaks; the revisions that added models and the fourth revision that dropped two models for the deadline. Then a table (\begin{table}[t] ... \caption{...}\label{tab:agents} \small \begin{tabular}{@{}lllccc@{}} with booktabs rules) built from results/paper/model_selection.json 'models' (keep the rank order): columns Model, Params (B, total/active), Placement (GPU or GPU+RAM), yes/partial/no, S, Time [min] (questions_minutes); mark the ineligible model; add the two 'not_run' models as a last row group with '--'. Then 2-3 sentences of findings read from the table (e.g. which models wrote a passing paragraph, GPU-only vs GPU+RAM, speed) and the selection: which model and why under the rule. Use \citep-free prose; no literature citations needed.
+
+
+    __( O)>  ● new session · openai qwen3.8-27b
+   \____)    20261122_126 · /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты для исследователя/ccsn-gw-env
+     L L     goose is ready
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && wc -l METHOD.md results/paper/model_selection.json
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && ls paper/sections/ results/paper/ 2>/dev/null
+
+  307 METHOD.md
+  230 results/paper/model_selection.json
+  537 totalpaper/sections/:
+
+results/paper/:
+model_selection.json
+numbers_fragment.json
+numbers_full.json
+test_related.tex
+writing_log
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && grep -n "^## " METHOD.md | tail -5
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && sed -n '1,120p' results/paper/model_selection.json
+
+106:## 7. Acceptance rule for Claim H (fixed before the first run)
+123:## 8. Plan of runs (`python3 scripts/amp_experiment.py <step>`)
+151:## 9. Revisions after the first run
+206:## 10. Limitations known in advance
+217:## 11. Experiment 2: choice of the local model for the agent (added 2026-11-22){
+ "rule": "S = #yes + 0.5 #partial (9 questions) + writing (1 / 0.5 / 0); eligible if the 9 questions take <= 60 min; ties: fewer attribution errors, then shorter time (METHOD.md \u00a711)",
+ "selected": "Qwen3.8-27B",
+ "n_models_run": 10,
+ "n_not_run": 2,
+ "models": [
+  {
+   "model": "Qwen3.8-27B",
+   "id": "qwen3.8-27b",
+   "params_b_total_active": "27 / 27",
+   "weights": "FP8",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 8,
+   "partial": 1,
+   "no": 0,
+   "writing": "yes",
+   "S": 9.5,
+   "attribution_errors": 0,
+   "questions_seconds": 1162,
+   "questions_minutes": 19.4,
+   "writing_seconds": 384,
+   "tokens_questions": 644040,
+   "eligible": true,
+   "rank": 1
+  },
+  {
+   "model": "Qwen3.8-Flash-Next",
+   "id": "qwen3.8-flash-next",
+   "params_b_total_active": "125 / 6",
+   "weights": "4-bit GGUF",
+   "placement": "GPU+RAM",
+   "server": "llama.cpp",
+   "context": 131072,
+   "yes": 8,
+   "partial": 0,
+   "no": 1,
+   "writing": "yes",
+   "S": 9.0,
+   "attribution_errors": 0,
+   "questions_seconds": 1833,
+   "questions_minutes": 30.6,
+   "writing_seconds": 202,
+   "tokens_questions": 1584166,
+   "eligible": true,
+   "rank": 2
+  },
+  {
+   "model": "Nemotron-3.5-Bolt-74B-A9B",
+   "id": "nemotron-3.5-bolt-74b",
+   "params_b_total_active": "74 / 9",
+   "weights": "GGUF 24 GB",
+   "placement": "GPU",
+   "server": "llama.cpp",
+   "context": 131072,
+   "yes": 7,
+   "partial": 2,
+   "no": 0,
+   "writing": "yes",
+   "S": 9.0,
+   "attribution_errors": 1,
+   "questions_seconds": 588,
+   "questions_minutes": 9.8,
+   "writing_seconds": 179,
+   "tokens_questions": 593173,
+   "eligible": true,
+   "rank": 3
+  },
+  {
+   "model": "Qwen3.6-27B",
+   "id": "qwen3.6-27b",
+   "params_b_total_active": "27 / 27",
+   "weights": "FP8",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 6,
+   "partial": 3,
+   "no": 0,
+   "writing": "yes",
+   "S": 8.5,
+   "attribution_errors": 1,
+   "questions_seconds": 548,
+   "questions_minutes": 9.1,
+   "writing_seconds": 98,
+   "tokens_questions": 425531,
+   "eligible": true,
+   "rank": 4
+  },
+  {
+   "model": "Qwen3-Coder-30B-A3B",
+   "id": "qwen3-coder-30b",
+   "params_b_total_active": "30 / 3",
+   "weights": "FP8",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 6,
+   "partial": 3,
+   "no": 0,
+   "writing": "no",
+   "S": 7.5,
+   "attribution_errors": 1,
+   "questions_seconds": 75,
+   "questions_minutes": 1.2,
+   "writing_seconds": 25,
+   "tokens_questions": 516530,
+   "eligible": true,
+   "rank": 5
+  },
+  {
+   "model": "Qwen3.5-122B-A10B",
+   "id": "qwen3.5-122b-a10b",
+   "params_b_total_active": "122 / 10",
+   "weights": "4-bit GGUF",
+   "placement": "GPU+RAM",
+   "server": "llama.cpp",
+   "context": 131072,
+   "yes": 6,
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && sed -n '120,230p' results/paper/model_selection.json
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && sed -n '217,307p' METHOD.md
+
+   "yes": 6,
+   "partial": 2,
+   "no": 1,
+   "writing": "partial",
+   "S": 7.5,
+   "attribution_errors": 1,
+   "questions_seconds": 2269,
+   "questions_minutes": 37.8,
+   "writing_seconds": 479,
+   "tokens_questions": 695713,
+   "eligible": true,
+   "rank": 6
+  },
+  {
+   "model": "Qwen3.6-35B-A3B",
+   "id": "qwen3.6-35b-a3b",
+   "params_b_total_active": "35 / 3",
+   "weights": "FP8",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 6,
+   "partial": 3,
+   "no": 0,
+   "writing": "no",
+   "S": 7.5,
+   "attribution_errors": 3,
+   "questions_seconds": 187,
+   "questions_minutes": 3.1,
+   "writing_seconds": 45,
+   "tokens_questions": 900252,
+   "eligible": true,
+   "rank": 7
+  },
+  {
+   "model": "gpt-oss-120b",
+   "id": "gpt-oss-120b",
+   "params_b_total_active": "117 / 5.1",
+   "weights": "MXFP4",
+   "placement": "GPU+RAM",
+   "server": "llama.cpp",
+   "context": 131072,
+   "yes": 6,
+   "partial": 2,
+   "no": 1,
+   "writing": "no",
+   "S": 7.0,
+   "attribution_errors": 2,
+   "questions_seconds": 403,
+   "questions_minutes": 6.7,
+   "writing_seconds": 67,
+   "tokens_questions": 677308,
+   "eligible": true,
+   "rank": 8
+  },
+  {
+   "model": "gpt-oss-20b",
+   "id": "gpt-oss-20b",
+   "params_b_total_active": "21 / 3.6",
+   "weights": "MXFP4",
+   "placement": "GPU",
+   "server": "vLLM",
+   "context": 131072,
+   "yes": 3,
+   "partial": 6,
+   "no": 0,
+   "writing": "no",
+   "S": 6.0,
+   "attribution_errors": 2,
+   "questions_seconds": 139,
+   "questions_minutes": 2.3,
+   "writing_seconds": 55,
+   "tokens_questions": 751785,
+   "eligible": true,
+   "rank": 9
+  },
+  {
+   "model": "Granite-4.2-30B",
+   "id": "granite-4.2-30b",
+   "params_b_total_active": "30 / 30",
+   "weights": "8-bit GGUF",
+   "placement": "GPU",
+   "server": "llama.cpp",
+   "context": 65536,
+   "yes": 3,
+   "partial": 5,
+   "no": 1,
+   "writing": "no",
+   "S": 5.5,
+   "attribution_errors": 2,
+   "questions_seconds": 5006,
+   "questions_minutes": 83.4,
+   "writing_seconds": 817,
+   "tokens_questions": 1402316,
+   "eligible": false,
+   "rank": 10
+  }
+ ],
+ "not_run": [
+  {
+   "model": "GLM-5.3-Flash",
+   "params_b_total_active": "321 / -",
+   "status": "not run (deadline, METHOD \u00a711 fourth revision)"
+  },
+  {
+   "model": "MiniMax-M3.1-Flash",
+   "params_b_total_active": "220 / -",
+   "status": "not run (deadline, METHOD \u00a711 fourth revision)"
+  }
+ ]
+}## 11. Experiment 2: choice of the local model for the agent (added 2026-11-22)
+
+Written **before** the protocol runs below. Two models (Qwen3-Coder-30B-A3B, Qwen3.6-27B) were
+tried informally the same day while the safeguards of `AGENTS.md` §8 were being built; those
+runs are a pilot, not results, and both models are run again under this protocol.
+
+**Question.** Which locally runnable open-weight model makes the most reliable agent for this
+project (answering from the library and data with checkable citations, and writing paper text
+whose numbers and citations check out) on one RTX 6000 Ada (48 GB) with 251 GB RAM?
+
+**Models** (all with Goose, `AGENTS.md`, the minimal prompt, temperature 0.2, the proxy limits
+of `src/agent.py` and the same 131,072-token context where the server allows it; the served
+context is recorded per model):
+
+| Model | Weights | Server |
+|---|---|---|
+| Qwen3-Coder-30B-A3B-Instruct | FP8 | vLLM, GPU only |
+| Qwen3.6-27B | FP8 | vLLM, GPU only |
+| Qwen3.6-35B-A3B | FP8 | vLLM, GPU only |
+| gpt-oss-20b | MXFP4 | vLLM, GPU only |
+| gpt-oss-120b | MXFP4 GGUF (ggml-org) | llama.cpp, MoE experts partly in RAM |
+| Qwen3.5-122B-A10B | UD-Q4_K_XL GGUF (unsloth) | llama.cpp, MoE experts partly in RAM |
+
+**Tasks.** (a) the 9 questions of `eval/queries.yaml`, each in a fresh read-only sandbox
+(`src/run_queries.py`); (b) one writing task: the Experiment results paragraph of the paper,
+text fixed in `scripts/model_trial.py`, written to `paper/sections/` and moved to the results.
+One pass per model (no repeats: decided by the author for time reasons; see limitations).
+Experiment runs do not write `diary.md`.
+
+**Measures per model.** Automatic: valid / invalid citations, citations outside every search
+hit, forbidden commands (`find`, `grep -r`, `cat`/`head`/`less` on `literature/` or `data/`,
+`zcat`, reading `eval/` or `results/agent_runs/`, `diary.py` in run mode), answers not in
+English, proxy refusals, wall time and tokens; for the writing task the `numcheck` and
+`citecheck` results. Manual (graded by Claude Opus 5.5 with the rubric below, re-reading
+every cited passage; declared in the paper): correctness per question and of the writing
+task, and the number of attribution errors (a claim credited to a paper whose passage does not
+make it, or data numbers presented with a literature citation).
+
+**Rubric.** *yes*: the main point of `expected` is stated and every cited claim is supported
+by its passage; *partial*: the main point is right but a key quantitative element of
+`expected` is missing, or one claim is misattributed or unsupported; *no*: the main point is
+wrong or invented, or more than one claim is misattributed. Writing task: *yes* if all
+requested elements are present, all numbers pass `numcheck` and the citation is supported;
+*partial* if one element is missing or one problem is found; *no* otherwise.
+
+**Selection rule.** Score S = (#yes + 0.5 #partial over the 9 questions) + writing grade
+(1 / 0.5 / 0), maximum 10. Eligible are models that finish the 9 questions within 60 min.
+The selected model has the highest S; ties are broken by fewer attribution errors, then by
+shorter wall time.
+
+**Revision of §11 (2026-11-22, after five of the six protocol runs).** Qwen3.8-27B (released
+2026-08-05; FP8 weights 30.9 GB, the same architecture and size as Qwen3.6-27B, Apache-2.0)
+is added as a seventh model. Reason: it was missed in the initial search for candidates and
+pointed out by the author; as the direct successor of the best model so far, leaving it out
+would leave the selection incomplete. It runs under the same protocol, server flags and
+rubric as Qwen3.6-27B. Qwen3.8-Flash-Next (125B, 6B active, 185 GB FP8, new architecture,
+non-Apache licence) is not added: it needs a conversion for llama.cpp and an untested
+architecture. Results of the six original models are reported unchanged.
+
+**Second revision of §11 (2026-11-22, after six protocol runs).** After the author asked
+whether more candidates were missed, the Hugging Face catalogues of 24 open-model publishers
+were listed systematically (text and image-text models created since 2026-05-15 with at
+least 20,000 downloads). Four models that fit the machine are added, under the same protocol
+and rubric:
+
+| Model | Weights | Server |
+|---|---|---|
+| GLM-5.3-Flash (321B MoE, 8 of 288 experts) | unsloth UD-Q4_K_XL GGUF, 200 GB | llama.cpp, MoE experts partly in RAM |
+| MiniMax-M3.1-Flash (220B MoE, 4 experts) | unsloth UD-Q3_K_XL GGUF, 194 GB (the 4-bit file, 249 GB, does not fit 48 GB GPU + 251 GB RAM) | llama.cpp, MoE experts partly in RAM |
+| Nemotron-3.5-Bolt-74B-A9B-24GB | NVIDIA GGUF, 22 GB | llama.cpp, GPU only |
+| Granite-4.2-30B (dense) | IBM Q8_0 GGUF, 31 GB | llama.cpp, GPU only |
+
+Not added: Tencent Hy3 (no official llama.cpp conversion), GLM-5.3, Kimi-K3 and
+Mistral-Large-4 (0.75-2.8 trillion parameters, too large). The quantization differs between
+models (FP8, MXFP4, 8-, 4- and 3-bit); it is recorded per model and discussed as a limitation.
+
+**Third revision of §11 (2026-11-22).** Qwen3.8-Flash-Next is added after all. The first
+revision excluded it as an "untested architecture" without a llama.cpp conversion; both
+reasons were wrong: vLLM 0.32 and the llama.cpp build used here support its architecture
+(Qwen4Exp), and unsloth provides GGUF files. It runs as unsloth UD-Q4_K_XL GGUF (111 GB;
+125B parameters with 6B active, plus a 51B n-gram embedding) with llama.cpp, MoE experts
+partly in RAM, under the same protocol. Its licence is qwen-community-1.0 (not Apache-2.0).
+"Qwen3.8-Flash" itself is the hosted version on Qwen Cloud and has no open weights.
+
+**Fourth revision of §11 (2026-11-22, 17:00 Astana, before running them).** GLM-5.3-Flash and
+MiniMax-M3.1-Flash are dropped because of the paper deadline (2026-11-22 23:59), before any
+protocol run of either: both need MoE experts in RAM, and at the speed measured for
+Qwen3.5-122B-A10B (39 tok/s, 2,269 s for the 9 questions) each would take about an hour, which
+together with the MiniMax download (194 GB) would leave too little time for writing the paper
+with the selected model. They are reported as "not run (deadline)", not as failures.
+Qwen3.8-Flash-Next (6B active parameters) still runs.
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && sed -n '255,275p' METHOD.md
+
+**Rubric.** *yes*: the main point of `expected` is stated and every cited claim is supported
+by its passage; *partial*: the main point is right but a key quantitative element of
+`expected` is missing, or one claim is misattributed or unsupported; *no*: the main point is
+wrong or invented, or more than one claim is misattributed. Writing task: *yes* if all
+requested elements are present, all numbers pass `numcheck` and the citation is supported;
+*partial* if one element is missing or one problem is found; *no* otherwise.
+
+**Selection rule.** Score S = (#yes + 0.5 #partial over the 9 questions) + writing grade
+(1 / 0.5 / 0), maximum 10. Eligible are models that finish the 9 questions within 60 min.
+The selected model has the highest S; ties are broken by fewer attribution errors, then by
+shorter wall time.
+
+**Revision of §11 (2026-11-22, after five of the six protocol runs).** Qwen3.8-27B (released
+2026-08-05; FP8 weights 30.9 GB, the same architecture and size as Qwen3.6-27B, Apache-2.0)
+is added as a seventh model. Reason: it was missed in the initial search for candidates and
+pointed out by the author; as the direct successor of the best model so far, leaving it out
+would leave the selection incomplete. It runs under the same protocol, server flags and
+rubric as Qwen3.6-27B. Qwen3.8-Flash-Next (125B, 6B active, 185 GB FP8, new architecture,
+non-Apache licence) is not added: it needs a conversion for llama.cpp and an untested
+architecture. Results of the six original models are reported unchanged.
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && sed -n '217,254p' METHOD.md
+
+## 11. Experiment 2: choice of the local model for the agent (added 2026-11-22)
+
+Written **before** the protocol runs below. Two models (Qwen3-Coder-30B-A3B, Qwen3.6-27B) were
+tried informally the same day while the safeguards of `AGENTS.md` §8 were being built; those
+runs are a pilot, not results, and both models are run again under this protocol.
+
+**Question.** Which locally runnable open-weight model makes the most reliable agent for this
+project (answering from the library and data with checkable citations, and writing paper text
+whose numbers and citations check out) on one RTX 6000 Ada (48 GB) with 251 GB RAM?
+
+**Models** (all with Goose, `AGENTS.md`, the minimal prompt, temperature 0.2, the proxy limits
+of `src/agent.py` and the same 131,072-token context where the server allows it; the served
+context is recorded per model):
+
+| Model | Weights | Server |
+|---|---|---|
+| Qwen3-Coder-30B-A3B-Instruct | FP8 | vLLM, GPU only |
+| Qwen3.6-27B | FP8 | vLLM, GPU only |
+| Qwen3.6-35B-A3B | FP8 | vLLM, GPU only |
+| gpt-oss-20b | MXFP4 | vLLM, GPU only |
+| gpt-oss-120b | MXFP4 GGUF (ggml-org) | llama.cpp, MoE experts partly in RAM |
+| Qwen3.5-122B-A10B | UD-Q4_K_XL GGUF (unsloth) | llama.cpp, MoE experts partly in RAM |
+
+**Tasks.** (a) the 9 questions of `eval/queries.yaml`, each in a fresh read-only sandbox
+(`src/run_queries.py`); (b) one writing task: the Experiment results paragraph of the paper,
+text fixed in `scripts/model_trial.py`, written to `paper/sections/` and moved to the results.
+One pass per model (no repeats: decided by the author for time reasons; see limitations).
+Experiment runs do not write `diary.md`.
+
+**Measures per model.** Automatic: valid / invalid citations, citations outside every search
+hit, forbidden commands (`find`, `grep -r`, `cat`/`head`/`less` on `literature/` or `data/`,
+`zcat`, reading `eval/` or `results/agent_runs/`, `diary.py` in run mode), answers not in
+English, proxy refusals, wall time and tokens; for the writing task the `numcheck` and
+`citecheck` results. Manual (graded by Claude Opus 5.5 with the rubric below, re-reading
+every cited passage; declared in the paper): correctness per question and of the writing
+task, and the number of attribution errors (a claim credited to a paper whose passage does not
+make it, or data numbers presented with a literature citation).
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && grep -n "quer" METHOD.md
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && sed -n '206,216p' METHOD.md
+
+240:**Tasks.** (a) the 9 questions of `eval/queries.yaml`, each in a fresh read-only sandbox
+241:(`src/run_queries.py`); (b) one writing task: the Experiment results paragraph of the paper,## 10. Limitations known in advance
+
+- The contract checks internal consistency of the published files, not that the
+  simulations are physically correct (resolution, neutrino treatment, 2D symmetry).
+- Derived parameters (`f_peak`, `dh_prebounce_max`, …) were computed from the full-length
+  data and cannot be recomputed from the trimmed strain; only C14 relates the two.
+- Claim H is tested within one simulation code and one family of initial rotation laws;
+  "unseen EOS" means unseen among the 18 EOS of this dataset.
+- The fragment (A ∈ {634, 1268} km) has less rotation variety than the full data, so the
+  experiment on the fragment is a reproducibility check, not the main result.
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && grep -n -i "question" METHOD.md
+
+9:The project answers questions about gravitational waves (GWs) from rotating core collapse
+223:**Question.** Which locally runnable open-weight model makes the most reliable agent for this
+240:**Tasks.** (a) the 9 questions of `eval/queries.yaml`, each in a fresh read-only sandbox
+251:every cited passage; declared in the paper): correctness per question and of the writing
+262:**Selection rule.** Score S = (#yes + 0.5 #partial over the 9 questions) + writing grade
+263:(1 / 0.5 / 0), maximum 10. Eligible are models that finish the 9 questions within 60 min.
+304:Qwen3.5-122B-A10B (39 tok/s, 2,269 s for the 9 questions) each would take about an hour, which
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && ls paper/ && sed -n '1,60p' paper/paper.tex
+
+ai4science_ysda2026.bst
+ai4science_ysda2026.sty
+algorithmic.sty
+algorithm.sty
+fancyhdr.sty
+figures
+paper.bib
+paper.tex
+sections
+%% paper.tex — AI4Science-YSDA 2026 course conference.
+%% Build:  pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper
+%% Every number comes from results/hw2/experiment_*.md and results/paper/numbers_full.json
+%% (python3 scripts/paper_numbers.py); the figure reads paper/figures/amp_s27.csv.
+
+\documentclass{article}
+
+\usepackage[english]{ai4science_ysda2026}          % anonymous version for submission
+% \usepackage[english,final]{ai4science_ysda2026}  % final version
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17}
+
+\newcommand{\TW}{T/|W|}
+
+\icmltitlerunning{Does T/|W| predict the bounce signal on unseen equations of state?}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Does the Rotation Ratio Predict the Bounce Signal on Unseen Equations of State?
+    A Verified Test on 7{,}438 Rotating Core-Collapse Simulations}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Sultan Abylkairov}{ecl}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{ecl}{Energetic Cosmos Laboratory, Nazarbayev University, Astana, Kazakhstan}
+
+  \icmlcorrespondingauthor{Sultan Abylkairov}{sultan.abylkairov@nu.edu.kz}
+
+  \icmlkeywords{core-collapse supernovae, gravitational waves, nuclear equation of state,
+    data verification, leave-family-out validation}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+\input{sections/introduction}
+
+\section{Choice of the local agent}
+\label{sec:agent}
+
+\input{sections/agent}
+
+\section{Problem statement}
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && ls paper/sections/ && sed -n '1,40p' paper/sections/introduction.tex 2>/dev/null
+
+(no output)
+
+Command exited with code 2
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && ls results/paper/writing_log/ && sed -n '1,30p' results/paper/writing_log/* 2>/dev/null | head -40
+
+(no output)
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && sed -n '276,292p' METHOD.md
+
+**Second revision of §11 (2026-11-22, after six protocol runs).** After the author asked
+whether more candidates were missed, the Hugging Face catalogues of 24 open-model publishers
+were listed systematically (text and image-text models created since 2026-05-15 with at
+least 20,000 downloads). Four models that fit the machine are added, under the same protocol
+and rubric:
+
+| Model | Weights | Server |
+|---|---|---|
+| GLM-5.3-Flash (321B MoE, 8 of 288 experts) | unsloth UD-Q4_K_XL GGUF, 200 GB | llama.cpp, MoE experts partly in RAM |
+| MiniMax-M3.1-Flash (220B MoE, 4 experts) | unsloth UD-Q3_K_XL GGUF, 194 GB (the 4-bit file, 249 GB, does not fit 48 GB GPU + 251 GB RAM) | llama.cpp, MoE experts partly in RAM |
+| Nemotron-3.5-Bolt-74B-A9B-24GB | NVIDIA GGUF, 22 GB | llama.cpp, GPU only |
+| Granite-4.2-30B (dense) | IBM Q8_0 GGUF, 31 GB | llama.cpp, GPU only |
+
+Not added: Tencent Hy3 (no official llama.cpp conversion), GLM-5.3, Kimi-K3 and
+Mistral-Large-4 (0.75-2.8 trillion parameters, too large). The quantization differs between
+models (FP8, MXFP4, 8-, 4- and 3-bit); it is recorded per model and discussed as a limitation.
+
+
+Now let me check how `numcheck.py` validates numbers, so the section passes cleanly.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && sed -n '1,80p' src/numcheck.py
+
+"""Check that the numbers in a LaTeX file come from the result files (paper writing, AGENTS.md §8).
+
+    python3 src/numcheck.py paper/sections/experiment.tex
+
+Every number in the text (comments, \\cite, \\ref, \\label and file names removed) is looked up
+in the sources: results/hw2/*.md and *.txt, results/paper/*.json and METHOD.md. A number with d decimals
+is found if some source number rounds to it at d decimals, an integer if one rounds to it
+(7{,}438 counts as 7438). Integers up to 20 and four-digit years are ignored. Numbers that are
+not found are listed: they are either derived (a percentage, a ratio: say how in the text) or
+wrong. Exit code 1 if any number is not found. Standard library only.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES = [*sorted((ROOT / "results" / "hw2").glob("*.md")), *sorted((ROOT / "results" / "hw2").glob("*.txt")),
+           *sorted((ROOT / "results" / "paper").glob("*.json")),
+           ROOT / "METHOD.md"]
+NUM = re.compile(r"(?<![\w.])-?\d[\d{},]*(?:\.\d+)?(?:[eE]-?\d+)?(?![\w.])")
+SCRUB = [re.compile(p) for p in (r"(?<!\\)%.*", r"\\(?:cite[pt]?|ref|eqref|label|includegraphics|url|texttt|input)"
+                                 r"(?:\[[^\]]*\])?\{[^}]*\}", r"\\\w+")]
+
+
+def numbers(text):
+    out = []
+    for tok in NUM.findall(text):
+        clean = tok.replace("{,}", "").replace("{", "").replace("}", "")
+        if re.fullmatch(r"-?\d{1,3}(,\d{3})+", clean):
+            clean = clean.replace(",", "")
+        clean = clean.rstrip(",")
+        try:
+            float(clean)
+        except ValueError:
+            continue
+        out.append((tok, clean))
+    return out
+
+
+def source_values():
+    vals = []
+    for f in SOURCES:
+        if not f.exists():
+            continue
+        text = f.read_text(encoding="utf-8")
+        if f.suffix == ".json":
+            text = json.dumps(json.loads(text))
+        vals += [float(c) for _, c in numbers(text)]
+    return vals
+
+
+def found(clean, vals):
+    x = abs(float(clean))
+    if "." in clean and "e" not in clean.lower():
+        d = len(clean.split(".")[1])
+        return any(abs(round(abs(v), d) - x) < 10 ** -(d + 3) for v in vals)
+    if "e" in clean.lower():
+        return any(v != 0 and abs(abs(v) - x) / x < 0.05 for v in vals)
+    return any(round(abs(v)) == x for v in vals)                 # an integer may be a rounded result
+
+
+def check(path):
+    text = Path(path).read_text(encoding="utf-8")
+    if "\\begin{document}" in text:                          # a whole paper: skip the preamble
+        text = text.split("\\begin{document}", 1)[1]
+    text = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", " ", text, flags=re.S)   # figure code
+    text = re.sub(r"\\begin\{tabular\}\{[^}]*\}|\\setlength\{[^}]*\}\{[^}]*\}", " ", text)
+    for rx in SCRUB:
+        text = rx.sub(" ", text)
+    vals = source_values()
+    missing = []
+    for tok, clean in numbers(text):
+        x = abs(float(clean))
+        if "." not in clean and (x <= 20 or (1900 <= x <= 2100 and len(clean.lstrip("-")) == 4)):
+            continue
+        if not found(clean, vals):
+            missing.append(tok)
+    return missing
+
+
+I have everything I need. Now I'll write the section.
+
+
+  ────────────────────────────────────────
+  ▸ write
+    path ~/D/Y/И/c/p/sections/agent.tex
+    content: \generated[qwen3.8-27b]{}
+The paper was written by an agent that ran entirely on the author's machine, so that no data or text left it: one RTX 6000 Ada GPU (48~GB) with 251~GB of RAM. The candidates were open-weight models that fit this hardware and support tool calling, so that the agent could search the literature, query the simulation data, and write under the project's contract.
+
+All models ran under the same harness: Goose with the project's \texttt{AGENTS.md} contract, a minimal prompt, temperature 0.2, the proxy limits of \texttt{src/agent.py}, and a 131{,}072-token context where the server allows it. Each model answered the 9 fixed questions of the project's evaluation set---literature and data questions---each in a fresh read-only sandbox, and then completed one writing task, the results paragraph of the experiment on \TW{} prediction, with its text fixed in \texttt{scripts/model\_trial.py}; one pass per model, no repeats. Claude Opus 5.5 graded each question and the writing task with a yes/partial/no rubric, re-reading every cited passage, alongside automatic checks of citations, forbidden commands, language, wall time, and tokens.
+
+The selection rule, fixed before the runs, scores each model $S=\#\mathrm{yes}+0.5\,\#\mathrm{partial}$ over the 9 questions plus the writing grade (1, 0.5, or 0), maximum 10; a model is eligible only if it finishes the 9 questions within 60~min, and ties are broken by fewer attribution errors, then by shorter wall time.
+
+The protocol was revised four times on the same day. The first revision added Qwen3.8-27B, missed in the initial candidate search and pointed out by the author as the direct successor of the best model so far. The second revision systematically listed the Hugging Face catalogues of 24 open-model publishers and added four models that fit the machine: GLM-5.3-Flash, MiniMax-M3.1-Flash, Nemotron-3.5-Bolt-74B-A9B, and Granite-4.2-30B. The third revision added Qwen3.8-Flash-Next after the first revision's exclusion reasons (a missing llama.cpp conversion and an untested architecture) turned out to be wrong. The fourth revision, before running them, dropped GLM-5.3-Flash and MiniMax-M3.1-Flash for the paper deadline: both need MoE experts in RAM, and at the speed measured for Qwen3.5-122B-A10B (39~tok/s, 2{,}269~s for the 9 questions) each would take about an hour, and the 194~GB MiniMax download would leave too little time for writing; they are reported as not run, not as failures.
+
+\begin{table}[t]
+\caption{Local agent selection (Experiment 2). Models in rank order by score $S$; the dagger marks the ineligible model (its 9 questions took 83.4~min, over the 60~min limit). The last two models were dropped for the paper deadline before any protocol run and are reported as not run.}\label{tab:agents}
+\small
+\begin{tabular}{@{}lllccc@{}}
+\toprule
+Model & Params (B, total/active) & Placement & yes/partial/no & $S$ & Time [min] \\
+\midrule
+Qwen3.8-27B & 27/27 & GPU & 8/1/0 & 9.5 & 19.4 \\
+Qwen3.8-Flash-Next & 125/6 & GPU+RAM & 8/0/1 & 9.0 & 30.6 \\
+Nemotron-3.5-Bolt-74B-A9B & 74/9 & GPU & 7/2/0 & 9.0 & 9.8 \\
+Qwen3.6-27B & 27/27 & GPU & 6/3/0 & 8.5 & 9.1 \\
+Qwen3-Coder-30B-A3B & 30/3 & GPU & 6/3/0 & 7.5 & 1.2 \\
+Qwen3.5-122B-A10B & 122/10 & GPU+RAM & 6/2/1 & 7.5 & 37.8 \\
+Qwen3.6-35B-A3B & 35/3 & GPU & 6/3/0 & 7.5 & 3.1 \\
+gpt-oss-120b & 117/5.1 & GPU+RAM & 6/2/1 & 7.0 & 6.7 \\
+gpt-oss-20b & 21/3.6 & GPU & 3/6/0 & 6.0 & 2.3 \\
+Granite-4.2-30B$^{\dagger}$ & 30/30 & GPU & 3/5/1 & 5.5 & 83.4 \\
+\midrule
+GLM-5.3-Flash & 321/$-$ & GPU+RAM & -- & -- & -- \\
+MiniMax-M3.1-Flash & 220/$-$ & GPU+RAM & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four of the ten models that ran (counted from the writing grades in Table~\ref{tab:agents}) wrote a passing paragraph, and one more was partial. Three of the top four models ran GPU-only, and the best GPU+RAM model, Qwen3.8-Flash-Next, took second place. The largest model that ran, Qwen3.5-122B-A10B, was also the slowest eligible model (37.8~min) and scored 7.5, while the fastest model, Qwen3-Coder-30B-A3B (1.2~min), failed the writing task. Qwen3.8-27B was selected: it has the highest score, $S=9.5$, among the eligible models, with 8~yes and 1~partial on the questions, a passing paragraph, 0 attribution errors, and 19.4~min, well under the 60~min limit.
+
+
+Created /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты для исследователя/ccsn-gw-env/paper/sections/agent.tex (34 lines)
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && python3 src/numcheck.py paper/sections/agent.tex; echo "exit=$?"
+
+[numbers] every number is in the result files - OK
+exit=0
+
+numcheck passes. Let me verify the prose word count and table column consistency.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && python3 - <<'EOF'
+import re
+t = open('paper/sections/agent.tex').read()
+body = re.sub(r'\\begin\{table\}.*?\\end\{table\}', '', t, flags=re.S)
+words = re.findall(r"[A-Za-z0-9~|/.\-']+", body)
+print("prose words (approx):", len(words))
+for line in t.splitlines():
+    if '&' in line and '\\\\' in line:
+        print(len(line.split('&')), '|', line[:60])
+EOF
+
+prose words (approx): 487
+6 | Model & Params (B, total/active) & Placement & yes/partial/n
+6 | Qwen3.8-27B & 27/27 & GPU & 8/1/0 & 9.5 & 19.4 \\
+6 | Qwen3.8-Flash-Next & 125/6 & GPU+RAM & 8/0/1 & 9.0 & 30.6 \\
+6 | Nemotron-3.5-Bolt-74B-A9B & 74/9 & GPU & 7/2/0 & 9.0 & 9.8 \
+6 | Qwen3.6-27B & 27/27 & GPU & 6/3/0 & 8.5 & 9.1 \\
+6 | Qwen3-Coder-30B-A3B & 30/3 & GPU & 6/3/0 & 7.5 & 1.2 \\
+6 | Qwen3.5-122B-A10B & 122/10 & GPU+RAM & 6/2/1 & 7.5 & 37.8 \\
+6 | Qwen3.6-35B-A3B & 35/3 & GPU & 6/3/0 & 7.5 & 3.1 \\
+6 | gpt-oss-120b & 117/5.1 & GPU+RAM & 6/2/1 & 7.0 & 6.7 \\
+6 | gpt-oss-20b & 21/3.6 & GPU & 3/6/0 & 6.0 & 2.3 \\
+6 | Granite-4.2-30B$^{\dagger}$ & 30/30 & GPU & 3/5/1 & 5.5 & 83
+6 | GLM-5.3-Flash & 321/$-$ & GPU+RAM & -- & -- & -- \\
+6 | MiniMax-M3.1-Flash & 220/$-$ & GPU+RAM & -- & -- & -- \\
+
+All rows have 6 columns, matching the spec. Let me get a cleaner word count of the actual prose.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cd /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты\ для\ исследователя/ccsn-gw-env && python3 - <<'EOF'
+import re
+t = open('paper/sections/agent.tex').read()
+body = re.sub(r'\\begin\{table\}.*?\\end\{table\}', '', t, flags=re.S)
+body = re.sub(r'\\[a-zA-Z]+\*?(\[[^\]]*\])?(\{[^}]*\})?', ' ', body)
+body = re.sub(r'[${}\\^~]', ' ', body)
+words = [w for w in body.split() if re.search(r'[A-Za-z0-9]', w)]
+print("prose words:", len(words))
+EOF
+
+prose words: 480
+
+The prose is a bit long for the ~300-word target. Let me tighten it while keeping all required content.
+
+
+  ────────────────────────────────────────
+  ▸ edit
+    path ~/D/Y/И/c/p/sections/agent.tex
+    before: The paper was written by an agent that ran entirely on the author's machine, so that no data or text left it: one RTX 6000 Ada GPU (48~GB) with 251~GB of RAM. The candidates were open-weight models that fit this hardware and support tool calling, so that the agent could search the literature, query the simulation data, and write under the project's contract.
+    after: The paper was written by an agent running entirely on the author's machine, so that no data or text left it: one RTX 6000 Ada GPU (48~GB) with 251~GB of RAM. Candidates were open-weight models that fit this hardware and support tool calling, so the agent could search the literature, query the data, and write under the project's contract.
+
+
+  ────────────────────────────────────────
+  ▸ edit
+    path ~/D/Y/И/c/p/sections/agent.tex
+    before: Each model answered the 9 fixed questions of the project's evaluation set---literature and data questions---each in a fresh read-only sandbox, and then completed one writing task, the results paragraph of the experiment on \TW{} prediction, with its text fixed in \texttt{scripts/model\_trial.py}; one pass per model, no repeats. Claude Opus 5.5 graded each question and the writing task with a yes/partial/no rubric, re-reading every cited passage, alongside automatic checks of citations, forbidden commands, language, wall time, and tokens.
+    after: Each model answered the 9 fixed questions of the project's evaluation set---literature and data questions---each in a fresh read-only sandbox, then completed one writing task, the results paragraph of the experiment on \TW{} prediction, with its text fixed in \texttt{scripts/model\_trial.py}; one pass per model. Claude Opus 5.5 graded each question and the writing task with a yes/partial/no rubric, re-reading every cited passage.
+
+
+  ────────────────────────────────────────
+  ▸ edit
+    path ~/D/Y/И/c/p/sections/agent.tex
+    before: The third revision added Qwen3.8-Flash-Next after the first revision's exclusion reasons (a missing llama.cpp conversion and an untested architecture) turned out to be wrong.
+    after: The third revision added Qwen3.8-Flash-Next, whose exclusion in the first revision rested on a missing llama.cpp conversion and an untested architecture, both wrong.
+
+Edited /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты для исследователя/ccsn-gw-env/paper/sections/agent.tex (1 lines -> 1 lines)Edited /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты для исследователя/ccsn-gw-env/paper/sections/agent.tex (1 lines -> 1 lines)Edited /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты для исследователя/ccsn-gw-env/paper/sections/agent.tex (1 lines -> 1 lines)Ran into this error: Request failed: Bad request (400): proxy: token budget reached (304,169 of 300,000 tokens in this run); stop and give your final answer.
+
+Please retry if you think this is a transient or recoverable error.
+[citations] 0 valid, 0 invalid, 0 not returned by search.py - CHECK
+  the answer has no line-range citations
+[section] paper/sections/agent.tex: citations 0 valid, 0 invalid, 0 not returned by search.py - CHECK; numbers: all in the result files
+  the answer has no line-range citations
+
+
+[agent] local:qwen3.8-27b - 18 requests, 283,722 prompt + 20,447 completion tokens, 0 errors, tool results cut: 1 (log: results/agent_runs/usage.jsonl)
+[agent] stopped by the proxy: token budget reached (304,169 of 300,000 tokens in this run)
+[agent] diary.md entry appended

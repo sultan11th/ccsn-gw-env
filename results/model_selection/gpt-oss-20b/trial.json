@@ -1,0 +1,42 @@
+{
+ "model": "gpt-oss-20b",
+ "server": "vLLM 0.32.0, openai/gpt-oss-20b (MXFP4), --max-model-len 131072 --max-num-seqs 8 --gpu-memory-utilization 0.92 --enable-auto-tool-choice --tool-call-parser openai",
+ "context": 131072,
+ "started": "2026-11-22T13:57:20",
+ "questions": {
+  "seconds": 139,
+  "tokens": {
+   "requests": 94,
+   "prompt": 731547,
+   "completion": 20238,
+   "errors": 0
+  }
+ },
+ "writing": {
+  "seconds": 55,
+  "tokens": {
+   "requests": 24,
+   "prompt": 311897,
+   "completion": 6803,
+   "errors": 0
+  },
+  "exit_code": 0,
+  "written": true,
+  "words": 53,
+  "numbers_not_in_results": [
+   "0.73"
+  ],
+  "citations": {
+   "valid": [
+    "literature/md/richers2017.md:L235-L237"
+   ],
+   "invalid": [],
+   "unsearched": [
+    "literature/md/richers2017.md:L235-L237"
+   ],
+   "tex_unknown": [],
+   "tex_without_passage": []
+  }
+ },
+ "finished": "2026-11-22T14:00:33"
+}

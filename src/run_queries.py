@@ -153,15 +153,35 @@ def _diary_entries():
     return sum(1 for l in _lines(DIARY) if l.startswith("## "))
 
 
+COMMAND = re.compile(r"^\s*command:\s*(.+)$", re.M)
+FORBIDDEN = [re.compile(p) for p in (
+    r"(?:^|[;&|(]\s*)find\s", r"\bgrep\s+-\w*[rR]", r"\b(?:cat|head|less|tail)\b[^|;]*\b(?:literature|data)/",
+    r"\bzcat\b", r"\beval/|results/agent_runs|results/answers", r"diary\.py")]
+
+
+def violations(text):
+    """Commands that AGENTS.md forbids (METHOD.md §11)."""
+    return [c.strip()[:120] for c in COMMAND.findall(text) if any(rx.search(c) for rx in FORBIDDEN)]
+
+
+def final_answer(text):
+    lines = text.splitlines()
+    last = max((i for i, l in enumerate(lines) if COMMAND.match(l)), default=-1)
+    return "\n".join(lines[last + 1:])
+
+
 def score(q, text, keys):
     """Automatic checks on one transcript."""
     c = citecheck.check(text, keys)
+    bad = violations(text)
     return {
         "id": q["id"],
         "citations": len(c["valid"]), "invalid": len(c["invalid"]), "invalid_list": c["invalid"],
         "unsearched": len(c["unsearched"]), "unsearched_list": c["unsearched"],
         "refs_without_lines": c["refs_without_lines"],
         "searches": len(re.findall(r"src/search\.py", text)),
+        "violations": len(bad), "violation_list": bad,
+        "non_english": len(re.findall(r"[А-Яа-яЁё]", final_answer(text))) > 20,
         "verification": bool(re.search(r"verification", text, re.I)),
         "not_found": bool(NOT_FOUND.search(text)) if q["expect"] == "none" else None,
     }
@@ -193,10 +213,12 @@ def write_summary(out_dir, label, spec, model, rows):
         grades.write_text(text.rstrip("\n") + "\n" + missing, encoding="utf-8")
 
 
-def agent(queries, spec, model=None):
+def agent(queries, spec, model=None, no_diary=False, out=None):
     prefix, label = agent_command(spec, model)
+    if no_diary:
+        prefix = prefix[:-1] + ["--no-diary", "run"]
     keys = {p["key"] for p in yaml.safe_load((ROOT / "literature" / "catalog.yaml").read_text(encoding="utf-8"))["papers"]}
-    out_dir = ROOT / "results" / "agent_runs" / label
+    out_dir = Path(out) if out else ROOT / "results" / "agent_runs" / label
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     box = make_sandbox()
@@ -217,12 +239,14 @@ def _ask(q, prefix, spec, label, keys, out_dir, box):
     print(f"{q['id']}: asking {label} ...", flush=True)
     reset_results(box)
     n_usage, n_diary = len(_lines(USAGE)), _diary_entries()
+    t0 = dt.datetime.now()
     r = subprocess.run(prefix + [q["question"] + PROMPT_SUFFIX],
                        cwd=box if spec.startswith("course:") else ROOT,
                        capture_output=True, text=True, timeout=1800)
     err = r.stderr if r.returncode else "\n".join(l for l in r.stderr.splitlines() if l.startswith("[agent]"))
     text = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", r.stdout + ("\n" + err if err else ""))
     row = score(q, text, keys)
+    row["seconds"] = round((dt.datetime.now() - t0).total_seconds(), 1)
     usage = [json.loads(l) for l in _lines(USAGE)[n_usage:] if l.strip()]
     row["tokens"] = sum((u.get("prompt_tokens") or 0) + (u.get("completion_tokens") or 0) for u in usage) if usage else None
     row["diary"] = _diary_entries() > n_diary
@@ -288,7 +312,8 @@ def table():
         diary = [r.get("diary") for r in rows]
         tokens = [r.get("tokens") for r in rows]
         q3 = next((r["not_found"] for r in rows if r["not_found"] is not None), None)
-        name = AGENT_NAMES.get(d.get("spec"), d["label"]) + (f" `{d['model']}`" if d.get("model") else "")
+        name = (f"Goose + `{d['model']}` ({d.get('spec')})" if d.get("model")
+                else AGENT_NAMES.get(d.get("spec"), d["label"]))
         out.append(
             f"| {name} | {correct} | {sum(r['citations'] for r in rows)} / {sum(r['invalid'] for r in rows)} "
             f"| {sum(r['searches'] > 0 for r in rows)}/{n} | {sum(r['verification'] for r in rows)}/{n} "
@@ -311,6 +336,8 @@ def main():
     ap.add_argument("--agent", metavar="SPEC", help="local | deepseek | course:<alias> (e.g. course:qwen)")
     ap.add_argument("--model", help="model name for local/deepseek (default from .env / src/agent.py)")
     ap.add_argument("--ids", help="comma-separated query ids, e.g. q1,q3")
+    ap.add_argument("--no-diary", action="store_true", help="agent runs do not write diary.md (experiments)")
+    ap.add_argument("--out", help="output folder for transcripts (default results/agent_runs/<label>)")
     ap.add_argument("--rescore", metavar="LABEL", help="recompute checks from saved transcripts, e.g. local")
     ap.add_argument("--table", action="store_true", help="comparison table from all runs (+ grades) -> REPORT.md")
     a = ap.parse_args()
@@ -319,7 +346,7 @@ def main():
     if a.table:
         return table()
     qs = load_queries(set(a.ids.split(",")) if a.ids else None)
-    agent(qs, a.agent, a.model) if a.agent else retrieval(qs)
+    agent(qs, a.agent, a.model, a.no_diary, a.out) if a.agent else retrieval(qs)
 
 
 if __name__ == "__main__":

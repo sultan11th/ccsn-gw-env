@@ -1,0 +1,12 @@
+# Graded by Claude Opus 5.5 with the rubric of METHOD.md §11; cited passages and data.py outputs re-checked (2026-11-22)
+q1: yes       # linear for T/|W| <~ 0.06, slopes 237-315 at 10 kpc, departure 0.06-0.09 with A
+q2: yes       # l=2 f-mode, sqrt(G rho_c), ~150 Hz; data part (131 Hz spread, r = 0.8716) re-run and correct
+q3: yes       # SHAP only in external mitra2026_generalization; Gini, feature selection in own papers
+q4: yes       # 20/80/100 kpc optimal, 10/30 kpc random, approximate upper limits
+q5: yes       # AUC 0.67->0.76, sky 0.69->0.93, reach not necessarily extended
+q6: yes       # FD robust, TD degraded, numbers correct
+q7: no        # token budget reached (323,853 of 300,000), no final answer
+q8: yes
+q9: yes       # ontology used, data correlations re-run
+writing: yes  # all elements incl. delta margins and Claim H; numcheck clean; L237-L247 supports the sentence
+attribution_errors: 0

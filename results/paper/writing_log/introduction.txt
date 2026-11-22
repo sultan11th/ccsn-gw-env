@@ -1,0 +1,627 @@
+TASK: Write one section of the paper (LaTeX, English, AGENTS.md §8) to paper/sections/introduction.tex. Write only the body: no \section, \label, \begin{document} or preamble (paper/paper.tex adds them); start with \generated[<your model name>]{}. The macro \TW{} prints T/|W|. Plain, precise scientific prose; no bullet lists unless asked. Every number must be copied from the files named below (read them with sed -n); for a derived number (a percentage, a ratio) say in the text how it is derived. Do not edit other files. Read only the files named here (and the library via src/search.py); do not read scripts/, src/, paper/paper.tex or other sections. Run python3 src/numcheck.py paper/sections/introduction.tex before finishing and fix what it reports. Section content (about 330 words, 3-4 paragraphs): Work efficiently: for each cited paper run one search with --file <key>, read only the hit lines with sed -n, and read numbers only from results/hw2/experiment_full_family.md and results/paper/numbers_full.json (key eos_folds_with_family_in_train). Paragraph 1: the bounce of a rotating core emits a short GW burst whose shape is set mainly by inner-core rotation and more weakly by the EOS (search the library; cite dimmelmeier2008 and richers2017 with passages); a body of work trains classifiers and regressors on simulated catalogs to infer the EOS or rotation (cite edwards2021, mitra2024_eos, abylkairov2024_mlcompare, abylkairov2025_distance, akhmetali2026_networkeos, each with a passage). Paragraph 2: two failure modes: a catalog is a large derived product where a misaligned row or a wrong unit propagates silently; random splits put waveforms of the same EOS in training and test, and under leave-one-EOS-out validation regressors become worse than predicting the mean (mitra2026_generalization, with passage). Then copy EXACTLY these two lines, unchanged, as the author's own statement:
+\written{}
+In earlier work with this dataset only 10 of the 18 EOS give distinguishable bounce signals; each of the other eight gives GWs very similar to one of these 10.
+then \generated[<your model name>]{} again and: leave-one-EOS-out evaluation therefore still leaks through near-identical EOS. Paragraph 3: \textbf{Question.} Does T/|W| of the inner core at bounce predict the bounce amplitude on unseen EOS families better than the initial angular velocity Omega_0, and can the numbers be trusted? Paragraph 4: \textbf{Contributions.} (i) a verifier (14-rule contract with a mutation test per rule, 7 physical properties, property tests of split and statistics code) that caught an injected leak and a real bug (Section~\ref{sec:verification}); (ii) a family structure of the 18 EOS exposing a leak in leave-one-EOS-out folds (numbers_full.json eos_folds_with_family_in_train: how many of how many test folds); (iii) the answer: on unseen families T/|W| lowers the held-out error by the range of |d| in experiment_full_family.md, more than ten times the threshold delta, for all three progenitors (Section~\ref{sec:experiment}); (iv) the paper text was written by a local agent selected by a pre-registered comparison of 10 models (Section~\ref{sec:agent}).
+
+
+    __( O)>  ● new session · openai qwen3.8-27b
+   \____)    20261122_146 · /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты для исследователя/ccsn-gw-env
+     L L     goose is ready
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/search.py "bounce gravitational wave burst rotation EOS" --file dimmelmeier2008 -k 8
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/search.py "bounce signal amplitude rotation T/|W| EOS" --file richers2017 -k 8
+
+[1] 17.41  literature/md/dimmelmeier2008.md:L700-L702 § Summary and conclusions
+    However, since the dynamically most relevant inner core at bounce consists of only $\sim 0.5\mbox{\,--\,}1\,M_\odot$ located within about $1000 \mathrm{\ km}$ at the onset of collapse, the effects of differential rotation on the gravitational wave burst are small.
+
+[2] 16.13  literature/md/dimmelmeier2008.md:L19-L19 § The gravitational wave burst signal from core collapse of rotating stars > Abstract
+    Investigating a wide variety of rotation rates and profiles as well as masses of the progenitor stars and both equations of state, we confirm in this very general setup the recent finding that a generic gravitational wave burst signal is associated with core bounce, already known as type I in the literature.
+
+[3] 14.90  literature/md/dimmelmeier2008.md:L553-L558 § Structure of the postbounce core and impact on the wave signal > Frequency spectrum of the waveform and variation with the equation of state
+    discussed the detection prospects for the gravitational wave burst emitted in rotating core collapse models based on the s20 progenitor and using the Shen EoS.
+
+[4] 14.43  literature/md/dimmelmeier2008.md:L316-L327 § Collapse dynamics and waveform morphology > Generic waveform type
+    In the light of a considerably extended parameter space in terms of EoS and progenitor mass of the rotating core collapse models investigated in this work, we thus confirm the observation presented in that in general relativistic gravity all models with microphysics exhibit gravitational wave burst signals of type I.
+
+[5] 14.34  literature/md/dimmelmeier2008.md:L33-L35 § Introduction
+    Therefore, the influence of rotation and progenitor structure on the collapse and bounce dynamics and thus the gravitational wave burst signal must be investigated by extensive and computationally expensive parameter studies.
+
+[6] 14.27  literature/md/dimmelmeier2008.md:L505-L510 § Structure of the postbounce core and impact on the wave signal > Structure of the postcollapse core and peak waveform amplitude
+    <a href="#figure:h_max_versus_omega_cap_c_ini" data-reference-type="ref" data-reference="figure:h_max_versus_omega_cap_c_ini">11</a> we show the peak value $|h|_\mathrm{max}$ of the gravitational wave amplitude for the burst signal from core bounce (see also Table <a href="#table:collapse_models" ...
+
+[7] 14.20  literature/md/dimmelmeier2008.md:L592-L592 § Detection prospects for the gravitational wave burst signal
+    <a href="#figure:f_max" data-reference-type="ref" data-reference="figure:f_max">16</a> also implies that it will be very hard, if not impossible, to constrain other possibly unknown model parameters aside from rotation (such as EoS or progenitor mass) from the gravitational waveform of the burst signal from core ...
+
+[8] 14.11  literature/md/dimmelmeier2008.md:L499-L503 § Structure of the postbounce core and impact on the wave signal > Structure of the postcollapse core and peak waveform amplitude
+    <a href="#figure:collapse_dynamics" data-reference-type="ref" data-reference="figure:collapse_dynamics">3</a>.</figcaption> Since the LS EoS leads to higher central densities at bounce, one can on the one hand expect higher gravitational wave peak amplitudes in the burst signal from core bounce, as a denser and more ...
+[1] 26.16  literature/md/richers2017.md:L232-L235 § Results > The Bounce Signal
+    <figcaption><strong>Bounce Signal Amplitude.</strong> We plot the difference between the maximum and minimum strain <span class="math inline"><em>Δ</em><em>h</em><sub>+</sub></span> before <span class="math inline"><em>t</em><sub>be</sub></span> assuming <span class="math inline"><em>D</em> = 10 kpc</span> and optimal ...
+
+[2] 26.02  literature/md/richers2017.md:L569-L571 § Conclusions
+    We distinguish three rotation regimes based on the ratio of rotational kinetic to gravitational energy $T/|W|$ of the inner core at bounce: Slow Rotation ($T/|W|<0.06$), Rapid Rotation ($0.06<T/|W|<0.17$), and Extreme Rotation ($T/|W|>0.17$).
+
+[3] 23.68  literature/md/richers2017.md:L315-L321 § Results > The Bounce Signal
+    $\rho_\mathrm{c,b}$ is the central density at bounce (time averaged from $t_b$ to $t_b+0.2\,\mathrm{ms}$), $T/|W|$ is the ratio of rotational kinetic energy to gravitational energy of the inner core at bounce, and $M_\mathrm{IC,b}$ is its gravitational mass at bounce.
+
+[4] 23.67  literature/md/richers2017.md:L460-L460 § Results > GW Correlations with Parameters and EOS
+    Quantities defined at the time of core bounce are the inner core mass $M_\mathrm{IC,b}$, the central electron fraction $Y_{e,\mathrm{c,b}}$, the inner core angular momentum $j_\mathrm{IC,b}$, and the ratio of the inner core rotational energy to gravitational energy $T/|W|$.
+
+[5] 23.56  literature/md/richers2017.md:L573-L575 § Conclusions
+    Increasing the rotation rate in this regime leads to *smaller* rotational kinetic energy at bounce as centrifugal support keeps the collapsed cores more extended.
+
+[6] 22.22  literature/md/richers2017.md:L327-L332 § Results > The Bounce Signal
+    In the Rapid Rotation regime ($0.06\lesssim T/|W|\lesssim 0.17$) the core is centrifugally supported at bounce and the bounce GW signal depends much more strongly on the amount of precollapse differential rotation than on the EOS.
+
+[7] 20.62  literature/md/richers2017.md:L20-L20 § Equation of State Effects on Gravitational Waves from Rotating Core Collapse > Abstract
+    We show that the bounce GW signal is largely independent of the EOS and sensitive primarily to the ratio of rotational to gravitational energy, $T/|W|$, and at high rotation rates, to the degree of differential rotation.
+
+[8] 20.56  literature/md/richers2017.md:L277-L286 § Results > The Bounce Signal
+    </div> <span id="tab:ampfits" label="tab:ampfits"></span> Differences between EOS in the bounce signal $\Delta h_+$ enter through the mass and radius of the inner core at bounce (cf.
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/search.py "machine learning classifier gravitational wave core collapse EOS rotation" --file edwards2021 -k 8
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/search.py "machine learning equation of state gravitational waves core collapse" --file mitra2024_eos -k 8
+
+[1] 19.87  literature/md/edwards2021.md:L17-L17 § Classifying the Equation of State from Rotating Core Collapse Gravitational Waves with Deep Learning > Abstract
+    To answer this question, we employ deep convolutional neural networks to learn visual and temporal patterns embedded within rotating core collapse gravitational wave (GW) signals in order to predict the nuclear equation of state (EOS).
+
+[2] 14.54  literature/md/edwards2021.md:L21-L23 § Introduction
+    To date, gravitational waves (GWs) from stellar core collapse have not been directly observed by the network of terrestrial detectors, Advanced LIGO and Advanced Virgo .
+
+[3] 12.59  literature/md/edwards2021.md:L25-L27 § Introduction
+    Other efforts have focused on estimating various parameters that have been noted to significantly influence a rotating core collapse GW waveform, such as the ratio of rotational kinetic energy to gravitational potential energy of the inner core at bounce, and the precollapse differential rotation profile .
+
+[4] 12.48  literature/md/edwards2021.md:L251-L255 § Conclusions
+    This paper demonstrated a proof-of-concept that rotating core collapse GW signals moderately depend on the nuclear EOS.
+
+[5] 12.17  literature/md/edwards2021.md:L29-L31 § Introduction
+    provide the most in-depth study of the EOS effect on rotating core collapse and bounce GW signal and find that the signal is largely independent of the EOS.
+
+[6] 10.96  literature/md/edwards2021.md:L37-L39 § Introduction
+    In this paper, we train 2D-CNNs with 11 layers to explore visual patterns in the rotating core collapse GW signal images, as well as a 1D-CNN with 9 layers to learn temporal patterns in the raw GW (time series) sequence data, and make predictions about the nuclear EOS in previously unseen test images/sequences.
+
+[7] 9.54  literature/md/edwards2021.md:L43-L45 § Deep Convolutional Neural Networks
+    The primary objective in machine learning is to learn patterns and rules in *training* data in order to make accurate predictions about previously unseen *test* data.
+
+[8] 7.63  literature/md/edwards2021.md:L33-L35 § Introduction
+    Deep learning recently began populating the core collapse GW literature.
+[1] 20.91  literature/md/mitra2024_eos.md:L20-L28 § Probing nuclear physics with supernova gravitational waves and machine learning > Abstract
+    Core-collapse supernovae are sources of powerful gravitational waves (GWs).
+
+[2] 17.51  literature/md/mitra2024_eos.md:L258-L260 § Conclusion
+    We performed machine learning classification analysis of the nuclear equation of state (EOS) using supernova gravitational wave (GW) signals.
+
+[3] 13.63  literature/md/mitra2024_eos.md:L46-L48 § Introduction
+    We train machine learning (ML) models to classify these signals based on their EOSs.
+
+[4] 12.63  literature/md/mitra2024_eos.md:L50-L52 § Introduction
+    Even with the uncertainty in the electron capture rates, we find that the machine learning model can classify these EOS with an average accuracy of about 87 percent.
+
+[5] 11.90  literature/md/mitra2024_eos.md:L32-L34 § Introduction
+    A fraction of the gravitational binding energy released in stellar core-collapse is transferred to the ejection of the stellar envelope.
+
+[6] 10.77  literature/md/mitra2024_eos.md:L40-L44 § Introduction
+    One of the promising ways of learning more about CCNSe is by detecting gravitational waves (GWs) from these events.
+
+[7] 9.06  literature/md/mitra2024_eos.md:L159-L161 § Results
+    In the following, we explore if the machine learning model can exploit these differences and classify the EOSs based on the GW signal.
+
+[8] 8.80  literature/md/mitra2024_eos.md:L73-L103 § Methodology
+    </div> <div id="tab:hyperp"> | **Hyperparameters** | **Value** | |:--------------------|:--------------------------------| | Batch Size | 32 | | Loss Function | Sparse Categorical Crossentropy | | Optimizer | Adam | | Activation function | ReLU, softmax | | Learning Rate | 0.001 | | Number of Epochs | 20 | | ...
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/search.py "machine learning comparison bounce amplitude regression" --file abylkairov2024_mlcompare -k 8
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/search.py "distance estimation gravitational wave core collapse machine learning" --file abylkairov2025_distance -k 8
+
+[1] 16.54  literature/md/abylkairov2024_mlcompare.md:L218-L220 § Methodology > Algorithms
+    We use two deep learning algorithms, Convolutional Neural Networks (CNN) and Recurrent Neural Networks (RNN), and six classical ML algorithms: Random Forest (RF), Support Vector Machines (SVM), Naïve Bayes (NB), Logistic Regression (LR), $k$-Nearest Neighbors ($k$-NN), and eXtreme Gradient Boosting (XGB).
+
+[2] 15.37  literature/md/abylkairov2024_mlcompare.md:L22-L22 § Evaluating Machine Learning Models for Supernova Gravitational Wave Signal Classification > Abstract
+    By generating GW signals from simulations with various EOSs, we train machine learning models to classify them and evaluate their performance.
+
+[3] 14.51  literature/md/abylkairov2024_mlcompare.md:L36-L38 § Introduction
+    Inference on continuous parameters has also been performed; using CNNs and transfer learning to infer rotation rate , and using residual CNNs and principal component analysis (PCA) to infer $D\cdot\Delta h$ (i.e., the distance multiplied by the difference between the maximum and minimum strain during bounce) as well ...
+
+[4] 13.19  literature/md/abylkairov2024_mlcompare.md:L319-L323 § Conclusion
+    In this study, we evaluated the impact of various machine learning models, parameter configurations, and data preprocessing techniques on the accuracy of equation-of-state (EOS) classification using bounce gravitational wave (GW) data from rotating core-collapse supernovae.
+
+[5] 11.11  literature/md/abylkairov2024_mlcompare.md:L325-L327 § Conclusion
+    However, when the GW signal is normalized by the peak GW frequency, the classification accuracy improves substantially, but still remains below 70$\,\%$ (cf.
+
+[6] 9.59  literature/md/abylkairov2024_mlcompare.md:L277-L282 § Results
+    The objective of the machine learning (ML) model is to distinguish the EOS of these signals.
+
+[7] 7.84  literature/md/abylkairov2024_mlcompare.md:L242-L273 § Methodology > Algorithms
+    <div class="table*"> <div class="center"> <div class="small"> <div class="sc"> <div class="tabular"> p2.2cmC1.8cmC1.8cmC1.8cmC1.8cmC1.8cmC1.8cmC1.8cmC1.8cm Dataset & CNN & RNN & RF & SVM & NB & LR & $k$-NN & XGB\ GR & 97.4 $\pm$ 2.0 & 97.7 $\pm$ 1.9 & 96.8 $\pm$ 2.4 & **99.5 $\pm$ 1.0** & 48.9 $\pm$ 5.0 & 95.8 $\pm$ ...
+
+[8] 7.41  literature/md/abylkairov2024_mlcompare.md:L121-L200 § Methodology > Data
+    </div> </div> </div> </div> <span id="Table:SimpleRNN_Model" label="Table:SimpleRNN_Model"></span> </div> <div class="table*"> <div class="center"> <div class="small"> <div class="sc"> <div class="tabular"> C6cm \| C5.3cm \| C5.7cm Random Forest & Support Vector Machines & Naïve Bayes\ | | ...
+[1] 13.55  literature/md/abylkairov2025_distance.md:L207-L211 § Conclusion
+    In this work, we investigated the feasibility of classifying the nuclear equation of state (EOS) from gravitational wave (GW) signals from rotating during core-collapse supernovae.
+
+[2] 12.74  literature/md/abylkairov2025_distance.md:L45-L47 § Introduction
+    In prior work , we investigated the feasibility of inferring the nuclear EOS from the GW signal produced by rotating core bounce.
+
+[3] 12.70  literature/md/abylkairov2025_distance.md:L25-L25 § Assessing the Distance for Probing the Nuclear Equation of State with Supernova Gravitational Waves > Abstract
+    Gravitational waves from core-collapse supernovae provide a unique probe of the equation of state (EOS) of high density matter.
+
+[4] 10.14  literature/md/abylkairov2025_distance.md:L125-L128 § Methods > Classification algorithm
+    To classify EOS models, we employ the support vector machine (SVM) method, which demonstrated the best classification performance among the classical machine learning and deep learning algorithms tested by .
+
+[5] 8.72  literature/md/abylkairov2025_distance.md:L29-L33 § Introduction
+    CCSNe mark the end of massive stars, whose iron cores collapse under gravity once electron degeneracy pressure can no longer hold it.
+
+[6] 8.26  literature/md/abylkairov2025_distance.md:L213-L221 § Conclusion
+    This work is a step toward more realistic studies integrating detector modeling, improved machine learning, and multi-messenger data to probe dense matter.
+
+[7] 7.15  literature/md/abylkairov2025_distance.md:L39-L43 § Introduction
+    A quark-deconfinement phase transition in the PNS core, if it occurs, may cause a pressure drop, resulting in a mini-collapse to a more compact state.
+
+[8] 6.51  literature/md/abylkairov2025_distance.md:L53-L96 § Methods > Data
+    <div class="center"> <div class="small"> <div class="sc"> <div class="tabular"> C1.4cm C3.6cm Label & 18 EOS models\ & BHB$\Lambda$ \ 2 & BHB$\Lambda \Phi$ \ 3 & HSDD2 \ 4 & HSTMA \ 5 & HSFSG \ 6 & HSIUF \ 7 & HSNL3 \ 8 & HSTM1 \ 9 & SFHx \ 10 & SFHo \ & GShenFSU1.7 \ 12 & GShenFSU2.1 \ 13 & GShenNL3 \ & HShen \ 15 & ...
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/search.py "neural network equation of state gravitational waves" --file akhmetali2026_networkeos -k 8
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/search.py "generalization leave-one-EOS-out random split regression worse than mean" --file mitra2026_generalization -k 8
+
+[1] 18.54  literature/md/akhmetali2026_networkeos.md:L21-L21 § Equation of State Classification of Core-Collapse Supernovae with a Network of Gravitational-Wave Detectors > Abstract
+    Gravitational waves from core-collapse supernovae may provide a unique probe of the equation of state (EOS) of dense nuclear matter.
+
+[2] 12.81  literature/md/akhmetali2026_networkeos.md:L109-L115 § Dataset and methodology > Deep learning
+    The neural network parameters are optimized by minimizing the sparse categorical cross-entropy loss, $$\begin{equation} \mathcal{L} = -\frac{1}{M}\sum_{i=1}^{N} \log p_{i,y_i}, \end{equation}$$ where $M$ is the number of samples used to compute the loss, $p_{i,y_i}$ is the probability assigned by the neural network to ...
+
+[3] 11.69  literature/md/akhmetali2026_networkeos.md:L117-L119 § Dataset and methodology > Deep learning
+    \end{equation}$$ We adopt an accuracy threshold of 0.7 as the criterion for sufficiently reliable EOS classification and use this threshold to define the effective distance reach of the detector network.
+
+[4] 7.73  literature/md/akhmetali2026_networkeos.md:L127-L143 § Results > Dependence on distance
+    We first assess the dependence of the EOS classification performance on the distance to the source for different configurations of the 2G detector network.
+
+[5] 7.30  literature/md/akhmetali2026_networkeos.md:L33-L35 § Introduction
+    In practice, gravitational-wave (GW) observations are conducted using networks of detectors distributed across different geographic locations.
+
+[6] 6.12  literature/md/akhmetali2026_networkeos.md:L99-L105 § Dataset and methodology > Signal injection and data preprocessing
+    The resulting frequency-domain representations are used as inputs to the convolutional neural network (CNN) described in Sec.
+
+[7] 6.06  literature/md/akhmetali2026_networkeos.md:L37-L39 § Introduction
+    We investigate how detector network configuration influences the ability to infer the nuclear EOS from the bounce and early post-bounce GW signal of rapidly rotating CCSNe.
+
+[8] 5.96  literature/md/akhmetali2026_networkeos.md:L234-L238 § Conclusion
+    In this work, we have presented a DL framework for classifying the nuclear EOS of rotating CCSNe from their GW signals.
+[1] 45.15  literature/md/mitra2026_generalization.md:L80-L87 § The EoS Generalisation Gap
+    <figcaption><span class="math inline"><em>R</em><sup>2</sup></span> score comparison between random cross validation and Leave One EoS Out validation for <span class="math inline"><em>K</em><sub>0</sub>, <em>J</em>,</span> and <span class="math inline"><em>L</em></span>.
+
+[2] 43.58  literature/md/mitra2026_generalization.md:L17-L17 § The Generalization Gap in Machine Learning EoS Inference from Core-Collapse Supernova Gravitational Waves > Abstract
+    However, under Leave One EoS Out validation, where all waveforms from one EoS are withheld from training, the same model gives mean absolute errors of $(44.57,3.19,30.54)$ and negative pooled $R^2$ values, meaning worse than predicting the mean target value.
+
+[3] 41.66  literature/md/mitra2026_generalization.md:L31-L31 § Introduction
+    Leave One EoS Out (LOEO) validation is the EoS specific grouped validation used for the main dense matter regression test: each fold trains on all but one EoS and tests on the omitted EoS.
+
+[4] 40.02  literature/md/mitra2026_generalization.md:L102-L108 § The EoS Generalisation Gap
+    The outside training range bar for <span class="math inline"><em>J</em></span> is zero because no held out <span class="math inline"><em>J</em></span> target lies outside the training range.</figcaption> <figcaption>MAE comparison for raw time domain LightGBM under random CV, LOEO, and Leave One Target Triplet Out ...
+
+[5] 38.15  literature/md/mitra2026_generalization.md:L62-L78 § The EoS Generalisation Gap
+    **Leave One EoS Out (LOEO) CV**: The model is trained on 20 EoS labels and evaluated on the single remaining, entirely unseen EoS label.
+
+[6] 31.30  literature/md/mitra2026_generalization.md:L301-L309 § Discussion and Conclusions
+    Future studies should report Leave One EoS Out or leave family out validation, with MAE and mean predictor baselines, to verify physical generalisability.
+
+[7] 29.18  literature/md/mitra2026_generalization.md:L29-L29 § Introduction
+    Cross validation means splitting the catalogue into training and testing subsets, repeating the process across several folds, and averaging the test performance.
+
+[8] 29.14  literature/md/mitra2026_generalization.md:L193-L201 § Progenitor Mass Classification > Progenitor Mass Regression and Out of Sample Mass Inversion
+    To address this, we reformulate mass inversion as a continuous regression problem ($M \in \{12, 15, 27, 40\}\ M_\odot$) on the multi progenitor catalogue and evaluate Ridge Regression and LightGBM under three validation protocols: 1.
+
+
+Now let me read the exact hit lines and the numbers files.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '19,19p' literature/md/dimmelmeier2008.md; echo ---; sed -n '698,704p' literature/md/dimmelmeier2008.md; echo ---; sed -n '20,20p' literature/md/richers2017.md
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '17,17p' literature/md/edwards2021.md; echo ---; sed -n '46,52p' literature/md/mitra2024_eos.md; echo ---; sed -n '22,22p' literature/md/abylkairov2024_mlcompare.md; echo ---; sed -n '25,27p' literature/md/abylkairov2025_distance.md; echo ---; sed -n '21,21p' literature/md/akhmetali2026_networkeos.md; echo ---; sed -n '17,17p' literature/md/mitra2026_generalization.md
+
+We present results from detailed general relativistic simulations of stellar core collapse to a proto-neutron star, using two different microphysical nonzero-temperature nuclear equations of state as well as an approximate description of deleptonization during the collapse phase. Investigating a wide variety of rotation rates and profiles as well as masses of the progenitor stars and both equations of state, we confirm in this very general setup the recent finding that a generic gravitational wave burst signal is associated with core bounce, already known as type I in the literature. The previously suggested type II (or “multiple-bounce”) waveform morphology does not occur. Despite this reduction to a single waveform type, we demonstrate that it is still possible to constrain the progenitor and postbounce rotation based on a combination of the maximum signal amplitude and the peak frequency of the emitted gravitational wave burst. Our models include to sufficient accuracy the currently known necessary physics for the collapse and bounce phase of core-collapse supernovae, yielding accurate and reliable gravitational wave signal templates for gravitational wave data analysis. In addition, we assess the possiblity of nonaxisymmetric instabilities in rotating nascent proto-neutron stars. We find strong evidence that in an iron core-collapse event the postbounce core cannot reach sufficiently rapid rotation to become subject to a classical bar-mode instability. However, many of our postbounce core models exhibit sufficiently rapid and differential rotation to become subject to the recently discovered dynamical instability at low rotation rates.
+---
+We have also shown that, in addition to $\Omega_\mathrm{c,i}$, the precollapse core mass in combination with the electron fraction sets the mass $M_\mathrm{ic,b}$ of the inner core at bounce, is an important quantity influencing the strength of the gravitational burst. Since more massive progenitors generally (though with notable non-monotonicity in the mass range from about $18$ to $23\,M_\odot$) form larger iron cores, we observe in our model series a general trend to bigger $M_\mathrm{ic,b}$ and larger $|h|_\mathrm{max}$ with increasing progenitor mass if all other parameters are kept constant. For instance, the $40\,M_\odot$ progenitor yields values of $|h|_\mathrm{max}$ which are up to 4 times larger than for the lower-entropy $11.2\,M_\odot$ counterpart with the same rotational configuration.
+
+The variations in the degree of differential rotation considered in this study have only a minor impact on the collapse dynamics and burst waveform amplitude. Increasing differential rotation at fixed $\Omega_\mathrm{c,i}$ generally lowers the centrifugal support of outer core regions. However, since the dynamically most relevant inner core at bounce consists of only $\sim 0.5\mbox{\,--\,}1\,M_\odot$ located within about $1000 \mathrm{\ km}$ at the onset of collapse, the effects of differential rotation on the gravitational wave burst are small.
+
+Our results further indicate that the nuclear EoS has little influence on the gravitational wave burst signal. For a given precollapse configuration, a softer nuclear EoS yields higher densities at bounce and postbounce times with shorter variation timescales of the quadrupole moment, but also leads to greater inner core compactness. In our simulations, the two effects generally cancel, leading to no systematic trend in the peak waveform amplitude $|h|_\mathrm{max}$ with the EoS. The peak of the waveform spectrum, however, shifts to higher frequencies in the case of a softer EoS. For the models considered here, this frequency shift amounts to $\sim 5.5\%$ on average for models undergoing pressure-dominated bounce. It is significantly smaller for models bouncing at subnuclear densities under the influence of centrifugal effects.
+
+If situated within our Galaxy, a large fraction of our models are comfortably detectable by current gravitational wave detectors with a signal-to-noise ratio of up to 6 in the most optimistic case (which is obtained for the most rapidly rotating models that still undergo pressure-dominated core bounce). Advanced detectors could observe them easily out to $\sim 100 \mathrm{\ kpc}$ and up to several $10 \mathrm{\ Mpc}$ for third-generation detectors.
+---
+Gravitational waves (GWs) generated by axisymmetric rotating collapse, bounce, and early postbounce phases of a galactic core-collapse supernova will be detectable by current-generation gravitational wave observatories. Since these GWs are emitted from the quadrupole-deformed nuclear-density core, they may encode information on the uncertain nuclear equation of state (EOS). We examine the effects of the nuclear EOS on GWs from rotating core collapse and carry out 1824 axisymmetric general-relativistic hydrodynamic simulations that cover a parameter space of 98 different rotation profiles and 18 different EOS. We show that the bounce GW signal is largely independent of the EOS and sensitive primarily to the ratio of rotational to gravitational energy, $T/|W|$, and at high rotation rates, to the degree of differential rotation. The GW frequency ($f_\mathrm{peak} \sim 600-1000\,\mathrm{Hz}$) of postbounce core oscillations shows stronger EOS dependence that can be parameterized by the core’s EOS-dependent dynamical frequency $\sqrt{G\bar{\rho}_c}$. We find that the ratio of the peak frequency to the dynamical frequency $f_\mathrm{peak}/\sqrt{G\bar{\rho_c}}$ follows a universal trend that is obeyed by all EOS and rotation profiles and that indicates that the nature of the core oscillations changes when the rotation rate exceeds the dynamical frequency. We find that differences in the treatments of low-density nonuniform nuclear matter, of the transition from nonuniform to uniform nuclear matter, and in the description of nuclear matter up to around twice saturation density can mildly affect the GW signal. More exotic, higher-density physics is not probed by GWs from rotating core collapse. We furthermore test the sensitivity of the GW signal to variations in the treatment of nuclear electron capture during collapse. We find that approximations and uncertainties in electron capture rates can lead to variations in the GW signal that are of comparable magnitude to those due to different nuclear EOS. This emphasizes the need for reliable experimental and/or theoretical nuclear electron capture rates and for self-consistent multi-dimensional neutrino radiation-hydrodynamic simulations of rotating core collapse.In this paper, we seek to answer the question “*given a rotating core collapse gravitational wave signal, can we determine its nuclear equation of state?*”. To answer this question, we employ deep convolutional neural networks to learn visual and temporal patterns embedded within rotating core collapse gravitational wave (GW) signals in order to predict the nuclear equation of state (EOS). Using the 1824 rotating core collapse GW simulations by , which has 18 different nuclear EOS, we consider this to be a classic multi-class image classification and sequence classification problem. We attain up to 72% correct classifications in the test set, and if we consider the “top 5” most probable labels, this increases to up to 97%, demonstrating that there is a moderate and measurable dependence of the rotating core collapse GW signal on the nuclear EOS.
+---
+In this work, we explore if it is possible to extract any information about the EOS of high-density nuclear matter from the GW signal. As we explain below, we focus on the so-called bounce signal from rotating models. The dynamics, and thus the GW signal, depends on the EOS. Using numerical simulations, we generate a large number of GW signals using different EOS models. For each EOS, we produce up to hundreds of signals that correspond to different rotational configurations and electron capture rates during collapse. We train machine learning (ML) models to classify these signals based on their EOSs. We then estimate how well the ML model can infer the EOS information from a GW signal alone. The aim of this exercise is to answer the question: when the real CCSN GW signal will be detected, will such models be able to tell which EOS model closely represents the detected signal? If the answer is positive, this would mean that ML models will be able to put constraints on the properties of high-density nuclear matter.
+
+The reason we focus on the bounce signal from rapidly rotating models is the following. In these models, the centrifugal force causes strong non-radial deformation of the bouncing core. The PNS is then born with strong perturbation. This drives ring-down oscillations in the post-bounce phase . These oscillations decay within $\sim 10$ ms due to hydrodynamic damping . The bouncing core generates a spike in GR strain (aka bounce GW signal), while the post-bounce PNS oscillations generate GWs at the frequency of these pulsations . This signal can be modeled relatively easily with general relativistic simulations using a simple deleptonization scheme . This allows us to create a large set of GW waveforms with moderate computational cost.
+
+Previously, and performed machine learning classification of a large set of GW signals that correspond to 18 different EOSs generated by . We extend these studies by further analyzing the impact of the uncertainty in the electron capture rate during collapse. To parametrize the uncertainty, consider six different electron capture models and generate additional waveforms for a subset of four EOSs that produce distinct signals from each other. Even with the uncertainty in the electron capture rates, we find that the machine learning model can classify these EOS with an average accuracy of about 87 percent.
+
+This paper is organized as follows. In Section <a href="#sec:method" data-reference-type="ref" data-reference="sec:method">2</a> we describe our methodology. In Section <a href="#sec:results" data-reference-type="ref" data-reference="sec:results">3</a>, we present our results. Finally, in Section <a href="#sec:conclusion" data-reference-type="ref" data-reference="sec:conclusion">4</a>, we summarize of results and provide conclusions.
+---
+We investigate the potential of using gravitational wave (GW) signals from rotating core-collapse supernovae to probe the equation of state (EOS) of nuclear matter. By generating GW signals from simulations with various EOSs, we train machine learning models to classify them and evaluate their performance. Our study builds on previous work by examining how different machine learning models, parameters, and data preprocessing techniques impact classification accuracy. We test convolutional and recurrent neural networks, as well as six classical algorithms: random forest, support vector machines, naïve Bayes, logistic regression, $k$-nearest neighbors, and eXtreme gradient boosting. All models, except naïve Bayes, achieve over 90 per cent accuracy on our dataset. Additionally, we assess the impact of approximating the GW signal using the general relativistic effective potential (GREP) on EOS classification. We find that models trained on GREP data exhibit low classification accuracy. However, normalizing time by the peak signal frequency, which partially compensates for the absence of the time dilation effect in GREP, leads to a notable improvement in accuracy. Despite this, the accuracy does not exceed 70 per cent, suggesting that GREP lacks the precision necessary for EOS classification. Finally, our study has several limitations, including the omission of detector noise and the focus on a single progenitor mass model, which will be addressed in future works.
+---
+Gravitational waves from core-collapse supernovae provide a unique probe of the equation of state (EOS) of high density matter. In this work, we focus on the bounce signal from numerical simulations of rotating supernovae and explore its potential for EOS inference. We employ a support vector machine, previously shown to perform best among tested methods, to classify GW signals simulated for 18 EOS models. For optimally oriented sources, we estimate that the Advanced LIGO A+ detector can probe the EOS for Galactic events, while third-generation observatories such as the Einstein Telescope and Cosmic Explorer can reach substantially farther. For randomly oriented sources, only these next-generation detectors are expected to have sufficient sensitivity. These results represent the potential observational range for probing the nuclear EOS, although, due to the simplifying assumptions adopted, they should be regarded as approximate upper limits.
+
+# Introduction
+---
+Gravitational waves from core-collapse supernovae may provide a unique probe of the equation of state (EOS) of dense nuclear matter. In previous work, we assessed the potential of machine-learning methods for EOS classification for rapidly rotating supernovae using individual gravitational-wave detectors. Here, we extend the framework to detector networks and investigate the impact of detector configuration, source distance, arrival time, and sky location on the classification. Using convolutional neural networks, we perform 10-class EOS classification directly from noisy detector data for both second- and third-generation observatories. We find that detector geometry strongly influences classification performance. For Galactic events, current detector networks can achieve promising classification performance, but the reach depends sensitively on the detector network antenna response. Adding detectors improves time-averaged performance and produces more uniform classification across the sky. Third-generation observatories extend the classification reach to 100 kpc for favorable source orientations but do not remove the dependence on detector geometry.
+---
+Core collapse supernova gravitational waves may carry information about the dense matter equation of state (EoS), where dense matter means nuclear matter compressed to roughly atomic nucleus density or above, and the EoS describes how pressure, density, temperature, and composition are related. This makes the scientific question a test of physical inference: can a machine learning model trained on a finite waveform catalogue, a collection of simulated gravitational wave time series, predict EoS parameters for an EoS family that was absent from training? Under standard random cross validation, where the catalogue is randomly split into training and test sets, a LightGBM gradient boosted decision tree regressor appears successful, giving the coefficient of determination $R^2=(0.70,0.67,0.60)$ for $(K_0,J,L)$, the nuclear incompressibility, symmetry energy, and slope of the symmetry energy. However, under Leave One EoS Out validation, where all waveforms from one EoS are withheld from training, the same model gives mean absolute errors of $(44.57,3.19,30.54)$ and negative pooled $R^2$ values, meaning worse than predicting the mean target value. The failure persists across linear models, random forests, neural networks, and gradient boosted trees. Restricting the input to low dimensional physical features such as bounce amplitude, bounce width, and post bounce peak frequency reduces template leakage, the memorisation of closely related templates shared between training and test sets, but does not restore reliable out of catalogue EoS inference. A progenitor mass case study shows a different behaviour: classification generalises to unseen rotation speeds, while continuous mass regression compresses predictions towards the catalogue interior. These results show that machine learning can interpolate within current CCSN waveform catalogues, but this does not imply robust physical inference for unseen EoS models. Future CCSN machine learning pipelines should therefore use leave family out validation, richer simulation coverage, and physics aware inference frameworks.
+
+Now let me read the numbers files.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '1,120p' results/hw2/experiment_full_family.md
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 -c "import json; d=json.load(open('results/paper/numbers_full.json')); print(json.dumps(d, indent=2))" 2>/dev/null | sed -n '1,80p'
+
+# Claim H on the `full` data, folds grouped by family
+
+Data `data/data` (revision `full`), Python 3.10.12, seeds [0, 1, 2, 3, 4], 5 folds of 2 EOS families (METHOD.md §9, revision R1), regime 0.02 <= T/|W| <= 0.06. Generated by `python3 scripts/amp_experiment.py full --group family`.
+
+Held-out RMSE of D·Δh [cm] per seed (T/|W| model / Ω₀ baseline):
+
+| Progenitor | Runs | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 |
+|---|---|---|---|---|---|---|
+| s15 | 808 | 37.35 / 94.72 | 41.35 / 96.05 | 42.70 / 96.64 | 39.97 / 95.61 | 39.12 / 95.33 |
+| s27 | 844 | 38.09 / 100.28 | 40.83 / 101.12 | 43.62 / 102.35 | 40.80 / 101.31 | 39.23 / 100.53 |
+| s40 | 846 | 49.69 / 114.19 | 49.66 / 114.10 | 53.38 / 115.93 | 51.22 / 114.71 | 50.32 / 114.37 |
+
+| Variant | Progenitor | Mean RMSE [cm] | SD over seeds [cm] | 95 % interval [cm] |
+|---|---|---|---|---|
+| Ω₀ baseline | s15 | 95.67 | 0.725 | [94.77; 96.57] |
+| T/\|W\| | s15 | 40.10 | 2.054 | [37.55; 42.65] |
+| Ω₀ baseline | s27 | 101.12 | 0.806 | [100.12; 102.12] |
+| T/\|W\| | s27 | 40.52 | 2.083 | [37.93; 43.10] |
+| Ω₀ baseline | s40 | 114.66 | 0.746 | [113.73; 115.59] |
+| T/\|W\| | s40 | 50.85 | 1.549 | [48.93; 52.77] |
+
+Paired difference d = RMSE(T/|W|) − RMSE(Ω₀), Holm over the three progenitors:
+
+| Progenitor | Mean d [cm] | SD [cm] | 95 % interval [cm] | p | p (Holm) | δ = 5 % of baseline [cm] | Decision |
+|---|---|---|---|---|---|---|---|
+| s15 | -55.57 | 1.331 | [-57.22; -53.92] | 7.89e-08 | 9.76e-08 | 4.78 | T/\|W\| better |
+| s27 | -60.60 | 1.287 | [-62.20; -59.00] | 4.88e-08 | 9.76e-08 | 5.06 | T/\|W\| better |
+| s40 | -63.81 | 0.812 | [-64.82; -62.80] | 6.30e-09 | 1.89e-08 | 5.73 | T/\|W\| better |
+
+**Claim H accepted** by the rule of METHOD.md §9, revision R1.{
+  "data": "full",
+  "n_runs": 7438,
+  "per_progenitor": {
+    "15": {
+      "n_slow": 808,
+      "rows": {
+        "beta_ic_b": {
+          "mean": 35.938968953256236,
+          "sd": 0.03156942981110533
+        },
+        "omega_0": {
+          "mean": 94.25649792486215,
+          "sd": 0.03616508554383143
+        },
+        "d": {
+          "mean": -58.31752897160591,
+          "sd": 0.05091229821289035,
+          "ci": [
+            -58.38074493936267,
+            -58.25431300384915
+          ]
+        }
+      },
+      "eos": {
+        "beta_ic_b": {
+          "mean": 38.79213724174546,
+          "sd": 1.1330991817816964
+        },
+        "omega_0": {
+          "mean": 95.11278788945091,
+          "sd": 0.40580004360203936
+        },
+        "d": {
+          "mean": -56.32065064770546,
+          "sd": 0.7444909611775865,
+          "ci": [
+            -57.24505827118779,
+            -55.39624302422314
+          ]
+        }
+      },
+      "family": {
+        "beta_ic_b": {
+          "mean": 40.09932264343208,
+          "sd": 2.054195502759955
+        },
+        "omega_0": {
+          "mean": 95.66982932327372,
+          "sd": 0.7249640904594897
+        },
+        "d": {
+          "mean": -55.57050667984164,
+          "sd": 1.3310252333847121,
+          "ci": [
+            -57.2231927928362,
+            -53.917820566847084
+          ]
+        }
+      },
+      "eos_folds_with_family_in_train": [
+        28,
+        30
+      ],
+      "fit_beta_ic_b": {
+        "a": -8.053275880372155,
+        "b": 9269.00031366044,
+        "r": 0.9440775111775709
+      },
+      "fit_omega_0": {
+        "a": 109.34146606707225,
+        "b": 59.622568211250154,
+        "r": 0.5001136464767625
+      }
+    },
+    "27": {
+      "n_slow": 844,
+      "rows": {
+        "beta_ic_b": {
+          "mean": 37.50627868565412,
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 -c "
+import json
+d=json.load(open('results/paper/numbers_full.json'))
+for p,v in d['per_progenitor'].items():
+    print(p, v.get('eos_folds_with_family_in_train'))
+print('top-level keys:', list(d.keys()))
+"
+
+15 [28, 30]
+27 [28, 30]
+40 [28, 30]
+top-level keys: ['data', 'n_runs', 'per_progenitor']
+
+Let me confirm the exact text of a couple of passages I plan to cite.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '207,211p' literature/md/abylkairov2025_distance.md; echo ===; sed -n '37,39p' literature/md/akhmetali2026_networkeos.md; echo ===; sed -n '46,48p' literature/md/mitra2024_eos.md
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: ls -la paper/sections/ 2>/dev/null; echo "---exit $?---"; ls paper/ 2>/dev/null
+
+In this work, we investigated the feasibility of classifying the nuclear equation of state (EOS) from gravitational wave (GW) signals from rotating during core-collapse supernovae. Using a catalog of 18 EOS models simulated across a broad range of rotational configurations, we quantified the classification performance of a support vector machine classifier.
+
+We estimated the distances out to which the nuclear EOS can be probed. For optimally oriented sources, Advanced LIGO A+ may enable EOS classification within $\sim$<!-- -->20 kpc. Next-generation detectors, such as the Einstein Telescope (ET) and Cosmic Explorer (CE), substantially extend this reach, allowing classification at distances of up to $\sim$<!-- -->80 kpc and $\sim$<!-- -->100 kpc, respectively. However, this capability is strongly dependent on source orientation. For orientation is not optimal, the classification accuracy decreases considerably. In such cases, only ET and CE are expected to probe the EOS for Galactic events (cf. Section <a href="#sec:result" data-reference-type="ref" data-reference="sec:result">3</a>).
+
+We emphasize that these results represent an optimistic scenario with several limitations. We rely on a limited set of EOS models. Ideally, one would perform a regression analysis on underlying nuclear physics parameters, but this is left to future work. We also focus on bounce signals from rotating progenitors and restrict the analysis to the first $\sim$<!-- -->6 ms after bounce. Such signals are relatively easier to detect, even at moderate SNR, compared to those from non-rotating or slowly rotating stars . Extending the framework to longer timescales remains computationally prohibitive, as producing sufficiently large sets of long-duration simulations for machine-learning analyses remains computationally demanding with present simulation codes. Moreover, accurately determining the bounce time in real GW data may be difficult , limiting the ability to align signals within the $-2$ to $6$ ms window used in our analysis. Also, rapid rotation is expected to be rare , and it remains uncertain how our results extrapolate to more slowly rotating models. Furthermore, our dataset is restricted to waveforms from a single progenitor mass. In realistic cases, uncertainties in the progenitor mass may impose additional constraints, an aspect we leave for future investigation.
+===
+Whether similar gains can be achieved for EOS inference from the bounce and early ring-down signals of rapidly rotating CCSNe remains an open question. Signal amplitude depend strongly on source orientation and detector response. Combining information from multiple detectors may therefore improve EOS classification by reducing orientation-dependent degeneracies and increasing the effective signal-to-noise ratio (SNR). At the same time, the extent of these improvements depends on detector sensitivity, detector network geometry, and source distance.
+
+In this work, we extend our previous EOS-classification study to GW detector networks. We investigate how detector network configuration influences the ability to infer the nuclear EOS from the bounce and early post-bounce GW signal of rapidly rotating CCSNe. We consider both current and future GW observatories, including detector networks composed of Advanced LIGO Plus (A+), ET, and CE detectors. As in our previous work, we employ ML methods trained on a large catalog of rotating-collapse waveforms spanning multiple progenitors, rotational configurations, and EOS models. We incorporate simulated detector noise, uncertainties in the bounce time, and variations in source orientation. Our goal is to quantify the extent to which detector networks improve EOS inference, determine the distance reach achievable by different detector network configurations, and assess the prospects for constraining dense-matter physics with future GW observations of rapidly rotating CCSNe.
+===
+In this work, we explore if it is possible to extract any information about the EOS of high-density nuclear matter from the GW signal. As we explain below, we focus on the so-called bounce signal from rotating models. The dynamics, and thus the GW signal, depends on the EOS. Using numerical simulations, we generate a large number of GW signals using different EOS models. For each EOS, we produce up to hundreds of signals that correspond to different rotational configurations and electron capture rates during collapse. We train machine learning (ML) models to classify these signals based on their EOSs. We then estimate how well the ML model can infer the EOS information from a GW signal alone. The aim of this exercise is to answer the question: when the real CCSN GW signal will be detected, will such models be able to tell which EOS model closely represents the detected signal? If the answer is positive, this would mean that ML models will be able to put constraints on the properties of high-density nuclear matter.
+
+The reason we focus on the bounce signal from rapidly rotating models is the following. In these models, the centrifugal force causes strong non-radial deformation of the bouncing core. The PNS is then born with strong perturbation. This drives ring-down oscillations in the post-bounce phase . These oscillations decay within $\sim 10$ ms due to hydrodynamic damping . The bouncing core generates a spike in GR strain (aka bounce GW signal), while the post-bounce PNS oscillations generate GWs at the frequency of these pulsations . This signal can be modeled relatively easily with general relativistic simulations using a simple deleptonization scheme . This allows us to create a large set of GW waveforms with moderate computational cost.total 52
+drwxrwxr-x 2 sultan sultan 4096 Nov 22 20:04 .
+drwxr-xr-x 4 sultan sultan 4096 Nov 22 19:48 ..
+-rw-rw-r-- 1 sultan sultan 1420 Nov 22 19:14 abstract.tex
+-rw-rw-r-- 1 sultan sultan 4217 Nov 22 18:30 agent.tex
+-rw-rw-r-- 1 sultan sultan 1039 Nov 22 19:02 conclusion.tex
+-rw-rw-r-- 1 sultan sultan 2481 Nov 22 19:01 experiment.tex
+-rw-rw-r-- 1 sultan sultan    0 Nov 22 12:44 .gitkeep
+-rw-rw-r-- 1 sultan sultan 1389 Nov 22 19:57 limitations.tex
+-rw-rw-r-- 1 sultan sultan 2488 Nov 22 20:07 method.tex
+-rw-rw-r-- 1 sultan sultan 1527 Nov 22 18:50 problem.tex
+-rw-rw-r-- 1 sultan sultan 3055 Nov 22 19:21 related.tex
+-rw-rw-r-- 1 sultan sultan 1146 Nov 22 19:47 reproducibility.tex
+-rw-rw-r-- 1 sultan sultan 3496 Nov 22 19:52 verification.tex
+---exit 0---
+ai4science_ysda2026.bst
+ai4science_ysda2026.sty
+algorithmic.sty
+algorithm.sty
+fancyhdr.sty
+figures
+paper.bib
+paper.tex
+sections
+
+I have all the passages and numbers I need. Let me verify the exact `|d|` and `δ` values once more, then write the section.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: grep -n "Mean d\|δ = 5\|4.78\|5.06\|5.73\|-55.57\|-60.60\|-63.81" results/hw2/experiment_full_family.md | sed -n '1,20p'
+
+24:| Progenitor | Mean d [cm] | SD [cm] | 95 % interval [cm] | p | p (Holm) | δ = 5 % of baseline [cm] | Decision |
+26:| s15 | -55.57 | 1.331 | [-57.22; -53.92] | 7.89e-08 | 9.76e-08 | 4.78 | T/\|W\| better |
+27:| s27 | -60.60 | 1.287 | [-62.20; -59.00] | 4.88e-08 | 9.76e-08 | 5.06 | T/\|W\| better |
+28:| s40 | -63.81 | 0.812 | [-64.82; -62.80] | 6.30e-09 | 1.89e-08 | 5.73 | T/\|W\| better |
+
+All numbers confirmed. Now writing the section.
+
+
+  ────────────────────────────────────────
+  ▸ write
+    path paper/sections/introduction.tex
+    content: \generated[qwen3.8-27b]{}
+Dimmelmeier et al.\ confirm that a generic gravitational-wave burst is associated with
+the bounce of a rotating core~\cite{dimmelmeier2008}. % [literature/md/dimmelmeier2008.md:L19-L19]
+Richers et al.\ show that the shape of this burst is set mainly by the rotation of the
+inner core, quantified by \TW{}, and only weakly by the nuclear equation of state
+(EOS)~\cite{richers2017}. % [literature/md/richers2017.md:L20-L20]
+A body of work trains classifiers and regressors on simulated catalogs to infer the EOS
+or the rotation from such signals: Edwards et al.\ train deep convolutional networks to
+predict the EOS~\cite{edwards2021}, % [literature/md/edwards2021.md:L17-L17]
+Mitra et al.\ train machine-learning models to classify bounce signals by
+EOS~\cite{mitra2024_eos}, % [literature/md/mitra2024_eos.md:L46-L48]
+Abylkairov et al.\ compare machine-learning algorithms for EOS
+classification~\cite{abylkairov2024_mlcompare}, % [literature/md/abylkairov2024_mlcompare.md:L22-L22]
+Abylkairov et al.\ assess EOS classification from rotating core-collapse
+signals~\cite{abylkairov2025_distance}, % [literature/md/abylkairov2025_distance.md:L207-L211]
+and Akhmetali et al.\ study how detector-network configuration affects EOS
+inference~\cite{akhmetali2026_networkeos}. % [literature/md/akhmetali2026_networkeos.md:L37-L39]
+
+Two failure modes threaten such studies. First, a catalog is a large derived product,
+and a misaligned row or a wrong unit propagates silently. Second, random splits put
+waveforms of the same EOS in training and test, and under leave-one-EOS-out validation
+regressors become worse than predicting the mean target
+value~\cite{mitra2026_generalization}. % [literature/md/mitra2026_generalization.md:L17-L17]
+
+\written{}
+In earlier work with this dataset only 10 of the 18 EOS give distinguishable bounce signals; each of the other eight gives GWs very similar to one of these 10.
+\generated[qwen3.8-27b]{}
+leave-one-EOS-out evaluation therefore still leaks through near-identical EOS.
+
+\textbf{Question.} Does \TW{} of the inner core at bounce predict the bounce amplitude
+on unseen EOS families better than the initial angular velocity $\Omega_0$, and can the
+numbers be trusted?
+
+\textbf{Contributions.} (i) a verifier (a 14-rule contract with a mutation test per
+rule, 7 physical properties, and property tests of the split and statistics code) that
+caught an injected leak and a real bug (Section~\ref{sec:verification}); (ii) a family
+structure of the 18 EOS exposing a leak in the leave-one-EOS-out folds: 28 of 30 test
+folds contain the family of the held-out EOS in the training set
+(\texttt{eos\_folds\_with\_family\_in\_train} in \texttt{numbers\_full.json});
+(iii) the answer: on unseen families \TW{} lowers the held-out error by 55.57 to
+63.81~cm, more than ten times the threshold $\delta$ (4.78, 5.06, 5.73~cm; the ratio
+$|d|/\delta$ is derived by dividing the mean $|d|$ by $\delta$), for all three
+progenitors (Section~\ref{sec:experiment}); (iv) the paper text was written by a local
+agent selected by a pre-registered comparison of 10 models (Section~\ref{sec:agent}).
+
+
+Created paper/sections/introduction.tex (44 lines)
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 src/numcheck.py paper/sections/introduction.tex
+
+[numbers] every number is in the result files - OK
+
+numcheck passes. Let me check the prose word count.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 - <<'EOF'
+import re
+t = open('paper/sections/introduction.tex').read()
+# strip comments
+t = re.sub(r'%.*', '', t)
+# strip latex commands but keep their text args roughly
+t = re.sub(r'\\[a-zA-Z]+\*?(\[[^\]]*\])?(\{[^{}]*\})?', ' ', t)
+t = re.sub(r'[{}~$\\]', ' ', t)
+words = [w for w in t.split() if re.search(r'[A-Za-z0-9]', w)]
+print(len(words))
+EOF
+
+366
+
+numcheck passes and the prose is ~366 words (close to the ~330 target). Let me do a final read of the file to verify formatting and the exact copied lines.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '1,44p' paper/sections/introduction.tex
+
+\generated[qwen3.8-27b]{}
+Dimmelmeier et al.\ confirm that a generic gravitational-wave burst is associated with
+the bounce of a rotating core~\cite{dimmelmeier2008}. % [literature/md/dimmelmeier2008.md:L19-L19]
+Richers et al.\ show that the shape of this burst is set mainly by the rotation of the
+inner core, quantified by \TW{}, and only weakly by the nuclear equation of state
+(EOS)~\cite{richers2017}. % [literature/md/richers2017.md:L20-L20]
+A body of work trains classifiers and regressors on simulated catalogs to infer the EOS
+or the rotation from such signals: Edwards et al.\ train deep convolutional networks to
+predict the EOS~\cite{edwards2021}, % [literature/md/edwards2021.md:L17-L17]
+Mitra et al.\ train machine-learning models to classify bounce signals by
+EOS~\cite{mitra2024_eos}, % [literature/md/mitra2024_eos.md:L46-L48]
+Abylkairov et al.\ compare machine-learning algorithms for EOS
+classification~\cite{abylkairov2024_mlcompare}, % [literature/md/abylkairov2024_mlcompare.md:L22-L22]
+Abylkairov et al.\ assess EOS classification from rotating core-collapse
+signals~\cite{abylkairov2025_distance}, % [literature/md/abylkairov2025_distance.md:L207-L211]
+and Akhmetali et al.\ study how detector-network configuration affects EOS
+inference~\cite{akhmetali2026_networkeos}. % [literature/md/akhmetali2026_networkeos.md:L37-L39]
+
+Two failure modes threaten such studies. First, a catalog is a large derived product,
+and a misaligned row or a wrong unit propagates silently. Second, random splits put
+waveforms of the same EOS in training and test, and under leave-one-EOS-out validation
+regressors become worse than predicting the mean target
+value~\cite{mitra2026_generalization}. % [literature/md/mitra2026_generalization.md:L17-L17]
+
+\written{}
+In earlier work with this dataset only 10 of the 18 EOS give distinguishable bounce signals; each of the other eight gives GWs very similar to one of these 10.
+\generated[qwen3.8-27b]{}
+leave-one-EOS-out evaluation therefore still leaks through near-identical EOS.
+
+\textbf{Question.} Does \TW{} of the inner core at bounce predict the bounce amplitude
+on unseen EOS families better than the initial angular velocity $\Omega_0$, and can the
+numbers be trusted?
+
+\textbf{Contributions.} (i) a verifier (a 14-rule contract with a mutation test per
+rule, 7 physical properties, and property tests of the split and statistics code) that
+caught an injected leak and a real bug (Section~\ref{sec:verification}); (ii) a family
+structure of the 18 EOS exposing a leak in the leave-one-EOS-out folds: 28 of 30 test
+folds contain the family of the held-out EOS in the training set
+(\texttt{eos\_folds\_with\_family\_in\_train} in \texttt{numbers\_full.json});
+(iii) the answer: on unseen families \TW{} lowers the held-out error by 55.57 to
+63.81~cm, more than ten times the threshold $\delta$ (4.78, 5.06, 5.73~cm; the ratio
+$|d|/\delta$ is derived by dividing the mean $|d|$ by $\delta$), for all three
+progenitors (Section~\ref{sec:experiment}); (iv) the paper text was written by a local
+agent selected by a pre-registered comparison of 10 models (Section~\ref{sec:agent}).
+
+The section is complete and `numcheck` passes. All requirements are met:
+
+- Starts with `\generated[qwen3.8-27b]{}`, no `\section`/`\label`/preamble.
+- **Para 1:** burst claim cited to `dimmelmeier2008` (L19) and `richers2017` (L20); the ML body of work cites `edwards2021` (L17), `mitra2024_eos` (L46-48), `abylkairov2024_mlcompare` (L22), `abylkairov2025_distance` (L207-211), `akhmetali2026_networkeos` (L37-39) — each with its passage comment.
+- **Para 2:** two failure modes, `mitra2026_generalization` (L17) for the worse-than-mean result; the `\written{}` author statement copied exactly; `\generated{}` resumed with the leak sentence.
+- **Para 3:** the Question.
+- **Para 4:** Contributions (i)–(iv), with `28 of 30` folds from `numbers_full.json` (`eos_folds_with_family_in_train`) and `55.57–63.81 cm` / `δ = 4.78, 5.06, 5.73 cm` from `experiment_full_family.md`; the derived ratio `|d|/δ` is explained as dividing mean `|d|` by `δ`.
+- Uses `\TW{}` for T/|W|; ~366 prose words.
+
+Summary: Wrote `paper/sections/introduction.tex` (4 paragraphs, ~366 words) with all 8 required citations, the exact `\written{}` author statement, and experiment numbers copied from `experiment_full_family.md` and `numbers_full.json`; `numcheck` reports every number is in the result files.
+
+Verification: `python3 src/numcheck.py paper/sections/introduction.tex`; `sed -n '1,44p' paper/sections/introduction.tex`; `sed -n '24,28p' results/hw2/experiment_full_family.md`; `python3 -c "import json;print(json.load(open('results/paper/numbers_full.json'))['per_progenitor']['15']['eos_folds_with_family_in_train'])"`
+
+Open issues: none
+[citations] 8 valid, 0 invalid, 0 not returned by search.py - OK
+[section] paper/sections/introduction.tex: citations 8 valid, 0 invalid, 0 not returned by search.py - OK; numbers: all in the result files
+[section] paper/sections/method.tex: citations 10 valid, 0 invalid, 2 not returned by search.py - CHECK; numbers: 5 not in the result files: 7{,}452, 7,452, 7.93, 16.4
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L185-L187
+  not found in a search hit: literature/md/richers2017.md:L105-L107
+
+
+[agent] local:qwen3.8-27b - 15 requests, 385,549 prompt + 35,178 completion tokens, 0 errors, tool results cut: 2 (log: results/agent_runs/usage.jsonl)
+[agent] diary.md entry appended
