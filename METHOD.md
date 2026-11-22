@@ -297,3 +297,11 @@ reasons were wrong: vLLM 0.32 and the llama.cpp build used here support its arch
 125B parameters with 6B active, plus a 51B n-gram embedding) with llama.cpp, MoE experts
 partly in RAM, under the same protocol. Its licence is qwen-community-1.0 (not Apache-2.0).
 "Qwen3.8-Flash" itself is the hosted version on Qwen Cloud and has no open weights.
+
+**Fourth revision of §11 (2026-11-22, 17:00 Astana, before running them).** GLM-5.3-Flash and
+MiniMax-M3.1-Flash are dropped because of the paper deadline (2026-11-22 23:59), before any
+protocol run of either: both need MoE experts in RAM, and at the speed measured for
+Qwen3.5-122B-A10B (39 tok/s, 2,269 s for the 9 questions) each would take about an hour, which
+together with the MiniMax download (194 GB) would leave too little time for writing the paper
+with the selected model. They are reported as "not run (deadline)", not as failures.
+Qwen3.8-Flash-Next (6B active parameters) still runs.
