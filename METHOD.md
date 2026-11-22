@@ -272,3 +272,20 @@ would leave the selection incomplete. It runs under the same protocol, server fl
 rubric as Qwen3.6-27B. Qwen3.8-Flash-Next (125B, 6B active, 185 GB FP8, new architecture,
 non-Apache licence) is not added: it needs a conversion for llama.cpp and an untested
 architecture. Results of the six original models are reported unchanged.
+
+**Second revision of §11 (2026-11-22, after six protocol runs).** After the author asked
+whether more candidates were missed, the Hugging Face catalogues of 24 open-model publishers
+were listed systematically (text and image-text models created since 2026-05-15 with at
+least 20,000 downloads). Four models that fit the machine are added, under the same protocol
+and rubric:
+
+| Model | Weights | Server |
+|---|---|---|
+| GLM-5.3-Flash (321B MoE, 8 of 288 experts) | unsloth UD-Q4_K_XL GGUF, 200 GB | llama.cpp, MoE experts partly in RAM |
+| MiniMax-M3.1-Flash (220B MoE, 4 experts) | unsloth UD-Q3_K_XL GGUF, 194 GB (the 4-bit file, 249 GB, does not fit 48 GB GPU + 251 GB RAM) | llama.cpp, MoE experts partly in RAM |
+| Nemotron-3.5-Bolt-74B-A9B-24GB | NVIDIA GGUF, 22 GB | llama.cpp, GPU only |
+| Granite-4.2-30B (dense) | IBM Q8_0 GGUF, 31 GB | llama.cpp, GPU only |
+
+Not added: Tencent Hy3 (no official llama.cpp conversion), GLM-5.3, Kimi-K3 and
+Mistral-Large-4 (0.75-2.8 trillion parameters, too large). The quantization differs between
+models (FP8, MXFP4, 8-, 4- and 3-bit); it is recorded per model and discussed as a limitation.
