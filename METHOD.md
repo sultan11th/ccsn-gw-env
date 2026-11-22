@@ -289,3 +289,11 @@ and rubric:
 Not added: Tencent Hy3 (no official llama.cpp conversion), GLM-5.3, Kimi-K3 and
 Mistral-Large-4 (0.75-2.8 trillion parameters, too large). The quantization differs between
 models (FP8, MXFP4, 8-, 4- and 3-bit); it is recorded per model and discussed as a limitation.
+
+**Third revision of §11 (2026-11-22).** Qwen3.8-Flash-Next is added after all. The first
+revision excluded it as an "untested architecture" without a llama.cpp conversion; both
+reasons were wrong: vLLM 0.32 and the llama.cpp build used here support its architecture
+(Qwen4Exp), and unsloth provides GGUF files. It runs as unsloth UD-Q4_K_XL GGUF (111 GB;
+125B parameters with 6B active, plus a 51B n-gram embedding) with llama.cpp, MoE experts
+partly in RAM, under the same protocol. Its licence is qwen-community-1.0 (not Apache-2.0).
+"Qwen3.8-Flash" itself is the hosted version on Qwen Cloud and has no open weights.
