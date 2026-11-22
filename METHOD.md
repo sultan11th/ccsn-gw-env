@@ -263,3 +263,12 @@ requested elements are present, all numbers pass `numcheck` and the citation is 
 (1 / 0.5 / 0), maximum 10. Eligible are models that finish the 9 questions within 60 min.
 The selected model has the highest S; ties are broken by fewer attribution errors, then by
 shorter wall time.
+
+**Revision of §11 (2026-11-22, after five of the six protocol runs).** Qwen3.8-27B (released
+2026-08-05; FP8 weights 30.9 GB, the same architecture and size as Qwen3.6-27B, Apache-2.0)
+is added as a seventh model. Reason: it was missed in the initial search for candidates and
+pointed out by the author; as the direct successor of the best model so far, leaving it out
+would leave the selection incomplete. It runs under the same protocol, server flags and
+rubric as Qwen3.6-27B. Qwen3.8-Flash-Next (125B, 6B active, 185 GB FP8, new architecture,
+non-Apache licence) is not added: it needs a conversion for llama.cpp and an untested
+architecture. Results of the six original models are reported unchanged.
