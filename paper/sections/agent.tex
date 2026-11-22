@@ -1,10 +1,4 @@
 \generated[qwen3.8-27b]{}
-The paper was written by an agent running entirely on the author's machine, so that no data or text left it: one RTX 6000 Ada GPU (48~GB) with 251~GB of RAM.
-
-All models ran under the same harness (Goose with the project's \texttt{AGENTS.md} contract). Each model answered the 9 fixed literature and data questions of the project's evaluation set, then completed one writing task, the results paragraph of the experiment; one pass per model. Claude Opus 5.5 graded each question and the writing task with a yes/partial/no rubric, re-reading every cited passage.
-
-The selection rule, fixed before the runs, scores each model $S=\#\mathrm{yes}+0.5\,\#\mathrm{partial}$ over the 9 questions plus the writing grade (1, 0.5, or 0), maximum 10; a model is eligible only if it finishes the 9 questions within 60~min, and ties are broken by fewer attribution errors, then by shorter wall time.
-
 \begin{table*}[t]
 \caption{Local agent selection (Experiment 2). Models in rank order by score $S$; the dagger marks the ineligible model (its 9 questions took 83.4~min, over the 60~min limit).}\label{tab:agents}
 \footnotesize
@@ -26,5 +20,10 @@ Granite-4.2-30B$^{\dagger}$ & 30/30 & GPU & 3/5/1 & 5.5 & 83.4 \\
 \bottomrule
 \end{tabular}
 \end{table*}
+The paper was written by an agent running entirely on the author's machine, so that no data or text left it: one RTX 6000 Ada GPU (48~GB) with 251~GB of RAM.
+
+All models ran under the same harness (Goose with the project's \texttt{AGENTS.md} contract). Each model answered the 9 fixed literature and data questions of the project's evaluation set, then completed one writing task, the results paragraph of the experiment; one pass per model. Claude Opus 5.5 graded each question and the writing task with a yes/partial/no rubric, re-reading every cited passage.
+
+The selection rule, fixed before the runs, scores each model $S=\#\mathrm{yes}+0.5\,\#\mathrm{partial}$ over the 9 questions plus the writing grade (1, 0.5, or 0), maximum 10; a model is eligible only if it finishes the 9 questions within 60~min, and ties are broken by fewer attribution errors, then by shorter wall time.
 
 Three of the top four models ran GPU-only, and the best GPU+RAM model, Qwen3.8-Flash-Next, took second place. Qwen3.8-27B was selected: it has the highest score, $S=9.5$, among the eligible models, with a passing paragraph and 0 attribution errors.
