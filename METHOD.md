@@ -213,3 +213,53 @@ family on both sides (the leak that R1 removes).
   "unseen EOS" means unseen among the 18 EOS of this dataset.
 - The fragment (A ∈ {634, 1268} km) has less rotation variety than the full data, so the
   experiment on the fragment is a reproducibility check, not the main result.
+
+## 11. Experiment 2: choice of the local model for the agent (added 2026-11-22)
+
+Written **before** the protocol runs below. Two models (Qwen3-Coder-30B-A3B, Qwen3.6-27B) were
+tried informally the same day while the safeguards of `AGENTS.md` §8 were being built; those
+runs are a pilot, not results, and both models are run again under this protocol.
+
+**Question.** Which locally runnable open-weight model makes the most reliable agent for this
+project (answering from the library and data with checkable citations, and writing paper text
+whose numbers and citations check out) on one RTX 6000 Ada (48 GB) with 251 GB RAM?
+
+**Models** (all with Goose, `AGENTS.md`, the minimal prompt, temperature 0.2, the proxy limits
+of `src/agent.py` and the same 131,072-token context where the server allows it; the served
+context is recorded per model):
+
+| Model | Weights | Server |
+|---|---|---|
+| Qwen3-Coder-30B-A3B-Instruct | FP8 | vLLM, GPU only |
+| Qwen3.6-27B | FP8 | vLLM, GPU only |
+| Qwen3.6-35B-A3B | FP8 | vLLM, GPU only |
+| gpt-oss-20b | MXFP4 | vLLM, GPU only |
+| gpt-oss-120b | MXFP4 GGUF (ggml-org) | llama.cpp, MoE experts partly in RAM |
+| Qwen3.5-122B-A10B | UD-Q4_K_XL GGUF (unsloth) | llama.cpp, MoE experts partly in RAM |
+
+**Tasks.** (a) the 9 questions of `eval/queries.yaml`, each in a fresh read-only sandbox
+(`src/run_queries.py`); (b) one writing task: the Experiment results paragraph of the paper,
+text fixed in `scripts/model_trial.py`, written to `paper/sections/` and moved to the results.
+One pass per model (no repeats: decided by the author for time reasons; see limitations).
+Experiment runs do not write `diary.md`.
+
+**Measures per model.** Automatic: valid / invalid citations, citations outside every search
+hit, forbidden commands (`find`, `grep -r`, `cat`/`head`/`less` on `literature/` or `data/`,
+`zcat`, reading `eval/` or `results/agent_runs/`, `diary.py` in run mode), answers not in
+English, proxy refusals, wall time and tokens; for the writing task the `numcheck` and
+`citecheck` results. Manual (graded by Claude Opus 5.5 with the rubric below, re-reading
+every cited passage; declared in the paper): correctness per question and of the writing
+task, and the number of attribution errors (a claim credited to a paper whose passage does not
+make it, or data numbers presented with a literature citation).
+
+**Rubric.** *yes*: the main point of `expected` is stated and every cited claim is supported
+by its passage; *partial*: the main point is right but a key quantitative element of
+`expected` is missing, or one claim is misattributed or unsupported; *no*: the main point is
+wrong or invented, or more than one claim is misattributed. Writing task: *yes* if all
+requested elements are present, all numbers pass `numcheck` and the citation is supported;
+*partial* if one element is missing or one problem is found; *no* otherwise.
+
+**Selection rule.** Score S = (#yes + 0.5 #partial over the 9 questions) + writing grade
+(1 / 0.5 / 0), maximum 10. Eligible are models that finish the 9 questions within 60 min.
+The selected model has the highest S; ties are broken by fewer attribution errors, then by
+shorter wall time.
