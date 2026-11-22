@@ -29,3 +29,12 @@ literature/md/*
 .env
 .venv/
 .goose/
+
+# paper build products and the anonymized archive (make anon-archive)
+dist/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf

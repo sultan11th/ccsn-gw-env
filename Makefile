@@ -1,7 +1,7 @@
 # Common tasks. Run from the repository root.
 PY ?= python3
 
-.PHONY: all fetch index graph test check queries agent-local agent-deepseek agent-course check-bib lock unlock
+.PHONY: all fetch index graph test check paper anon-archive queries agent-local agent-deepseek agent-course check-bib lock unlock
 
 all: fetch index graph test queries   ## build the library and verify everything
 
@@ -20,6 +20,13 @@ test:             ## self-test (offline fixtures + repository consistency)
 
 check:            ## HW2 verifier: data contract, properties, split, statistics (see METHOD.md)
 	$(PY) -m unittest discover -s checks -v
+
+paper:            ## build paper/paper.pdf (needs texlive-lang-cyrillic for the template style)
+	$(PY) scripts/paper_numbers.py
+	cd paper && pdflatex -interaction=nonstopmode paper && bibtex paper && pdflatex -interaction=nonstopmode paper && pdflatex -interaction=nonstopmode paper
+
+anon-archive:     ## anonymized code-and-data archive for the submission -> dist/ccsn-verifier-anon.tar.gz
+	$(PY) scripts/make_anon_archive.py
 
 queries:          ## retrieval check of eval/queries.yaml -> results/queries/RETRIEVAL.md
 	$(PY) src/run_queries.py

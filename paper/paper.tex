@@ -1,0 +1,378 @@
+%% paper.tex — AI4Science-YSDA 2026 course conference.
+%% Build:  pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper
+%% Every number comes from results/hw2/experiment_*.md and results/paper/numbers_full.json
+%% (python3 scripts/paper_numbers.py); the figure reads paper/figures/amp_s27.csv.
+
+\documentclass{article}
+
+\usepackage[english]{ai4science_ysda2026}          % anonymous version for submission
+% \usepackage[english,final]{ai4science_ysda2026}  % final version
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17}
+
+\newcommand{\TW}{T/|W|}
+
+\icmltitlerunning{Does T/|W| predict the bounce signal on unseen equations of state?}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Does the Rotation Ratio Predict the Bounce Signal on Unseen Equations of State?
+    A Verified Test on 7{,}438 Rotating Core-Collapse Simulations}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Sultan Abylkairov}{ecl}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{ecl}{Energetic Cosmos Laboratory, Nazarbayev University, Astana, Kazakhstan}
+
+  \icmlcorrespondingauthor{Sultan Abylkairov}{sultan.abylkairov@nu.edu.kz}
+
+  \icmlkeywords{core-collapse supernovae, gravitational waves, nuclear equation of state,
+    data verification, leave-family-out validation}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+\generated[Claude Opus 5.5]{}
+Machine-learning studies of gravitational waves from rotating core collapse report what
+can be inferred about the nuclear equation of state, but their conclusions depend on two
+things that are rarely checked: that the simulation data are what they claim to be, and
+that the evaluation does not let information about the test equations of state leak into
+training. We build a verifier for a dataset of 7,438 two-dimensional general-relativistic
+simulations (three progenitors, 18 equations of state, 138 rotation profiles): a 14-rule
+data contract whose rules are each shown to reject corrupted data, seven physical
+properties and checks of the data splits. Because only 10 of the 18 equations of state give
+distinguishable signals, we group them into 10 families and evaluate on unseen families.
+On unseen families, the ratio of rotational to gravitational energy of the inner core
+predicts the bounce-signal amplitude with a held-out error of 40.1 ± 2.1 cm against
+95.7 ± 0.7 cm for the initial angular velocity (mean ± standard deviation over five
+seeds, 15-solar-mass progenitor), and the advantage holds for all three progenitors
+after correction for multiple comparisons. For the same progenitor a naive split over
+simulations understates this error by 10\,\% and its spread by a factor of 65.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+\generated[Claude Opus 5.5]{}
+The bounce of a rotating stellar core emits a short, strong gravitational-wave (GW) burst
+whose shape is set mainly by the rotation of the inner core and, more weakly, by the
+nuclear equation of state (EOS)~\cite{dimmelmeier2007, dimmelmeier2008, richers2017}.
+A growing body of work trains classifiers and regressors on simulated waveform catalogs to
+infer the EOS or rotation from such signals~\cite{edwards2021, mitra2024, abylkairov2024,
+abylkairov2025, akhmetali2026}. Two failure modes can make such results look better than
+they are. First, a catalog is a large derived product; a misaligned row, a broken identity
+or a mislabelled unit propagates silently into every downstream number. Second, random
+splits place waveforms of the same EOS in training and test data, so ``unseen'' is not
+unseen: under leave-one-EOS-out validation, regressors that look accurate become worse than
+predicting the mean~\cite{mitra2026}.
+
+\written{}
+In earlier work with this dataset only 10 of the 18 EOS give distinguishable bounce
+signals; each of the other eight gives GWs very similar to one of these 10.
+\generated[Claude Opus 5.5]{}
+Leave-one-EOS-out evaluation therefore still leaks, through near-identical EOS.
+
+\textbf{Question.} Does the inner-core rotation ratio \TW{} at bounce predict the
+bounce-signal amplitude on \emph{unseen EOS families} better than the initial angular
+velocity~$\Omega_0$, and can the numbers behind the answer be trusted?
+
+\textbf{Contributions.} (i)~A verifier: a 14-rule data contract with a mutation test for
+every rule, seven physical properties and property tests of the split and statistics code;
+it caught an injected leak and a real bug (Section~\ref{sec:verification}).
+(ii)~A family structure of the 18 EOS that exposes a leak in leave-one-EOS-out folds: 28
+of 30 test folds have a near-twin in training. (iii)~The answer: on unseen families \TW{}
+lowers the held-out amplitude error by 56--64~cm, more than ten times a practical
+threshold set in advance, for all three progenitors (Section~\ref{sec:experiment}).
+
+\section{Problem statement}
+\label{sec:problem}
+
+\generated[Claude Opus 5.5]{}
+\textbf{Given.} Simulations $i$ with progenitor $M_i$, EOS $e_i$, family $\phi(e_i)$, the
+bounce amplitude $y_i = D\,\Delta h_i$ (the peak-to-peak strain of the bounce signal times
+the distance, in cm), the inner-core rotation ratio $\beta_i = (\TW)_{\rm ic,b}$ at bounce
+and the initial central angular velocity $\Omega_{0,i}$. We restrict to the slow-rotation
+regime $0.02 \le \beta \le 0.06$, where the amplitude is expected to be linear in
+\TW{}~\cite{richers2017}.
+
+\textbf{Required.} For each progenitor, compare the predictors $x \in \{\beta, \Omega_0\}$
+in the model $y = a + b\,x$ fitted on training folds, by the pooled held-out root-mean-square
+error $R_x$ on folds that hold out whole EOS families.
+
+\textbf{Criterion.} With $d_s = R_\beta - R_{\Omega_0}$ for seeds $s = 0,\dots,4$ (the same
+folds for both predictors), \TW{} is declared better if the Holm-adjusted two-sided
+paired $t$-test gives $p < 0.05$, the 95\,\% interval of $\bar d$ lies below zero and
+$|\bar d| \ge \delta = 0.05\,\bar R_{\Omega_0}$; ``no practical difference'' if the interval
+lies inside $(-\delta, \delta)$; otherwise ``inconclusive''. The claim is accepted if \TW{}
+is better for all three progenitors.
+
+\section{Related work}
+\label{sec:related}
+
+\generated[Claude Opus 5.5]{}
+\sourced{}
+The generic shape of the bounce signal and its dependence on rotation were established
+with two-dimensional general-relativistic simulations~\cite{dimmelmeier2007,
+dimmelmeier2008}; the degree of differential rotation leaves a systematic imprint on rapidly
+rotating cores~\cite{abdikamalov2014}. Richers et al.\ carried out 1,824 simulations with
+18 EOS and 98 rotation profiles for one progenitor and showed that, in the linear regime,
+the bounce amplitude depends approximately linearly on \TW{}~\cite{richers2017}.
+Multivariate regression on principal components~\cite{engels2014} and Bayesian
+inference~\cite{afle2021, pastormarcos2024} relate such signals to the physical parameters
+of the core.
+Deep and classical classifiers infer the EOS from the same catalogs~\cite{edwards2021,
+mitra2024, abylkairov2024}; for 18 EOS they confuse EOS that share the low-density
+physics~\cite{abylkairov2025}, and a reduced set of 10 distinguishable EOS is used in
+detector studies~\cite{akhmetali2026}. Mitra~\cite{mitra2026} shows that random
+cross-validation hides a generalization gap that leave-one-EOS-out validation reveals.
+\generated[Claude Opus 5.5]{}
+We differ in two respects: we verify the data and the splits themselves, and we test a
+physical relation, not a classifier, under a leave-\emph{family}-out protocol that closes
+the remaining leak.
+
+\section{Method}
+\label{sec:method}
+
+\generated[Claude Opus 5.5]{}
+\textbf{Data.} The dataset contains 7,438 axisymmetric general-relativistic simulations of
+rotating core collapse computed with the conformally flat CoCoNuT code, as
+in~\cite{abdikamalov2014}, for the 15,
+27 and 40\,$M_\odot$ progenitors of~\cite{heger2005, woosley2002, woosley2007}, the 18 EOS
+of~\cite{richers2017} and 138 cylindrical rotation profiles
+$\Omega(\varpi) = \Omega_0\,[1 + (\varpi/A)^2]^{-1}$ with $A$ from 300 to 10{,}000~km and
+$\Omega_0$ from 3 to 15~rad\,s$^{-1}$; 14 extremely rapid rotators that stopped early are
+absent. Each simulation provides 30 parameters and the strain $D\,h_+$ for an equatorial
+observer at 16{,}384~Hz. The slow regime contains 808, 844 and 846 simulations for the 15,
+27 and 40\,$M_\odot$ progenitors, all with the 18 EOS.
+
+\textbf{Families.} We group the 18 EOS into 10 families, each led by one of the 10
+distinguishable EOS of~\cite{akhmetali2026}: \{HSDD2, BHB$\Lambda$, BHB$\Lambda\phi$,
+HSTMA\}, \{HShen, HShenH\}, \{GShenFSU2.1, GShenFSU1.7\}, \{SFHo, SFHx\}, \{HSTM1, HSNL3\},
+\{HSIUF, HSFSG\} and the singletons LS180, LS220, LS375 and GShenNL3. Three pairings
+follow~\cite{abylkairov2025} (hyperonic extensions of HSDD2 and HShen; FSU EOS that differ
+only above saturation density);
+\written{}
+the remaining four reflect the author's earlier classification work.
+
+\generated[Claude Opus 5.5]{}
+\textbf{Evaluation.} For each progenitor and seed $s$, the families are shuffled and dealt
+two per fold (five folds); a line $y = a + b\,x$ is fitted by least squares on four folds and
+evaluated on the fifth. $R_x$ is the root-mean-square error pooled over the five test folds.
+For comparison we also report six folds of three single EOS (leave-EOS-out) and a naive
+six-fold split over simulations. The method, including the criterion of
+Section~\ref{sec:problem} for leave-EOS-out folds, was committed to version control before
+the first run; the switch to families was recorded as a dated revision before its first
+run, after the leave-EOS-out result was known.
+
+\section{Verification}
+\label{sec:verification}
+
+\generated[Claude Opus 5.5]{}
+\textbf{Data contract.} Fourteen rules fix the 31 columns and their types and units, the
+key (the run identifier encodes progenitor, $A$, $\Omega_0$ and EOS), the simulation grid,
+the rotation rescaling per progenitor, the identities $A_{\rm eff} = sA$,
+$\Omega_{0,\rm eff} = \Omega_0/s^2$ and $\Delta h = h_{\max} - h_{\min}$, physical ranges,
+the data revision (MD5 sums), the alignment of the strain file with the parameter table,
+its uniform time grid and a bound linking the strain to the tabulated minimum. All rules hold
+on the 7,438 simulations. The last rule allows a 1\,\% overshoot because in eight rapid
+rotators ($\TW \approx 0.16$--$0.18$) the resampled strain dips 0.1--0.6\,\% below the
+minimum measured at the native rate; this tolerance was fixed before the first run.
+
+\textbf{Strength.} A green contract is informative only if it can fail. For every rule a
+copy of the data is corrupted in one way (a dropped column, an empty cell, a unit changed to
+kHz, a shifted $\Omega_0$, an unknown EOS, an off-grid $A$, $\Delta h$ scaled by 1.01, two
+swapped strain rows, a removed time sample, \dots); all 14 corruptions are detected and the
+unmodified copy passes.
+
+\textbf{Physical properties.} For every simulation: gravitational mass of the inner core
+below its rest mass; polar radius of the proto-neutron star not larger than the
+equatorial one; $0 < Y_e < 0.5$ and $0 < \alpha < 1$ for the central electron fraction and
+lapse; inner-core mass and angular momentum not exceeding the totals; $0 < \TW < 0.27$; and
+\TW{} and the inner-core angular momentum strictly increasing with $\Omega_0$ at fixed
+progenitor, EOS and $A$ while $\TW < 0.08$. All seven hold.
+
+\textbf{Splits and statistics.} On 200 generated inputs and on the real labels, the folds
+partition the simulations and no group appears in training and test; the family map covers
+each EOS once with one distinguishable EOS per family. The $t$ distribution, the paired test
+and the Holm correction reproduce tabulated values.
+
+\textbf{Caught errors.} An injected error replaced the grouped split by a split over
+simulations: 201 checks failed (all 200 generated inputs and the real labels) and the
+experiment refused to proceed. A real bug, a pipeline step that did not stop after passing,
+was found by running the staged plan and fixed. The checks also show that leave-EOS-out
+folds split families in 28 of 30 test folds, the leak that family folds remove.
+
+\section{Experiment}
+\label{sec:experiment}
+
+\generated[Claude Opus 5.5]{}
+Varied are the predictor, the progenitor and the seed (five values); fixed are the regime,
+the linear model and the fold scheme. Table~\ref{tab:main} gives the held-out errors and
+Figure~\ref{fig:scatter} shows why they differ.
+
+\begin{table}[t]
+  \caption{Held-out RMSE of the bounce amplitude [cm], mean $\pm$ standard deviation over five
+    seeds, and the paired difference $\bar d = \bar R_\beta - \bar R_{\Omega_0}$ with its
+    95\,\% interval. Families: main protocol; EOS: leave-EOS-out; rows: naive split.}
+  \label{tab:main}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    Folds & & 15\,$M_\odot$ & 27\,$M_\odot$ & 40\,$M_\odot$ \\
+    \midrule
+    families & $R_{\Omega_0}$ & $95.67 \pm 0.72$ & $101.12 \pm 0.81$ & $114.66 \pm 0.75$ \\
+             & $R_\beta$      & $40.10 \pm 2.05$ & $40.52 \pm 2.08$  & $50.85 \pm 1.55$ \\
+             & $\bar d$       & $-55.57$         & $-60.60$          & $-63.81$ \\
+             &                & $[-57.2;-53.9]$  & $[-62.2;-59.0]$   & $[-64.8;-62.8]$ \\
+    \midrule
+    EOS      & $R_\beta$      & $38.79 \pm 1.13$ & $40.33 \pm 1.05$  & $51.60 \pm 1.05$ \\
+             & $\bar d$       & $-56.32$         & $-60.68$          & $-63.24$ \\
+    \midrule
+    rows     & $R_\beta$      & $35.94 \pm 0.03$ & $37.51 \pm 0.03$  & $48.36 \pm 0.06$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.3cm, y descriptions at=edge left},
+        width=0.515\columnwidth, height=4.6cm, ymin=0, ymax=700,
+        tick label style={font=\scriptsize}, label style={font=\footnotesize},
+        ylabel={$D\,\Delta h$ [cm]}, colormap/viridis, point meta min=5.7, point meta max=9.22]
+      \nextgroupplot[xlabel={$(\TW)_{\rm ic,b}$}, xmin=0.018, xmax=0.062,
+          xtick={0.02,0.04,0.06}, scaled x ticks=false,
+          xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}]
+        \addplot[scatter, only marks, mark=*, mark size=0.6pt, point meta={ln(\thisrow{A})}]
+          table[x=beta, y=dh, col sep=comma] {figures/amp_s27.csv};
+        \addplot[black, thick, domain=0.02:0.06, samples=2] {-9.21 + 9916.0*x};
+      \nextgroupplot[xlabel={$\Omega_0$ [rad\,s$^{-1}$]}, xmin=2.6, xmax=7.4, xtick={3,5,7},
+          colorbar right, colorbar style={width=0.14cm, ylabel={$\ln(A/{\rm km})$},
+          ylabel style={font=\scriptsize}, tick label style={font=\tiny}}]
+        \addplot[scatter, only marks, mark=*, mark size=0.6pt, point meta={ln(\thisrow{A})}]
+          table[x=omega0, y=dh, col sep=comma] {figures/amp_s27.csv};
+        \addplot[black, thick, domain=3:7, samples=2] {102.55 + 64.59*x};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Bounce amplitude of the 844 slow rotators of the 27\,$M_\odot$ progenitor
+    (all 18 EOS) against \TW{} of the inner core (left, correlation $r = 0.949$) and against
+    $\Omega_0$ (right, $r = 0.538$), coloured by the differential-rotation length $A$; lines
+    are least-squares fits to all points.}
+  \label{fig:scatter}
+\end{figure}
+
+On unseen families \TW{} reduces the error by 58\,\%, 60\,\% and 56\,\% for the 15, 27
+and 40\,$M_\odot$ progenitors. The Holm-adjusted $p$-values are at most
+$1.0 \times 10^{-7}$, the intervals lie far below zero and $|\bar d|$ exceeds the
+threshold $\delta = 4.8$, 5.1 and 5.7~cm more than tenfold: by the criterion of
+Section~\ref{sec:problem} the claim is accepted for every progenitor. The same decision
+follows with leave-EOS-out folds. Figure~\ref{fig:scatter} shows the reason: at fixed
+$\Omega_0 = 3$, 4 and 5~rad\,s$^{-1}$ the amplitude varies by a factor of 2.6, 3.8 and 2.4
+with $A$ and the EOS, because $\Omega_0$ ignores differential rotation, while \TW{} at
+bounce absorbs it and leaves little scatter.
+
+Holding out families instead of single EOS changes $\bar d$ by less than 1~cm, so the
+relation does not rely on near-twin EOS in training, as expected for a quantity driven by
+rotation. It does change the uncertainty: the spread of $R_\beta$ over seeds roughly
+doubles. A naive split over simulations reports $R_\beta$ 6--7\,\% lower than leave-EOS-out
+and 5--10\,\% lower than family folds, with a seed spread 18 to 74 times smaller: it is
+both optimistic and overconfident, which is the bias the verifier is built to exclude.
+
+\section{Limitations}
+\label{sec:limitations}
+
+\generated[Claude Opus 5.5]{}
+The contract checks the internal consistency of the files, not the physics of the
+simulations (axisymmetry, leakage neutrino treatment after bounce, resolution); the seven
+properties are necessary conditions only. Errors below the range bounds and below the 1\,\%
+strain tolerance pass. All simulations come from one code, one rotation law and 18 EOS, so
+``unseen'' means unseen among these families; four of the ten family assignments rest on
+the author's earlier work rather than on a published table. The family protocol was adopted
+after the leave-EOS-out result was known and is a robustness check, not a blind test. The
+seeds sample only the assignment of families to folds; the simulations are deterministic.
+The baseline is deliberately simple: a model in $\Omega_0$ and $A$ together would narrow the
+gap. The comparison is predictive, not causal.
+
+\section{Reproducibility}
+\label{sec:reproducibility}
+
+\generated[Claude Opus 5.5]{}
+Code, method, results and an 810-simulation fragment of the data ($A = 634$ and 1,268~km)
+are in the attached archive and in \anonymized{the repository
+\url{https://github.com/sultan11th/ccsn-gw-env}, tag \texttt{paper}}. The verifier runs with
+\texttt{python3 -m unittest discover -s checks} (55 checks, Python 3.10, standard library
+only); \texttt{python3 scripts/amp\_experiment.py full --group family} and
+\texttt{python3 scripts/paper\_numbers.py} produce the decision, Table~\ref{tab:main} and
+the data of Figure~\ref{fig:scatter}. Seeds are fixed in the code. On the fragment the
+decision is the same and the differences are $-14.5$, $-20.5$ and $-27.1$~cm; the full-data
+numbers require the full dataset, whose MD5 sums are recorded in the method.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\generated[Claude Opus 5.5]{}
+On a verified dataset of 7,438 rotating core-collapse simulations, the inner-core \TW{} at
+bounce predicts the bounce amplitude on unseen EOS families with a held-out error of
+40--51~cm against 96--115~cm for $\Omega_0$, a difference of 56--64~cm with seed spread
+below 1.4~cm. Grouping the 18 EOS into 10 families closes a leak that leave-EOS-out
+validation leaves open, and a naive split is optimistic by up to 10\,\% and overconfident by
+more than an order of magnitude. The next step is to apply the same verifier and
+leave-family-out protocol to EOS classification, where the leak matters most.
+
+\begin{aiusage}[Fragments generated by a model or taken from sources, and how they were checked.]
+  Text of Sections 1--9 and the appendix, table, figure code & \generated{} & Claude Code, Claude Opus 5.5
+    & numbers compared with the result files of the run \\
+  Statement on 10 distinguishable EOS; families of SFHx, HSNL3, HSFSG, HSTMA & \written{} & ---
+    & four checks of the family map \\
+  Verifier, contract, experiment scripts & \generated{} & Claude Code, Claude Opus 5.5
+    & 14 mutation tests; injected error caught; 55 checks pass \\
+  Section~\ref{sec:related} & \sourced{} & local library search
+    & cited passages read in the converted papers \\
+  Dataset & \written{} & --- & data contract and properties \\
+\end{aiusage}
+
+\bibliography{paper}
+\bibliographystyle{ai4science_ysda2026}
+
+\appendix
+\onecolumn
+\section{Data contract}
+\label{app:contract}
+
+\generated[Claude Opus 5.5]{}
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.82\textwidth}@{}}
+  \toprule
+  Rule & Content \\
+  \midrule
+  C1--C2 & 31 columns in a fixed order; identifier and EOS are strings, all other cells finite numbers; no empty cells \\
+  C3 & units in the data dictionary equal the contract units (M$_\odot$, km, rad\,s$^{-1}$, s, cm, Hz, g\,cm$^2$\,s$^{-1}$, g\,cm$^{-3}$, MeV, $k_B$/baryon) \\
+  C4 & identifier unique and equal to \texttt{s<M>\_A<A>\_w<$\Omega_0$>\_<EOS>} \\
+  C5 & progenitor in \{15, 27, 40\}; EOS among the 18 \\
+  C6 & $A$ in \{300, 329, 365, 410, 467, 538, 634, 761, 951, 1268, 10000\}~km; $\Omega_0$ a multiple of 0.5~rad\,s$^{-1}$ within the range for that $A$; at most 138 runs per progenitor and EOS \\
+  C7 & rotation scale $s$ = 1.11049, 1.3416, 1.7674 for the three progenitors \\
+  C8 & $A_{\rm eff} = sA$, $\Omega_{0,\rm eff} = \Omega_0/s^2$, $\Delta h = h_{\max} - h_{\min}$ (relative tolerance $10^{-3}$) \\
+  C9 & $h_{\max} > 0 > h_{\min}$; $|D h| \le 2000$~cm; $500 \le f_{\rm peak} \le 1500$~Hz; densities $5\times10^{13}$--$3\times10^{15}$~g\,cm$^{-3}$; temperature, entropy, masses, radii, angular momenta positive and bounded \\
+  C10 & row count and MD5 sums equal a recorded revision (full data or fragment) \\
+  C11--C13 & strain file: same identifiers in the same order; 131 samples on a uniform grid of $1/16384$~s from $-1.953$~ms with $t = 0$ included; finite values within $\pm 2000$~cm \\
+  C14 & $\min_t D h_+ \ge 1.01\,h_{\min}$ (resampling overshoot below 1\,\%) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
