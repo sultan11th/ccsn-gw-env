@@ -5,7 +5,7 @@ two synthetic e-prints from tests/fixtures (a multi-file .tar.gz and a single-fi
 .gz), builds an index and checks search, filters, citations and line ranges.
 Also: the proxy (output cap, budget), citecheck.py and diary.py on synthetic input.
 Part 2 (this repository): catalog consistency, ontology validity, Mermaid graph up to
-date, REPORT.md appendix identical to AGENTS.md, diary entries from 2026-11-17 on, data.py
+date, reports/HW1_REPORT.md appendix identical to AGENTS.md, diary entries from 2026-11-17 on, data.py
 on the local dataset (if present), and, if an index exists, that citations resolve.
 """
 import json
@@ -233,7 +233,7 @@ def repository():
         print(f"      ontology: {hit}/{n} concepts retrieve a source by label")
         check("ontology: no generic one-word synonyms", not au["generic_synonyms"], "; ".join(au["generic_synonyms"]))
 
-    report = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    report = (ROOT / "reports" / "HW1_REPORT.md").read_text(encoding="utf-8")
     agent = (ROOT / "AGENTS.md").read_text(encoding="utf-8").strip()
     check("report: Appendix A is identical to AGENTS.md", agent in report,
           "run: python3 tests/selftest.py --sync-report")
@@ -274,14 +274,14 @@ def repository():
 
 
 def sync_report():
-    """Replace Appendix A of REPORT.md with the current AGENTS.md."""
-    report = (ROOT / "REPORT.md").read_text(encoding="utf-8")
+    """Replace Appendix A of reports/HW1_REPORT.md with the current AGENTS.md."""
+    report = (ROOT / "reports" / "HW1_REPORT.md").read_text(encoding="utf-8")
     start, end = "<!-- AGENTS.md:BEGIN -->", "<!-- AGENTS.md:END -->"
     head, rest = report.split(start)
     _, tail = rest.split(end)
     agent = (ROOT / "AGENTS.md").read_text(encoding="utf-8").strip()
-    (ROOT / "REPORT.md").write_text(f"{head}{start}\n\n{agent}\n\n{end}{tail}", encoding="utf-8")
-    print("REPORT.md Appendix A synced with AGENTS.md")
+    (ROOT / "reports" / "HW1_REPORT.md").write_text(f"{head}{start}\n\n{agent}\n\n{end}{tail}", encoding="utf-8")
+    print("reports/HW1_REPORT.md Appendix A synced with AGENTS.md")
 
 
 if __name__ == "__main__":

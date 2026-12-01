@@ -1,0 +1,692 @@
+
+    __( O)>  ● new session · openai qwen3.8-27b
+   \____)    20261201_5 · /home/sultan/Desktop/YSDA_YSA/ИИ-ассистенты для исследователя/ccsn-gw-env
+     L L     goose is ready
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cat scenario/task.md
+
+
+  ────────────────────────────────────────
+  ▸ tree
+    path: .
+    depth: 2
+
+# Scenario task
+
+Write a short plain-language summary of the main experiment (claim H, METHOD.md §7 and §9) for
+the README, in English. It goes to the bus file named in your role instructions.
+
+Requirements:
+1. 5–8 sentences of plain text (no tables, no lists, no headings).
+2. It must state these four findings, per progenitor (15, 27 and 40 M☉):
+   - on the family-grouped folds the held-out RMSE of the T/|W| model and of the Ω₀ baseline
+     (`results/hw2/experiment_full_family.md`, table "Mean RMSE");
+   - the decision of the rule: the mean paired difference |d| against the threshold δ
+     (same file, table "Paired difference"), and that the claim is accepted;
+   - the leave-EOS-out folds give the same decision (`results/hw2/experiment_full.md`);
+   - a naive row split is optimistic: its T/|W| RMSE (`results/paper/numbers_full.json`,
+     key `per_progenitor.<15|27|40>.rows.beta_ic_b.mean`) is lower than on the family folds.
+3. Every number is copied or rounded from these three files. Round to two decimals at most.
+   Do not compute new percentages, ratios or differences.
+   Read the JSON with `python3 -c "import json; ..."` printing only the keys you need.
+
+The critic accepts the summary only if the project's number check finds no number outside
+these files, the sentence count is 5–8 and all four findings are stated correctly.
+  ────────────────────────────────────────
+  ▸ shell
+    command: cat scenario/roles/generator.md; echo ---; cat scenario/roles/critic.md
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '1,120p' METHOD.md
+
+You are the GENERATOR in a two-role scenario. Round {round}. No human is present: do not ask questions.
+
+1. Read scenario/task.md. If the round is not the first, read the critic's review bus/review_{prev}.md
+   and your previous draft bus/draft_{prev}.md.
+2. Do the task of scenario/task.md. In a round after the first, fix everything the critic listed.
+3. Write the file bus/draft_{round}.md (this scenario writes only to bus/; that is allowed for this task).
+   Its first lines are exactly:
+   роль: генератор
+   раунд: {round}
+   основано на: <the files you read>
+   then one empty line, then the summary.
+4. Do not judge your own work: the critic does that. Do not write any other file.
+   Finish with one line: "черновик записан".
+---
+You are the CRITIC in a two-role scenario. Round {round}. No human is present: do not ask questions.
+Another agent wrote the draft; its own words about its quality are not evidence.
+
+1. Read scenario/task.md and bus/draft_{round}.md.
+2. Check the draft with tools and commands, not with your opinion:
+   - check the numbers of bus/draft_{round}.md against the result files with the project's number
+     checking tool, sources ["results/hw2/experiment_full_family.md", "results/hw2/experiment_full.md", "results/paper/numbers_full.json"]
+     (without the tool: `python3 tool/ccsn_tools_mcp.py --check bus/draft_{round}.md`);
+   - count the sentences of the summary (the text after the first empty line):
+     `python3 -c "import re,sys; t=open(sys.argv[1]).read().split('\n\n',1)[1]; print(len(re.findall(r'[.!?](?:\s|$)', t)))" bus/draft_{round}.md`;
+   - check that each of the four findings of the task is stated and agrees with the result files
+     (open the tables and JSON keys named in the task with `python3 -c "import json; ..."`).
+3. Write the file bus/review_{round}.md (this scenario writes only to bus/; that is allowed for this task).
+   Its first line is exactly one of:
+   ВЕРДИКТ: принято
+   ВЕРДИКТ: отклонено
+   then: роль: критик, раунд: {round}, "чем проверено:" with each tool or command and its result,
+   and "замечания:" with the line numbers of the draft (or "нет"). Write "принято" only if there are no remarks.
+4. Never change the draft or any other file. Finish with one line: "рецензия записана".# METHOD — Verifier for the CCSN bounce dataset and the amplitude claim (HW2)
+
+Written on 2026-11-17, **before the first run** of the verifier or the experiment.
+Revisions after the first run are appended in §9 with date and reason; nothing above §9
+is edited after the first run.
+
+## 1. Idea
+
+The project answers questions about gravitational waves (GWs) from rotating core collapse
+from a library of papers **and** from my dataset of 7,438 simulations (`data/`, see
+`data/README.md`). Every number the agent or I take from the dataset passes through
+`src/data.py` and through derived analyses. If the data are corrupted (misaligned rows
+between files, a broken identity, units mixed up, a truncated grid) or if an analysis leaks
+information between training and test sets, every conclusion built on it is wrong while
+looking plausible. The verifier checks this piece:
+
+1. the dataset satisfies a written **contract** (schema, types, units, ranges, key,
+   identities, grid, alignment of files, data revision);
+2. the data satisfy **physical properties** that any correct simulation output must have;
+3. the **EOS-grouped split** used for out-of-distribution evaluation is a partition with no
+   EOS shared by training and test data (the "template leakage" that inflates EOS-inference
+   results, `literature/md/mitra2026_generalization.md:L17-L17`);
+4. one claim from the library, checked on the data with repeats and an acceptance rule:
+
+> **Claim H.** In the slow-rotation regime (0.02 ≤ T/|W| ≤ 0.06), the bounce-signal
+> amplitude D·Δh is predicted on *unseen EOS* better by a linear function of the inner-core
+> T/|W| at bounce than by a linear function of the grid label Ω₀ (baseline).
+
+Richers et al. report that in the linear regime the bounce amplitude depends approximately
+linearly on T/|W| (`literature/md/richers2017.md:L237-L247`); Ω₀ is the natural naive
+baseline because it is the input of the simulation and ignores differential rotation (A),
+the progenitor structure and the EOS.
+
+## 2. Setup
+
+| | |
+|---|---|
+| Varied | predictor x ∈ {`beta_ic_b` (test), `omega_0` (baseline)}; progenitor ∈ {15, 27, 40} M☉; seed ∈ {0, 1, 2, 3, 4} |
+| Fixed | regime 0.02 ≤ `beta_ic_b` ≤ 0.06; model Δh = a + b·x by ordinary least squares on the training folds only; 6 folds of 3 EOS each |
+| Measured | pooled held-out RMSE of `delta_dh` [cm] per (progenitor, predictor, seed); paired difference d = RMSE(beta) − RMSE(omega_0) |
+
+## 3. Data and revision
+
+- **Full data** (local, not in git; CC BY 4.0, my own simulations): `data/data/parameters.csv`
+  (7,438 rows × 31 columns), `data/data/timeseries/strain.csv.gz` (D·h₊ in cm, 131 samples,
+  −1.95 … +5.98 ms), `data/data/data_dictionary.csv`. Revision (MD5, `data/MD5SUMS`):
+  - `parameters.csv` `ce3c743c5db3269cb8147c651d605671`
+  - `timeseries/strain.csv.gz` `295790fc5f65dceeecb809df6dd2e4b1`
+  - `data_dictionary.csv` `89db9011f677aa5b7e37c3f46687d104`
+- **Committed fragment** (for a reviewer's clean clone): `checks/fixtures/data/`, produced
+  deterministically by `scripts/make_fragment.py` from the full data: all runs with
+  A ∈ {634, 1268} km (3 progenitors × 18 EOS × 15 rotation profiles = 810 runs), same
+  columns and time grid. Its MD5 sums and row count are stored in
+  `checks/fixtures/MANIFEST.json` and checked by the contract.
+- The verifier uses the full data when `data/data/` exists, otherwise the fragment;
+  `CCSN_DATA=<dir>` selects a directory explicitly. Results state which data were used.
+- Before this method was written I explored the full data once (2026-11-17) to see whether
+  the identities hold and how many runs fall into the slow regime: all identities held; in 8
+  rapid rotators (T/|W| ≈ 0.16–0.18) the resampled strain dips 0.1–0.6 % below
+  `dh_bounce_min` (measured at the native rate) at bounce. This motivates the 1 % tolerance
+  of rule C14. No model was fitted.
+
+## 4. Contract (checked by `checks/test_contract.py`)
+
+| # | Rule |
+|---|---|
+| C1 | `parameters.csv` has exactly these 31 columns in this order: run_id, progenitor_mass, eos, A, omega_0, rotation_scale, A_eff, omega_0_eff, t_bounce_signal_end, dh_bounce_max, dh_bounce_min, delta_dh, dh_prebounce_max, f_peak, omega_max, beta_ic_b, beta_b, mgrav_ic_b, mrest_ic_b, mgrav_ic_pb, mgrav_b, j_ic_b, j_b, rho_c_b, rho_c_pb, T_c_b, s_c_b, ye_c_b, alpha_c_b, r_pns_eq_b, r_pns_pole_b |
+| C2 | Types: `run_id`, `eos` strings; every other cell a finite float; no empty cells |
+| C3 | Units in `data_dictionary.csv` equal the contract units (Msun, km, rad/s, s, cm, Hz, g cm^2/s, g/cm^3, MeV, kB/baryon, dimensionless) for every column |
+| C4 | Key: `run_id` unique and equal to `s<progenitor>_A<A>_w<omega_0 with 2 decimals>_<eos>` |
+| C5 | Categories: progenitor ∈ {15, 27, 40}; eos ∈ the 18 EOS of `data/README.md` |
+| C6 | Grid: A ∈ {300, 329, 365, 410, 467, 538, 634, 761, 951, 1268, 10000} km; Ω₀ a multiple of 0.5 rad/s within the per-A range of the grid table; at most 138 runs per (progenitor, EOS) |
+| C7 | `rotation_scale` = 1.11049 (s15), 1.3416 (s27), 1.7674 (s40) |
+| C8 | Identities (relative tolerance 1e-3): `A_eff` = s·A; `omega_0_eff` = Ω₀/s²; `delta_dh` = `dh_bounce_max` − `dh_bounce_min` |
+| C9 | Ranges: 0 < t_bounce_signal_end ≤ 0.01 s; dh_bounce_max > 0 > dh_bounce_min; all D·h values within ±2000 cm; 500 ≤ f_peak ≤ 1500 Hz; 0 < omega_max ≤ 1e4 rad/s; 5e13 ≤ rho_c_b, rho_c_pb ≤ 3e15 g/cm³; 0 < T_c_b ≤ 50 MeV; 0 < s_c_b ≤ 5 kB/baryon; 0 < masses ≤ 5 Msun; 0 < r_pns ≤ 200 km; j > 0 |
+| C10 | Row count equals the manifest (7,438 for the full data, 810 for the fragment) and the MD5 sums equal the revision in §3 (full) or the manifest (fragment) |
+| C11 | `strain.csv.gz`: first column `run_id` in exactly the order of `parameters.csv` |
+| C12 | Time grid: 131 columns, uniform step 1/16384 s (relative tolerance 1e-3), first sample −1.95312 ms, t = 0 included |
+| C13 | Strain cells: no empty cell, all finite, all within ±2000 cm |
+| C14 | min(strain) ≥ 1.01 · `dh_bounce_min` (the resampled signal may overshoot the native-rate minimum by < 1 %, §3) |
+
+## 5. Physical properties (checked by `checks/test_properties.py`)
+
+| # | Property | Reason |
+|---|---|---|
+| P1 | `mgrav_ic_b` < `mrest_ic_b` | gravitational binding energy is negative, so gravitational mass < rest mass |
+| P2 | `r_pns_pole_b` ≤ `r_pns_eq_b` | centrifugal support flattens a rotating core (oblate), never prolate |
+| P3 | 0 < `ye_c_b` < 0.5 | charge neutrality and neutronisation: the collapsed centre is neutron-rich |
+| P4 | 0 < `alpha_c_b` < 1 | the lapse is below 1 inside a gravitational well and positive without a horizon |
+| P5 | `mgrav_ic_b` ≤ `mgrav_b` and `j_ic_b` ≤ `j_b` | the inner core is part of the grid |
+| P6 | 0 < `beta_ic_b` < 0.27 and 0 < `beta_b` < 0.27 | rotating cores at bounce stay below the dynamical bar-mode threshold T/|W| ≈ 0.27 |
+| P7 | at fixed (progenitor, EOS, A), `beta_ic_b` and `j_ic_b` strictly increase with Ω₀ while T/|W| < 0.08 | more initial rotation gives more rotation at bounce in the slow regime (Richers: the trend reverses only for rapid rotation, `literature/md/richers2017.md:L573-L575`) |
+
+## 6. Split and statistics code (checked by `checks/test_splits.py`, `checks/test_stats.py`)
+
+- `group_kfold(groups, k, seed)`: every row in exactly one test fold (partition: no row lost
+  or repeated); no group (EOS) in both the training and test part of any fold; folds
+  non-empty; same seed ⇒ same folds; checked on 200 generated inputs with random n, k and
+  group sizes, and on the real EOS labels.
+- Statistics: OLS recovers an exact line; RMSE is 0 on a perfect fit; Student-t CDF matches
+  tabulated quantiles (t₀.₉₇₅ with 4 d.o.f. = 2.776); Holm-adjusted p-values are ≥ raw,
+  monotone in the raw order and ≤ 1.
+- `src/data.py`: a filter `--where X --where Y` returns the intersection of the two single
+  filters; `--out` written twice gives identical bytes.
+
+## 7. Acceptance rule for Claim H (fixed before the first run)
+
+1. The contract (§4) and the properties (§5) pass on the data used; otherwise stop.
+2. Runs: per progenitor, all runs with 0.02 ≤ `beta_ic_b` ≤ 0.06.
+3. Models: Δh = a + b·x by OLS on the training folds only, x = `beta_ic_b` or `omega_0`.
+4. Split: 6 folds, the 18 EOS assigned 3 per fold at random by `group_kfold` with seeds
+   0, 1, 2, 3, 4; both models use the **same folds** for a seed (paired design).
+5. Metric: pooled held-out RMSE of `delta_dh` over the 6 test folds; d_s = RMSE_beta − RMSE_omega.
+6. Test: per progenitor, two-sided paired t-test of d over the 5 seeds; Holm correction over
+   the 3 progenitors at α = 0.05; 95 % t-interval for the mean of d. All 5 seeds are
+   reported; no seed or progenitor is dropped or selected.
+7. Decision per progenitor, with practical threshold δ = 5 % of the mean baseline RMSE:
+   **"T/|W| better"** if the Holm-adjusted p < 0.05, the interval lies below 0 and
+   |mean d| ≥ δ; **"no practical difference"** if the interval lies inside (−δ, +δ);
+   otherwise **"inconclusive"**. Claim H is accepted if it is "T/|W| better" for all three
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '120,200p' METHOD.md
+
+   otherwise **"inconclusive"**. Claim H is accepted if it is "T/|W| better" for all three
+   progenitors on the full data.
+
+## 8. Plan of runs (`python3 scripts/amp_experiment.py <step>`)
+
+| Step | What runs | Condition to go on |
+|---|---|---|
+| `dry` | contract + properties, selection of runs | contract passes; each progenitor has ≥ 50 slow runs and all 18 EOS |
+| `smoke` | one progenitor (15), seed 0, both models | both RMSEs finite and > 0; slope of `beta_ic_b` > 0 in every fold |
+| `sweep` | 3 progenitors × 5 seeds × 2 models | all 30 RMSEs finite; folds of each seed are a partition (re-checked) |
+| `full` | statistics and decision of §7 | writes `results/hw2/experiment_<data>.json` and `.md` |
+
+Each step prints `PASSED` or exits with code 1. Runs are logged to `results/hw2/RUNLOG.md`.
+
+**Subgoal tree**
+
+```
+Claim H holds on my data, and the numbers behind it can be trusted
+├── the data are what they claim to be          — contract C1–C14 (checks/test_contract.py)
+├── the data are physically consistent          — properties P1–P7 (checks/test_properties.py)
+├── the evaluation cannot leak EOS information  — group_kfold partition and disjointness (checks/test_splits.py)
+│   └── the statistics code is correct          — known values (checks/test_stats.py)
+└── the difference is not seed noise            — 5 seeds, paired t, Holm, practical threshold (§7)
+```
+
+**Caught errors** (filled after runs; "before"/"after" outputs in `results/hw2/`)
+
+| What was wrong | Real or injected | Caught by | Before | After |
+|---|---|---|---|---|
+| | | | | |
+
+## 9. Revisions after the first run
+
+**2026-11-17, after the first runs.** No rule, threshold, seed or step of §1–§8 was changed:
+the contract, the properties and the acceptance rule are applied exactly as written. To keep
+§1–§8 unchanged, the caught-errors table of §8 is filled here:
+
+| What was wrong | Real or injected | Caught by | Before | After |
+|---|---|---|---|---|
+| `group_kfold` dealt *rows* to folds (plain shuffled k-fold), so waveforms of one EOS were in train and test (template leakage; it lowers the held-out RMSE of the T/\|W\| model by ≈ 7 %, `scripts/leak_effect.py`) | injected, branch `hw2-injected-error` | `checks/test_splits.py` (200/200 generated inputs and the real EOS labels) and the `sweep` partition guard | `results/hw2/caught_error_before.txt`: `FAILED (failures=201)`, exit 1 | `results/hw2/caught_error_after.txt`: `Ran 51 tests … OK`, exit 0 |
+| a step of `scripts/amp_experiment.py` that passed did not exit, so `smoke` ran on into `sweep` and `full` | real | running the step plan of §8 on the branch (RUNLOG rows 1–2) | `results/hw2/RUNLOG.md` row 2: `full … FAILED` after a `smoke` command | commit "each experiment step stops after it passes"; every later row ends at its own step |
+
+Additions that do not change any rule: mutation tests of the contract
+(`checks/test_contract_mutations.py`: each of C1–C14 must reject a corrupted copy of the
+fragment) and the diagnostic script `scripts/leak_effect.py`.
+
+### Revision R1 (2026-11-17): leave-family-out folds
+
+**Reason.** Author's review of this method: among the 18 EOS only 10 give distinguishable
+bounce signals (`literature/md/akhmetali2026_networkeos.md:L79-L81`); each of the other 8
+gives GWs very similar to one of these 10. Grouping folds by single EOS therefore still
+leaks: a "held-out" EOS can have a near-twin in the training folds, so "unseen EOS" is not
+unseen in the sense that matters (`literature/md/mitra2026_generalization.md:L301-L309`
+recommends leave-family-out validation). R1 is motivated by this domain knowledge. It is
+written **after** the result of §7 was known (Claim H accepted with EOS-grouped folds);
+that result stays in the report unchanged as the original analysis.
+
+**Families** (10; the first member is the distinguishable EOS):
+
+| Family | Members | Source of the grouping |
+|---|---|---|
+| LS180 | LS180 | — |
+| LS220 | LS220 | — |
+| LS375 | LS375 | — |
+| GShenNL3 | GShenNL3 | — |
+| HSDD2 | HSDD2, BHBl, BHBlp, HSTMA | BHBΛ, BHBΛΦ extend HSDD2 with hyperons (`literature/md/abylkairov2025_distance.md:L185-L185`); HSTMA: author |
+| HShen | HShen, HShenH | HShenH extends HShen with hyperons (same passage) |
+| GShenFSU2.1 | GShenFSU2.1, GShenFSU1.7 | differ only above nuclear saturation (same passage) |
+| SFHo | SFHo, SFHx | author |
+| HSTM1 | HSTM1, HSNL3 | author |
+| HSIUF | HSIUF, HSFSG | author |
+
+**Changed rule (applies to the analysis "family"; §7 stays the analysis "eos").** Point 4
+of §7 becomes: 5 folds, the 10 families assigned 2 per fold at random by `group_kfold` with
+groups = family and seeds 0–4; all other points (regime, OLS, pooled RMSE, paired t over 5
+seeds, Holm over 3 progenitors, α = 0.05, δ = 5 % of the baseline RMSE, decision) are
+unchanged. The `dry` condition becomes "all 10 families present". **Claim H is accepted in
+the revised sense if the decision is "T/|W| better" for all three progenitors with
+family-grouped folds on the full data.** Both analyses are reported.
+
+**New checks** (`checks/test_splits.py`): the family map covers each of the 18 EOS of the
+  ────────────────────────────────────────
+  ▸ shell
+    command: cat results/hw2/experiment_full_family.md
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: cat results/hw2/experiment_full.md
+
+# Claim H on the `full` data, folds grouped by family
+
+Data `data/data` (revision `full`), Python 3.10.12, seeds [0, 1, 2, 3, 4], 5 folds of 2 EOS families (METHOD.md §9, revision R1), regime 0.02 <= T/|W| <= 0.06. Generated by `python3 scripts/amp_experiment.py full --group family`.
+
+Held-out RMSE of D·Δh [cm] per seed (T/|W| model / Ω₀ baseline):
+
+| Progenitor | Runs | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 |
+|---|---|---|---|---|---|---|
+| s15 | 808 | 37.35 / 94.72 | 41.35 / 96.05 | 42.70 / 96.64 | 39.97 / 95.61 | 39.12 / 95.33 |
+| s27 | 844 | 38.09 / 100.28 | 40.83 / 101.12 | 43.62 / 102.35 | 40.80 / 101.31 | 39.23 / 100.53 |
+| s40 | 846 | 49.69 / 114.19 | 49.66 / 114.10 | 53.38 / 115.93 | 51.22 / 114.71 | 50.32 / 114.37 |
+
+| Variant | Progenitor | Mean RMSE [cm] | SD over seeds [cm] | 95 % interval [cm] |
+|---|---|---|---|---|
+| Ω₀ baseline | s15 | 95.67 | 0.725 | [94.77; 96.57] |
+| T/\|W\| | s15 | 40.10 | 2.054 | [37.55; 42.65] |
+| Ω₀ baseline | s27 | 101.12 | 0.806 | [100.12; 102.12] |
+| T/\|W\| | s27 | 40.52 | 2.083 | [37.93; 43.10] |
+| Ω₀ baseline | s40 | 114.66 | 0.746 | [113.73; 115.59] |
+| T/\|W\| | s40 | 50.85 | 1.549 | [48.93; 52.77] |
+
+Paired difference d = RMSE(T/|W|) − RMSE(Ω₀), Holm over the three progenitors:
+
+| Progenitor | Mean d [cm] | SD [cm] | 95 % interval [cm] | p | p (Holm) | δ = 5 % of baseline [cm] | Decision |
+|---|---|---|---|---|---|---|---|
+| s15 | -55.57 | 1.331 | [-57.22; -53.92] | 7.89e-08 | 9.76e-08 | 4.78 | T/\|W\| better |
+| s27 | -60.60 | 1.287 | [-62.20; -59.00] | 4.88e-08 | 9.76e-08 | 5.06 | T/\|W\| better |
+| s40 | -63.81 | 0.812 | [-64.82; -62.80] | 6.30e-09 | 1.89e-08 | 5.73 | T/\|W\| better |
+
+**Claim H accepted** by the rule of METHOD.md §9, revision R1.# Claim H on the `full` data
+
+Data `data/data` (revision `full`), Python 3.10.12, seeds [0, 1, 2, 3, 4], 6 EOS-grouped folds, regime 0.02 <= T/|W| <= 0.06. Generated by `python3 scripts/amp_experiment.py full`.
+
+Held-out RMSE of D·Δh [cm] per seed (T/|W| model / Ω₀ baseline):
+
+| Progenitor | Runs | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 |
+|---|---|---|---|---|---|---|
+| s15 | 808 | 39.85 / 95.44 | 36.93 / 94.48 | 39.47 / 95.40 | 39.05 / 95.31 | 38.67 / 94.93 |
+| s27 | 844 | 41.31 / 101.35 | 38.74 / 100.51 | 41.25 / 101.32 | 40.23 / 101.03 | 40.11 / 100.81 |
+| s40 | 846 | 52.28 / 115.21 | 50.25 / 114.21 | 52.96 / 115.40 | 51.08 / 114.61 | 51.43 / 114.77 |
+
+| Variant | Progenitor | Mean RMSE [cm] | SD over seeds [cm] | 95 % interval [cm] |
+|---|---|---|---|---|
+| Ω₀ baseline | s15 | 95.11 | 0.406 | [94.61; 95.62] |
+| T/\|W\| | s15 | 38.79 | 1.133 | [37.39; 40.20] |
+| Ω₀ baseline | s27 | 101.00 | 0.352 | [100.57; 101.44] |
+| T/\|W\| | s27 | 40.33 | 1.050 | [39.02; 41.63] |
+| Ω₀ baseline | s40 | 114.84 | 0.474 | [114.25; 115.43] |
+| T/\|W\| | s40 | 51.60 | 1.052 | [50.29; 52.90] |
+
+Paired difference d = RMSE(T/|W|) − RMSE(Ω₀), Holm over the three progenitors:
+
+| Progenitor | Mean d [cm] | SD [cm] | 95 % interval [cm] | p | p (Holm) | δ = 5 % of baseline [cm] | Decision |
+|---|---|---|---|---|---|---|---|
+| s15 | -56.32 | 0.744 | [-57.25; -55.40] | 7.33e-09 | 8.91e-09 | 4.76 | T/\|W\| better |
+| s27 | -60.68 | 0.708 | [-61.56; -59.80] | 4.45e-09 | 8.91e-09 | 5.05 | T/\|W\| better |
+| s40 | -63.24 | 0.581 | [-63.96; -62.52] | 1.71e-09 | 5.13e-09 | 5.74 | T/\|W\| better |
+
+**Claim H accepted** by the rule of METHOD.md §7.
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 -c "
+import json
+d = json.load(open('results/paper/numbers_full.json'))
+for p in ['15','27','40']:
+    print(p, d['per_progenitor'][p]['rows']['beta_ic_b']['mean'])
+"
+
+15 35.938968953256236
+27 37.50627868565412
+40 48.35525357781233
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '1,95p' src/numcheck.py
+
+"""Check that the numbers in a LaTeX file come from the result files (paper writing, AGENTS.md §8).
+
+    python3 src/numcheck.py paper/sections/experiment.tex
+
+Every number in the text (comments, \\cite, \\ref, \\label and file names removed) is looked up
+in the sources: results/hw2/*.md and *.txt, results/paper/*.json and METHOD.md. A number with d decimals
+is found if some source number rounds to it at d decimals, an integer if one rounds to it
+(7{,}438 counts as 7438). Integers up to 20 and four-digit years are ignored. Numbers that are
+not found are listed: they are either derived (a percentage, a ratio: say how in the text) or
+wrong. Exit code 1 if any number is not found. Standard library only.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES = [*sorted((ROOT / "results" / "hw2").glob("*.md")), *sorted((ROOT / "results" / "hw2").glob("*.txt")),
+           *sorted((ROOT / "results" / "paper").glob("*.json")),
+           ROOT / "METHOD.md"]
+NUM = re.compile(r"(?<![\w.])-?\d[\d{},]*(?:\.\d+)?(?:[eE]-?\d+)?(?![\w.])")
+SCRUB = [re.compile(p) for p in (r"(?<!\\)%.*", r"\\(?:cite[pt]?|ref|eqref|label|includegraphics|url|texttt|input)"
+                                 r"(?:\[[^\]]*\])?\{[^}]*\}", r"\\\w+")]
+
+
+def numbers(text):
+    out = []
+    for tok in NUM.findall(text):
+        clean = tok.replace("{,}", "").replace("{", "").replace("}", "")
+        if re.fullmatch(r"-?\d{1,3}(,\d{3})+", clean):
+            clean = clean.replace(",", "")
+        clean = clean.rstrip(",")
+        try:
+            float(clean)
+        except ValueError:
+            continue
+        out.append((tok, clean))
+    return out
+
+
+def source_values():
+    vals = []
+    for f in SOURCES:
+        if not f.exists():
+            continue
+        text = f.read_text(encoding="utf-8")
+        if f.suffix == ".json":
+            text = json.dumps(json.loads(text))
+        vals += [float(c) for _, c in numbers(text)]
+    return vals
+
+
+def found(clean, vals):
+    x = abs(float(clean))
+    if "." in clean and "e" not in clean.lower():
+        d = len(clean.split(".")[1])
+        return any(abs(round(abs(v), d) - x) < 10 ** -(d + 3) for v in vals)
+    if "e" in clean.lower():
+        return any(v != 0 and abs(abs(v) - x) / x < 0.05 for v in vals)
+    return any(round(abs(v)) == x for v in vals)                 # an integer may be a rounded result
+
+
+def check(path):
+    text = Path(path).read_text(encoding="utf-8")
+    if "\\begin{document}" in text:                          # a whole paper: skip the preamble
+        text = text.split("\\begin{document}", 1)[1]
+    text = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", " ", text, flags=re.S)   # figure code
+    text = re.sub(r"\\begin\{tabular\}\{[^}]*\}|\\setlength\{[^}]*\}\{[^}]*\}", " ", text)
+    for rx in SCRUB:
+        text = rx.sub(" ", text)
+    vals = source_values()
+    missing = []
+    for tok, clean in numbers(text):
+        x = abs(float(clean))
+        if "." not in clean and (x <= 20 or (1900 <= x <= 2100 and len(clean.lstrip("-")) == 4)):
+            continue
+        if not found(clean, vals):
+            missing.append(tok)
+    return missing
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    missing = check(sys.argv[1])
+    if missing:
+        print(f"[numbers] {len(missing)} not found in the result files - CHECK (derived? then say how; else wrong):")
+        for m in dict.fromkeys(missing):
+            print(f"  {m}")
+        sys.exit(1)
+    print("[numbers] every number is in the result files - OK")
+
+
+if __name__ == "__main__":
+    main()
+  ────────────────────────────────────────
+  ▸ shell
+    command: sed -n '1,148p' tool/ccsn_tools_mcp.py
+
+"""ccsn_tools_mcp — MCP tool of the ccsn-gw-env project (HW3).
+
+One tool: `check_numbers` finds the numbers of a text (.md or .tex) that are not in the
+project's result files. The agent needs it when it writes about results (paper sections,
+reports, summaries): it copies or rounds numbers from JSON/Markdown
+results and does not notice a wrong or invented one. The matching rules are those of
+src/numcheck.py (a number with d decimals matches a source number rounded to d decimals;
+integers up to 20 and years are ignored).
+
+Connection to the agent: src/agent.py adds this server to Goose (on by default; `--no-tools` to omit);
+the launcher is tool/ccsn-tools-mcp. Dependencies: the `mcp` package (in the AI4Science
+environment) and the standard library.
+
+Check without the agent:  python3 tool/ccsn_tools_mcp.py --selftest
+From the command line:    python3 tool/ccsn_tools_mcp.py --check bus/draft_1.md [--sources 'results/hw2/*.md']
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import numcheck  # noqa: E402  (number extraction and matching rules of the paper checks)
+
+try:                       # mcp 1.x
+    from mcp.server.fastmcp import FastMCP
+except ImportError:
+    try:                   # mcp 2.x
+        from mcp.server.mcpserver import MCPServer as FastMCP
+    except ImportError:    # without mcp the --selftest and --check modes still work
+        class FastMCP:     # type: ignore[no-redef]
+            def __init__(self, name: str) -> None:
+                self.name = name
+
+            def tool(self):
+                return lambda f: f
+
+            def run(self) -> None:
+                sys.exit("no `mcp` package: start with the AI4Science environment (tool/ccsn-tools-mcp)")
+
+mcp = FastMCP("ccsn-tools")
+
+DEFAULT_SOURCES = ["results/hw2/*.md", "results/hw2/*.txt", "results/paper/*.json", "METHOD.md"]
+TEX_SCRUB = numcheck.SCRUB                                    # comments, \cite{..}, \ref{..}, commands
+MD_SCRUB = [re.compile(p) for p in (r"`[^`]*`", r"\]\([^)]*\)", r"https?://\S+")]   # code, link targets
+
+
+def source_files(patterns: list[str]) -> list[Path]:
+    files = []
+    for p in patterns:
+        files += sorted(ROOT.glob(p)) if any(c in p for c in "*?[") else [ROOT / p]
+    return [f for f in dict.fromkeys(files) if f.is_file()]
+
+
+def source_values(files: list[Path]) -> list[float]:
+    vals = []
+    for f in files:
+        text = f.read_text(encoding="utf-8", errors="replace")
+        if f.suffix == ".json":
+            text = json.dumps(json.loads(text))
+        for _, c in numcheck.numbers(text):
+            vals.append(float(c))
+            if "e" in c.lower():                              # 9.76e-08 also matches "9.76\times10^{-8}"
+                vals.append(float(re.split("[eE]", c)[0]))
+    return vals
+
+
+def nearest(clean: str, vals: list[float]) -> float | None:
+    x = abs(float(clean))
+    return min((abs(v) for v in vals), key=lambda v: abs(v - x), default=None)
+
+
+def check(text: str, vals: list[float], tex: bool) -> list[dict]:
+    """Numbers of `text` not found in `vals`: line, number, closest source value."""
+    out = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        for rx in (TEX_SCRUB if tex else MD_SCRUB):
+            line = rx.sub(" ", line)
+        for tok, clean in numcheck.numbers(line):
+            x = abs(float(clean))
+            if "." not in clean and (x <= 20 or (1900 <= x <= 2100 and len(clean.lstrip("-")) == 4)):
+                continue
+            if not numcheck.found(clean, vals):
+                out.append({"line": number, "number": tok, "closest_source_value": nearest(clean, vals)})
+    return out
+
+
+@mcp.tool()
+def check_numbers(path: str, sources: list[str] | None = None, max_findings: int = 50) -> str:
+    """Check that every number in a text file comes from the project's result files.
+    Call it whenever a text reports results of this project (a paper section, a draft, a
+    report, a summary) and before accepting or submitting such a text:
+    a number that is not in the result files is either wrong or derived and must be explained.
+
+    path — the .md or .tex file to check, relative to the project folder.
+    sources — glob patterns of result files to compare with, relative to the project folder;
+      default: results/hw2/*.md, results/hw2/*.txt, results/paper/*.json, METHOD.md.
+    max_findings — return at most this many findings.
+    Returns JSON: {file, sources, numbers_checked, findings, items: [{line, number, closest_source_value}]}.
+    findings == 0 means every number was found. Read-only: no file is changed.
+    """
+    f = Path(path).expanduser()
+    f = f if f.is_absolute() else ROOT / f
+    if not f.is_file():
+        return json.dumps({"error": f"no file {path}"}, ensure_ascii=False)
+    files = source_files(sources or DEFAULT_SOURCES)
+    if not files:
+        return json.dumps({"error": f"no source files match {sources}"}, ensure_ascii=False)
+    text = f.read_text(encoding="utf-8", errors="replace")
+    tex = f.suffix == ".tex"
+    items = check(text, source_values(files), tex)
+    checked = sum(len(numcheck.numbers(l)) for l in text.splitlines())
+    return json.dumps({"file": path, "sources": [str(s.relative_to(ROOT)) for s in files],
+                       "numbers_checked": checked, "findings": len(items), "items": items[:max_findings]},
+                      ensure_ascii=False, indent=1)
+
+
+def selftest() -> None:
+    vals = [40.1234, 95.67, 0.7412, 7438.0, 101.1]
+    sci = Path(__import__("tempfile").mkdtemp()) / "p.md"
+    sci.write_text("p (Holm) 9.76e-08\n", encoding="utf-8")
+    assert source_values([sci]) == [9.76e-08, 9.76], source_values([sci])
+    text = ("The error was 40.1 cm against 95.67 cm (7,438 runs).\n"
+            "The EOS explains 74 % of it; the baseline gives 99.9 cm.\n"
+            "Seeds 0-4, 2017, `results/x_123.json`.")
+    found = check(text, vals, tex=False)
+    assert [(x["line"], x["number"]) for x in found] == [(2, "74"), (2, "99.9")], found
+    assert found[1]["closest_source_value"] == 101.1, found
+    assert check("$40.12$~cm \\cite{richers2017} % 555", vals, tex=True) == []
+    real = json.loads(check_numbers("METHOD.md", ["METHOD.md"]))   # a file checked against itself
+    assert real["findings"] == 0 and real["numbers_checked"] > 0, real
+    assert "error" in json.loads(check_numbers("no/such/file.md"))
+    print("check_numbers: selftest passed; example finding:", json.dumps(found[1], ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        selftest()
+    elif "--check" in sys.argv:
+        src = [sys.argv[sys.argv.index("--sources") + 1]] if "--sources" in sys.argv else None
+        res = check_numbers(sys.argv[sys.argv.index("--check") + 1], src)
+        print(res)
+        sys.exit(1 if json.loads(res).get("findings", 1) else 0)
+    else:
+        mcp.run()
+
+Now let me verify the JSON structure and confirm the numbers I'll use.
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 -c "
+import json
+d = json.load(open('results/paper/numbers_full.json'))
+print(list(d.keys()))
+print(list(d['per_progenitor'].keys()))
+print(list(d['per_progenitor']['15'].keys()))
+print(list(d['per_progenitor']['15']['rows'].keys()))
+"
+
+['data', 'n_runs', 'per_progenitor']
+['15', '27', '40']
+['n_slow', 'rows', 'eos', 'family', 'eos_folds_with_family_in_train', 'fit_beta_ic_b', 'fit_omega_0']
+['beta_ic_b', 'omega_0', 'd']
+
+All numbers verified. Now I'll write the draft.
+
+
+  ────────────────────────────────────────
+  ▸ write
+    path bus/draft_1.md
+    content: роль: генератор
+раунд: 1
+основано на: scenario/task.md, METHOD.md, results/hw2/experiment_full_family.md, results/hw2/experiment_full.md, results/paper/numbers_full.json
+
+The main experiment (claim H) asks whether, in the slow-rotation regime 0.02 ≤ T/|W| ≤ 0.06, the bounce amplitude D·Δh on unseen EOS is predicted better by a linear model of the inner-core T/|W| at bounce than by a linear baseline of the grid label Ω₀. On the family-grouped folds, the mean held-out RMSE of the T/|W| model was 40.10 cm for the 15 M☉ progenitor, 40.52 cm for 27 M☉ and 50.85 cm for 40 M☉, against 95.67 cm, 101.12 cm and 114.66 cm for the Ω₀ baseline. The mean paired difference |d| between the two RMSEs was 55.57 cm, 60.60 cm and 63.81 cm for the three progenitors, each above its threshold δ of 4.78 cm, 5.06 cm and 5.73 cm, so the rule decided "T/|W| better" for all three and claim H is accepted. The leave-EOS-out folds give the same decision: the rule again found "T/|W| better" for the 15, 27 and 40 M☉ progenitors, so claim H is accepted on that split as well. A naive row split is optimistic: its T/|W| RMSE was 35.94 cm, 37.51 cm and 48.36 cm for the three progenitors, lower than the 40.10 cm, 40.52 cm and 50.85 cm of the family-grouped folds.
+
+
+Created bus/draft_1.md (5 lines)
+
+Now the mechanical checks (same commands the critic will use):
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 tool/ccsn_tools_mcp.py --check bus/draft_1.md --sources 'results/hw2/experiment_full_family.md results/hw2/experiment_full.md results/paper/numbers_full.json' 2>/dev/null || python3 -c "
+import sys, json
+sys.path.insert(0, 'tool')
+import ccsn_tools_mcp as t
+res = t.check_numbers('bus/draft_1.md', ['results/hw2/experiment_full_family.md', 'results/hw2/experiment_full.md', 'results/paper/numbers_full.json'])
+print(res)
+"
+
+
+  ────────────────────────────────────────
+  ▸ shell
+    command: python3 -c "import re,sys; t=open(sys.argv[1]).read().split('\n\n',1)[1]; print(len(re.findall(r'[.!?](?:\s|\$)', t)))" bus/draft_1.md
+
+{"error": "no source files match ['results/hw2/experiment_full_family.md results/hw2/experiment_full.md results/paper/numbers_full.json']"}
+{
+ "file": "bus/draft_1.md",
+ "sources": [
+  "results/hw2/experiment_full_family.md",
+  "results/hw2/experiment_full.md",
+  "results/paper/numbers_full.json"
+ ],
+ "numbers_checked": 27,
+ "findings": 0,
+ "items": []
+}5
+
+Both mechanical checks pass: the number check finds 0 findings (27 numbers checked against the three allowed sources), and the summary has 5 sentences (within 5–8). All four required findings are stated per progenitor: family-fold mean RMSEs (40.10/95.67, 40.52/101.12, 50.85/114.66 cm), the rule decision with |d| (55.57, 60.60, 63.81 cm) against δ (4.78, 5.06, 5.73 cm) and claim H accepted, the same decision on leave-EOS-out folds, and the optimistic naive row split (35.94, 37.51, 48.36 cm, rounded from the JSON values, lower than the family-fold RMSEs).
+
+черновик записан
+
+[agent] local:qwen3.8-27b - 12 requests, 185,442 prompt + 11,599 completion tokens, 0 errors, tool results cut: 2 (log: results/agent_runs/usage.jsonl)
+[citations] 6 valid, 0 invalid, 6 not returned by search.py, 1 \cite problems - CHECK
+  not found in a search hit: literature/md/abylkairov2025_distance.md:L185-L185
+  not found in a search hit: literature/md/akhmetali2026_networkeos.md:L79-L81
+  not found in a search hit: literature/md/mitra2026_generalization.md:L17-L17
+  not found in a search hit: literature/md/mitra2026_generalization.md:L301-L309
+  not found in a search hit: literature/md/richers2017.md:L237-L247
+  not found in a search hit: literature/md/richers2017.md:L573-L575
+  \cite key not in catalog or paper.bib: ..

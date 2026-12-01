@@ -30,7 +30,8 @@ Settings (environment or a .env file in the repository root, never committed)
 
 What the agent gets: the course instructions + this project's AGENTS.md as system prompt,
 and Goose's built-in `developer` tools (shell, file editor), which is all it needs to run
-src/search.py, src/data.py and src/ontology.py. Token usage is logged to results/agent_runs/usage.jsonl.
+src/search.py, src/data.py and src/ontology.py, and the project's MCP server
+tool/ccsn-tools-mcp (`check_numbers`: are the numbers of a text in the result files?; --no-tools to omit). Token usage is logged to results/agent_runs/usage.jsonl.
 
 In `run` mode the launcher also (1) checks every citation of the answer against the
 search hits of the same run (src/citecheck.py) and prints the result, and (2) appends the
@@ -39,6 +40,7 @@ diary.md entry itself (src/diary.py), so the model never writes the journal.
 import argparse
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -55,6 +57,7 @@ SECTIONS = Path("paper") / "sections"          # where the agent writes paper te
 
 ROOT = Path(__file__).resolve().parent.parent
 USAGE_LOG = ROOT / "results" / "agent_runs" / "usage.jsonl"
+TOOLS = Path(os.environ.get("CCSN_TOOLS_CMD") or ROOT / "tool" / "ccsn-tools-mcp")   # override: docstring experiments
 
 BACKENDS = {
     "local": {"url_env": "LOCAL_URL", "url": "http://localhost:8000", "model_env": "LOCAL_MODEL",
@@ -178,6 +181,8 @@ def main():
     ap.add_argument("--workdir", default=str(ROOT),
                     help="folder the agent works in (run_queries.py passes a clean sandbox copy)")
     ap.add_argument("--no-diary", action="store_true", help="run mode: do not append to diary.md")
+    ap.add_argument("--no-tools", action="store_true",
+                    help="do not connect the project's MCP server tool/ccsn-tools-mcp (check_numbers)")
     ap.add_argument("task", nargs=argparse.REMAINDER, help='"run" followed by the task text, or nothing for a session')
     a = ap.parse_args()
 
@@ -234,6 +239,8 @@ def main():
     cmd = [goose or "goose"]
     cmd += (["run", "--no-profile", "--no-session", "--with-builtin", "developer", "-t", task] if run_mode
             else ["session", "--no-profile", "--with-builtin", "developer"])
+    if not a.no_tools and TOOLS.exists():                 # project MCP server (HW3): check_numbers
+        cmd[2:2] = ["--with-extension", f"ccsn-tools:{shlex.quote(str(TOOLS))}"]
 
     if a.dry_run:
         shown = {k: env[k] for k in ("GOOSE_PROVIDER", "GOOSE_MODEL", "GOOSE_CONTEXT_LIMIT", "GOOSE_MODE")}

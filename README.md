@@ -17,7 +17,7 @@ papers, cites every claim by file and line range, and logs its work.
 | Checks | [`src/citecheck.py`](src/citecheck.py) | Every citation of an answer must lie inside a search hit of the same run |
 | Agent runtime | [`src/agent.py`](src/agent.py), [`src/llm_proxy.py`](src/llm_proxy.py) | The course agent (Goose) on a local model (vLLM or Ollama) or DeepSeek; `ai4science` also works |
 | Evaluation | [`eval/queries.yaml`](eval/queries.yaml), `results/` | Example queries, retrieval check, agent transcripts |
-| Report | [`REPORT.md`](REPORT.md) | Course submission |
+| Reports | [`REPORT.md`](REPORT.md) (HW3), [`reports/`](reports/) (HW1, HW2) | Course submissions |
 
 ## Verification (HW2)
 
@@ -109,7 +109,7 @@ If arXiv refuses a download, fetch the source or PDF in a browser and convert it
 
 ```
 AGENTS.md              contract for the agent
-REPORT.md             course report (Appendix A = AGENTS.md, kept in sync by the self-test)
+REPORT.md             HW3 report (tool and scenario); reports/HW1_REPORT.md, reports/HW2_REPORT.md
 diary.md              work journal
 literature/
   catalog.yaml        bibliographic truth (48 entries, all active)

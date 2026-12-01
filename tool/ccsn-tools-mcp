@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Start the MCP server "ccsn-tools" (tool/ccsn_tools_mcp.py) with a Python that has the `mcp` package:
+# the AI4Science environment ($AI4SCIENCE_HOME/.venv), else python3 on PATH.
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+REPO="$(cd "$(dirname "$SELF")/.." && pwd)"
+PY="${AI4SCIENCE_HOME:-$HOME/AI4Science}/.venv/bin/python"
+[ -x "$PY" ] || PY="$(command -v python3 || command -v python)"
+exec "$PY" "$REPO/tool/ccsn_tools_mcp.py" "$@"

@@ -7,7 +7,7 @@ Usage
   python3 src/run_queries.py --agent course:qwen   # course wrapper (Yandex, 3M tokens/day)
   python3 src/run_queries.py --agent local --model qwen3:8b --ids q1,q3
   python3 src/run_queries.py --rescore local       # re-check saved transcripts, no agent calls
-  python3 src/run_queries.py --table               # comparison table (+ your grades) -> REPORT.md
+  python3 src/run_queries.py --table               # comparison table (+ your grades) -> reports/HW1_REPORT.md
 
 Retrieval check: runs src/search.py for each query and records whether an expected
 paper is among the top 5 hits (for the negative test: whether the search is empty).
@@ -142,7 +142,7 @@ NOT_FOUND = re.compile(r"not\s+found|no\s+(?:results|matches|hits)|none\s+of\s+(
 USAGE = ROOT / "results" / "agent_runs" / "usage.jsonl"
 DIARY = ROOT / "diary.md"
 GRADE_HELP = ("# Replace each 'todo' with yes | partial | no, grading the answer against `expected` in eval/queries.yaml\n"
-              "# Then run: python3 src/run_queries.py --table   (fills the table in REPORT.md)\n")
+              "# Then run: python3 src/run_queries.py --table   (fills the table in reports/HW1_REPORT.md)\n")
 
 
 def _lines(path):
@@ -293,7 +293,7 @@ AGENT_NAMES = {"local": "Goose + Qwen3-Coder-30B-A3B FP8 (local, vLLM)", "deepse
 
 
 def table():
-    """Build the comparison table from summary.json + grades.yaml of every run; update REPORT.md."""
+    """Build the comparison table from summary.json + grades.yaml of every run; update reports/HW1_REPORT.md."""
     runs = sorted((ROOT / "results" / "agent_runs").glob("*/summary.json"))
     if not runs:
         sys.exit("No agent runs yet. Run: python3 src/run_queries.py --agent local")
@@ -322,13 +322,13 @@ def table():
             f"| {'n/a' if all(t is None for t in tokens) else f'{sum(t or 0 for t in tokens):,}'} |")
     md = "\n".join(out)
     print(md)
-    rep = ROOT / "REPORT.md"
+    rep = ROOT / "reports" / "HW1_REPORT.md"
     s = rep.read_text(encoding="utf-8")
     a, b = "<!-- RESULTS:BEGIN -->", "<!-- RESULTS:END -->"
     if a in s and b in s:
         head, rest = s.split(a, 1)
         rep.write_text(f"{head}{a}\n{md}\n{b}{rest.split(b, 1)[1]}", encoding="utf-8")
-        print("\nREPORT.md table updated.")
+        print("\nreports/HW1_REPORT.md table updated.")
 
 
 def main():
@@ -339,7 +339,7 @@ def main():
     ap.add_argument("--no-diary", action="store_true", help="agent runs do not write diary.md (experiments)")
     ap.add_argument("--out", help="output folder for transcripts (default results/agent_runs/<label>)")
     ap.add_argument("--rescore", metavar="LABEL", help="recompute checks from saved transcripts, e.g. local")
-    ap.add_argument("--table", action="store_true", help="comparison table from all runs (+ grades) -> REPORT.md")
+    ap.add_argument("--table", action="store_true", help="comparison table from all runs (+ grades) -> reports/HW1_REPORT.md")
     a = ap.parse_args()
     if a.rescore:
         return rescore(a.rescore)
