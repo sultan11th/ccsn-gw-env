@@ -170,13 +170,19 @@ tmux new -d -s hw3 'bash scenario/run_scenario.sh --reset; echo "сценари�
 ```
 
 Сеанс был подключён (`tmux attach -t hw3`), окно терминала закрыто, затем открыто новое окно.
-Вывод после повторного подключения:
+Вывод после повторного подключения (сеанс на месте, сценарий завершён):
 
 ```
-$ tmux ls
-<ВСТАВИТЬ>
-$ tail scenario/journal.log
-<ВСТАВИТЬ>
+sultan@stars:~/.../ccsn-gw-env$ tmux ls
+hw3: 1 windows (created Tue Dec  1 19:26:57 2026)
+sultan@stars:~/.../ccsn-gw-env$ tail scenario/journal.log
+2026-12-01 19:26:57 начало сценария: модель qwen3.8-27b (локально, vLLM), раундов не больше 3
+2026-12-01 19:26:57 раунд 1: generator начал
+2026-12-01 19:34:17 раунд 1: generator закончил, код 0; токены: 185,442 prompt + 11,599 completion tokens
+2026-12-01 19:34:17 раунд 1: critic начал
+2026-12-01 19:37:23 раунд 1: critic закончил, код 0; токены: 94,682 prompt + 4,734 completion tokens
+2026-12-01 19:37:23 раунд 1: контроль check_numbers: "findings": 0
+2026-12-01 19:37:23 итог: черновик принят в раунде 1
 ```
 
 Журнал целиком:
